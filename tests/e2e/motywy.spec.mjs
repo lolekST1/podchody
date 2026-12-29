@@ -31,6 +31,8 @@ for (const gra of gry) {
         await expect(page.locator(`[data-szukana="${s.nr + 1}"]`)).toBeVisible();
         await expect(page.locator('.scena-maskotki .dymek')).toHaveText(gra.motyw.okrzyk);
         await expect(page.locator('[data-wskazowka]')).toContainText(s.wskazowka.dom.starszak);
+        // Po radości maskotka wraca do spoczynku, inaczej stałaby zamrożona z rękami w górze.
+        if (s.nr === 1) await expect(page.locator('.scena-maskotki .maskotka')).not.toHaveClass(/cieszy/, { timeout: 4000 });
       }
     }
     await expect(page.locator('[data-skarb]')).toContainText(gra.motyw.skarb.tytul);

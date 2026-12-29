@@ -58,6 +58,6 @@ body { margin: 0; background: #e9ecef; color: #111; font-family: system-ui, -app
   #karty { zoom: .42; }
 }
 
-/* Na wydruku maskotka stoi spokojnie: bez uniesionej łapki i bez otwartego pyszczka
+/* Na wydruku maskotka stoi spokojnie: z zamkniętym pyszczkiem i jedną parą oczu
    (te części pokazuje dopiero animacja w grze). */
-.ikona-druk :is(.mk-reka-gora, .mk-oczy-radosne, .mk-usta-otwarte, .mk-usta-o, .mk-brwi, .mk-iskry) { display: none; }
+.ikona-druk :is(.mk-oczy-radosne, .mk-oczy-zamkniete, .mk-usta-otwarte, .mk-usta-o, .mk-brwi, .mk-iskry, .mk-tecza, .mk-poduszki) { display: none; }

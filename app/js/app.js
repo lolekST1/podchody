@@ -7,6 +7,7 @@ import { mow, przerwijMowe, mowaDostepna } from './mowa.js';
 import { otworzSkaner } from './skaner.js';
 import { maskotkaSVG, nastroj, gest } from './maskotka.js';
 import { pojazdSVG } from './sceny.js';
+import { lagodnie } from './rysuj.js';
 import { skarbSVG } from './skarby.js';
 import { obrazek } from './obrazki.js';
 import { wybuch, deszcz, fontanna, spaliny, dzwiek, wibruj, czyCisza, przelaczCisze } from './efekty.js';
@@ -96,6 +97,7 @@ function naglowek() {
 }
 
 // Motorek jedzie od poprzedniej pozycji do bieżącej — z warkotem i spalinami.
+const CZAS_JAZDY = 2450; // tyle trwa ruch w css/postacie.css i przejście --p w styl.css
 function podepnijNaglowek() {
   na('[data-cisza]', (e) => {
     const c = przelaczCisze();
@@ -108,11 +110,11 @@ function podepnijNaglowek() {
   const $motor = $droga.querySelector('.motorek');
   if (postepNaDrodze !== null && postepNaDrodze !== cel) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      $motor.classList.add('jedzie');
+      lagodnie($motor, () => $motor.classList.add('jedzie'));
       $motor.style.setProperty('--p', cel);
       dzwiek(motyw().dzwiekRuchu);
       const kurz = setInterval(() => { const q = $motor.getBoundingClientRect(); spaliny(q.left + 4, q.bottom - 10, motyw().pojazd); }, 160);
-      setTimeout(() => { clearInterval(kurz); $motor.classList.remove('jedzie'); }, 1500);
+      setTimeout(() => { clearInterval(kurz); lagodnie($motor, () => $motor.classList.remove('jedzie')); }, CZAS_JAZDY);
     }));
   }
   postepNaDrodze = cel;
@@ -303,7 +305,7 @@ function ekranSzukania({ brawo = false, pominieta = false, powitanie = false } =
     ${brawo ? `<div class="wstega" data-brawo ${wej(1)}><span>🎉 Brawo! Karta nr ${nr - 1} zaliczona!</span></div>` : ''}
     ${pominieta ? `<div class="panel centrum" ${wej(1)}><p>Rodzic przesunął grę dalej.</p></div>` : ''}
     <section class="scena-maskotki" ${wej(1)}>
-      ${maskotka(brawo ? 'cieszy' : 'macha')}
+      ${maskotka(brawo ? '' : 'macha')}
       <p class="dymek">${esc(dymek)}</p>
     </section>
     <h1 class="centrum tytul-szukania" ${wej(2)}>Szukajcie karty</h1>
@@ -319,6 +321,7 @@ function ekranSzukania({ brawo = false, pominieta = false, powitanie = false } =
   podepnijMowe();
   podepnijSkan();
   if (brawo) {
+    nastroj('cieszy', 1500);
     dzwiek('dobrze');
     deszcz({ ile: 90 });
     wibruj([40, 60, 40]);
@@ -381,7 +384,7 @@ function ekranStacji(nr, { poSkanie = false } = {}) {
     wybuch($zrodlo, { ile: 50 });
     dzwiek('dobrze');
     wibruj([30, 40, 60]);
-    nastroj('cieszy', 1200);
+    nastroj('cieszy', 1500);
     if (koniecStacji) {
       setTimeout(() => (stan.aktualna >= liczbaStacji() ? ekranSkarbu() : ekranSzukania({ brawo: true })), 1100);
     } else {

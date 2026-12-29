@@ -1,0 +1,431 @@
+/* Ruch postaci: maskotki (mk-…, js/maskotka.js) i znaczniki na drodze (pj-…, js/sceny.js).
+   Rysunki mają stawy: ramię niesie łokieć, człon ogona następny człon. Pozę ustawiają zmienne
+   (--rp/--lp ramię i łokieć prawej ręki, --rl/--ll lewej), a przejście między pozami robi transition.
+   Bez przerwy rusza się tylko cały blok (oddech); części SVG ruszają się seriami, bo są drogie. */
+
+/* ==================== Maskotka ==================== */
+.maskotka { transform-origin: 50% 98%; animation: oddech 2.6s ease-in-out infinite; cursor: pointer; }
+.maskotka svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes oddech { 50% { scale: 1.008 1.025; } }
+
+.mk-gora { transform-origin: 100px 230px; }
+.mk-glowa { transform-origin: 100px 148px; transition: rotate .45s var(--sprezyna), translate .45s var(--sprezyna); }
+.mk-cien { transform-origin: 100px 230px; }
+/* Twarz przesuwa się po głowie, a pysk mocniej niż oczy — stąd wrażenie, że głowa się obraca. */
+.mk-twarz { translate: calc(var(--ox, 0px) * 1.1) calc(var(--oy, 0px) * .8); transition: translate .35s ease-out; }
+.mk-pysk { translate: calc(var(--ox, 0px) * .5) calc(var(--oy, 0px) * .3); transition: translate .35s ease-out; }
+.mk-zrenice { translate: calc(var(--ox, 0px) * .6) calc(var(--oy, 0px) * .6); transition: translate .2s ease-out; }
+.mk-ramie-p { rotate: var(--rp, 0deg); }
+.mk-lokiec-p { rotate: var(--lp, 0deg); }
+.mk-ramie-l { rotate: var(--rl, 0deg); }
+.mk-lokiec-l { rotate: var(--ll, 0deg); }
+[class^="mk-ramie"], [class^="mk-lokiec"] { transition: rotate .5s var(--sprezyna); }
+[class^="mk-lokiec"] { transition-delay: .06s; }
+.mk-ucho-l, .mk-ucho-p { transition: rotate .4s var(--sprezyna) .08s; }
+.mk-oczy, .mk-oczy-radosne, .mk-oczy-zamkniete, .mk-usta, .mk-usta-otwarte, .mk-usta-o, .mk-brwi, .mk-poduszki, .mk-palce { transition: opacity .15s; }
+.mk-oczy-radosne, .mk-oczy-zamkniete, .mk-usta-otwarte, .mk-usta-o, .mk-brwi, .mk-poduszki { opacity: 0; }
+.mk-iskra, .mk-tecza { opacity: 0; }
+
+/* ---------- Drobne życie: seria co 6–12 s ---------- */
+.zyje .mk-ogon { animation: mk-ogon 1.5s ease-in-out 2; }
+.zyje .mk-ogon2 { animation: mk-ogon2 1.5s ease-in-out .12s 2; }
+.zyje .mk-ogon3 { animation: mk-ogon3 1.5s ease-in-out .24s 2; }
+.zyje .mk-oko { animation: mrug .7s 1.3s; }
+.zyje .mk-nos { animation: niucha .5s ease-in-out 1.4s 2; }
+.zyje .mk-grzywa { animation: wlos 1.6s ease-in-out 2; }
+.zyje .mk-grzywa2 { animation: wlos2 1.6s ease-in-out .15s 2; }
+:is(.mk-grzywa, .mk-grzywa2).g1 { animation-delay: .1s !important; }
+:is(.mk-grzywa, .mk-grzywa2).g2 { animation-delay: .2s !important; }
+:is(.mk-grzywa, .mk-grzywa2).g3 { animation-delay: .3s !important; }
+@keyframes mk-ogon { 25% { rotate: -11deg; } 70% { rotate: 10deg; } }
+@keyframes mk-ogon2 { 25% { rotate: -16deg; } 70% { rotate: 17deg; } }
+@keyframes mk-ogon3 { 25% { rotate: -24deg; } 70% { rotate: 26deg; } }
+@keyframes wlos { 30% { rotate: 5deg; } 70% { rotate: -4deg; } }
+@keyframes wlos2 { 30% { rotate: 12deg; } 70% { rotate: -11deg; } }
+@keyframes mrug { 0%, 14%, 46%, 60%, 100% { scale: 1 1; } 30%, 53% { scale: 1.1 .06; } }
+@keyframes niucha { 50% { scale: 1.14 .88; translate: 0 -1.5px; } }
+
+/* Rozgląda się: oczy pierwsze, za nimi twarz i głowa, uszy na końcu */
+.i-rozglada .mk-zrenice { animation: rozglada-oczy 4s ease-in-out; }
+.i-rozglada .mk-twarz { animation: rozglada-twarz 4s ease-in-out .08s; }
+.i-rozglada .mk-pysk { animation: rozglada-pysk 4s ease-in-out .08s; }
+.i-rozglada .mk-glowa { animation: rozglada-glowa 4s ease-in-out .12s; }
+.i-rozglada .mk-ucho-l, .i-rozglada .mk-ucho-p { animation: ucho 1s ease-in-out .9s 2; }
+@keyframes rozglada-oczy { 10%, 36% { translate: -4px 0; } 50%, 80% { translate: 4px -1px; } }
+@keyframes rozglada-twarz { 14%, 38% { translate: -9px 1px; } 56%, 82% { translate: 9px -2px; } }
+@keyframes rozglada-pysk { 14%, 38% { translate: -4px 0; } 56%, 82% { translate: 4px 0; } }
+@keyframes rozglada-glowa { 16%, 38% { rotate: -5deg; translate: -3px 0; } 58%, 82% { rotate: 6deg; translate: 3px -1px; } }
+@keyframes ucho { 20% { rotate: -14deg; } 45% { rotate: 7deg; } 65% { rotate: -5deg; } }
+
+/* Przeciąga się i ziewa: przysiad, wyprost z rękami w górę, opadnięcie */
+.i-przeciaga .mk-gora { animation: przeciaga 3.6s ease-in-out; }
+.i-przeciaga .mk-glowa { animation: przeciaga-glowa 3.6s ease-in-out; }
+.i-przeciaga .mk-ramie-p { animation: przeciaga-rp 3.6s ease-in-out; }
+.i-przeciaga .mk-lokiec-p { animation: przeciaga-lp 3.6s ease-in-out .05s; }
+.i-przeciaga .mk-ramie-l { animation: przeciaga-rl 3.6s ease-in-out .06s; }
+.i-przeciaga .mk-lokiec-l { animation: przeciaga-ll 3.6s ease-in-out .1s; }
+.i-przeciaga .mk-oczy, .i-przeciaga .mk-usta { animation: przygas 3.6s; }
+.i-przeciaga .mk-oczy-zamkniete, .i-przeciaga .mk-poduszki { animation: pojaw 3.6s; }
+.i-przeciaga .mk-usta-otwarte { animation: ziewa 3.6s ease-in-out; }
+@keyframes przeciaga { 12% { scale: 1.05 .94; } 32%, 60% { scale: .96 1.07; } 63% { scale: .965 1.075; } 76% { scale: 1.05 .95; } 88% { scale: .99 1.01; } }
+@keyframes przeciaga-glowa { 12% { rotate: 3deg; translate: 0 5px; } 32%, 60% { rotate: -7deg; translate: 0 -5px; } 76% { rotate: 2deg; translate: 0 4px; } }
+@keyframes przeciaga-rp { 12% { rotate: 6deg; } 32% { rotate: -98deg; } 60% { rotate: -106deg; } 78% { rotate: 5deg; } }
+@keyframes przeciaga-lp { 12% { rotate: -12deg; } 32% { rotate: -62deg; } 60% { rotate: -48deg; } 78% { rotate: -8deg; } }
+@keyframes przeciaga-rl { 12% { rotate: -6deg; } 32% { rotate: 98deg; } 60% { rotate: 106deg; } 78% { rotate: -5deg; } }
+@keyframes przeciaga-ll { 12% { rotate: 12deg; } 32% { rotate: 62deg; } 60% { rotate: 48deg; } 78% { rotate: 8deg; } }
+@keyframes przygas { 0%, 18%, 72%, 100% { opacity: 1; } 24%, 66% { opacity: 0; } }
+@keyframes pojaw { 0%, 18%, 72%, 100% { opacity: 0; } 24%, 66% { opacity: 1; } }
+@keyframes ziewa { 0%, 18%, 72%, 100% { opacity: 0; scale: .4 .2; } 24% { opacity: 1; scale: .6 .5; } 40%, 58% { opacity: 1; scale: .85 1.2; } 66% { opacity: 1; scale: .6 .3; } }
+
+/* Nasłuchuje: uszy strzygą na zmianę, głowa przechyla się, nos węszy */
+.i-nasluchuje .mk-glowa { animation: naslu-glowa 3.4s ease-in-out; }
+.i-nasluchuje .mk-ucho-l { animation: ucho .7s ease-in-out .3s 2; }
+.i-nasluchuje .mk-ucho-p { animation: ucho .7s ease-in-out 1.7s 2; }
+.i-nasluchuje .mk-nos { animation: niucha .36s ease-in-out .5s 6; }
+.i-nasluchuje .mk-twarz { animation: naslu-twarz 3.4s ease-in-out; }
+@keyframes naslu-glowa { 14%, 44% { rotate: 10deg; translate: 2px 1px; } 58%, 86% { rotate: -9deg; translate: -2px 1px; } }
+@keyframes naslu-twarz { 14%, 44% { translate: 5px -4px; } 58%, 86% { translate: -5px -4px; } }
+
+/* Buja się w rytm: ciężar z boku na bok, stopa wybija takt, ręce luźno za ciałem */
+.i-buja .mk-gora { animation: buja 1.2s ease-in-out 3; }
+.i-buja .mk-glowa { animation: buja-glowa 1.2s ease-in-out .08s 3; }
+.i-buja .mk-ramie-p, .i-buja .mk-ramie-l { animation: buja-reka 1.2s ease-in-out .12s 3; }
+.i-buja .mk-stopa-p { animation: tupie .6s ease-in-out 6; }
+@keyframes buja { 25% { rotate: -3.5deg; } 75% { rotate: 3.5deg; } }
+@keyframes buja-glowa { 25% { rotate: 6deg; } 75% { rotate: -6deg; } }
+@keyframes buja-reka { 25% { rotate: 9deg; } 75% { rotate: -9deg; } }
+@keyframes tupie { 45% { rotate: 14deg; translate: 0 -4px; } 60% { rotate: 0deg; translate: 0 0; } }
+
+/* ---------- Nastroje ---------- */
+/* Macha: ręka naprawdę się podnosi, łokieć prowadzi, dłoń dogania */
+.maskotka.macha { --rp: -74deg; --lp: -112deg; }
+.maskotka:is(.macha, .cieszy, .tanczy, .zdziwiony) .mk-poduszki { opacity: 1; }
+.maskotka:is(.macha, .cieszy, .tanczy, .zdziwiony) .mk-palce { opacity: 0; }
+.maskotka.macha .mk-lokiec-p { animation: macha-lokiec .62s ease-in-out .45s 4; }
+.maskotka.macha .mk-ramie-p { animation: macha-ramie .62s ease-in-out .4s 4; }
+.maskotka.macha .mk-glowa { animation: macha-glowa 3s ease-in-out .2s; }
+.maskotka.macha .mk-gora { animation: macha-gora 3s ease-in-out .15s; }
+@keyframes macha-lokiec { 30% { rotate: -140deg; } 78% { rotate: -84deg; } }
+@keyframes macha-ramie { 30% { rotate: -70deg; } 78% { rotate: -80deg; } }
+@keyframes macha-glowa { 15%, 85% { rotate: 6deg; } 50% { rotate: 3deg; } }
+@keyframes macha-gora { 15%, 85% { rotate: -2.5deg; } }
+
+/* Mówi: kształty ust jak sylaby, głowa podkreśla słowa */
+.maskotka.mowi .mk-usta { opacity: 0; }
+.maskotka.mowi .mk-usta-otwarte { opacity: 1; animation: gadaj 1.3s linear infinite; }
+.maskotka.mowi .mk-glowa { animation: mowi-glowa 2.6s ease-in-out infinite; }
+.maskotka.mowi:not(.macha, .cieszy, .tanczy, .gest) .mk-ramie-p { animation: mowi-reka 2.6s ease-in-out infinite; }
+.maskotka.mowi:not(.macha, .cieszy, .tanczy, .gest) .mk-lokiec-p { animation: mowi-lokiec 2.6s ease-in-out .08s infinite; }
+@keyframes gadaj { 0%, 100% { scale: .9 .2; } 12% { scale: 1 .85; } 24% { scale: .7 .35; } 36% { scale: .62 .95; } 48% { scale: 1.05 .3; } 60% { scale: 1 1; } 72% { scale: .8 .45; } 86% { scale: .95 .75; } }
+@keyframes mowi-glowa { 18% { rotate: 3deg; translate: 0 2px; } 36% { rotate: -1deg; translate: 0 -1px; } 58% { rotate: -4deg; translate: 0 2px; } 80% { rotate: 1deg; } }
+@keyframes mowi-reka { 0%, 100% { rotate: -14deg; } 30% { rotate: -40deg; } 60% { rotate: -22deg; } }
+@keyframes mowi-lokiec { 0%, 100% { rotate: -30deg; } 30% { rotate: -88deg; } 60% { rotate: -52deg; } }
+
+/* Radość: przysiad, wybicie, zawis z rozrzuconymi rękami, miękkie lądowanie */
+.maskotka:is(.cieszy, .tanczy) .mk-oczy, .maskotka:is(.cieszy, .tanczy) .mk-usta { opacity: 0; }
+.maskotka:is(.cieszy, .tanczy) .mk-oczy-radosne, .maskotka:is(.cieszy, .tanczy) .mk-usta-otwarte { opacity: 1; }
+.maskotka.cieszy { --rp: -96deg; --lp: -66deg; --rl: 96deg; --ll: 66deg; }
+.maskotka.cieszy .mk-gora { animation: skok .74s 2; }
+.maskotka.cieszy .mk-cien { animation: cien-skok .74s 2; }
+.maskotka.cieszy .mk-glowa { animation: skok-glowa .74s ease-in-out 2; }
+.maskotka.cieszy .mk-ramie-p { animation: skok-rp .74s ease-in-out 2; }
+.maskotka.cieszy .mk-ramie-l { animation: skok-rl .74s ease-in-out 2; }
+.maskotka.cieszy .mk-ucho-l, .maskotka.cieszy .mk-ucho-p { animation: skok-ucho .74s ease-in-out .05s 2; }
+.maskotka.cieszy .mk-stopa-l { animation: skok-stopa-l .74s ease-in-out 2; }
+.maskotka.cieszy .mk-stopa-p { animation: skok-stopa-p .74s ease-in-out 2; }
+@keyframes skok {
+  0%, 100% { translate: 0 0; scale: 1 1; animation-timing-function: ease-out; }
+  16% { translate: 0 0; scale: 1.12 .84; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  30% { translate: 0 -26px; scale: .92 1.12; animation-timing-function: ease-out; }
+  50% { translate: 0 -42px; scale: 1 1; animation-timing-function: ease-in; }
+  72% { translate: 0 0; scale: .95 1.07; animation-timing-function: ease-out; }
+  82% { translate: 0 0; scale: 1.12 .86; }
+  92% { scale: .98 1.03; }
+}
+@keyframes cien-skok { 16%, 82% { scale: 1.1 1; } 50% { scale: .58; opacity: .07; } }
+@keyframes skok-glowa { 16% { translate: 0 7px; } 34% { translate: 0 5px; rotate: -3deg; } 56% { translate: 0 -6px; rotate: 4deg; } 84% { translate: 0 8px; } }
+@keyframes skok-rp { 16% { rotate: -40deg; } 40%, 60% { rotate: -108deg; } 84% { rotate: -74deg; } }
+@keyframes skok-rl { 16% { rotate: 40deg; } 40%, 60% { rotate: 108deg; } 84% { rotate: 74deg; } }
+@keyframes skok-ucho { 30% { rotate: -16deg; } 60% { rotate: 14deg; } 84% { rotate: -14deg; } }
+@keyframes skok-stopa-l { 34%, 60% { rotate: 16deg; translate: -5px 3px; } }
+@keyframes skok-stopa-p { 34%, 60% { rotate: -16deg; translate: 5px 3px; } }
+
+/* Smutek: opada wszystko po kolei — głowa, uszy, ogon */
+.maskotka.smutny { --rp: 10deg; --lp: 12deg; --rl: -10deg; --ll: -12deg; }
+.maskotka.smutny .mk-glowa { rotate: -10deg; translate: -2px 9px; animation: wzdycha 2.2s ease-in-out; }
+.maskotka.smutny .mk-ucho-l, .maskotka.smutny .mk-ucho-p { rotate: -26deg; }
+.maskotka.smutny .mk-twarz { translate: -3px 6px; }
+.maskotka.smutny .mk-brwi { opacity: 1; rotate: -4deg; transform-origin: 100px 80px; }
+.maskotka.smutny .mk-ogon { rotate: 22deg; animation: none; transition: rotate .7s; }
+@keyframes wzdycha { 35% { translate: -2px 3px; } 70% { translate: -2px 12px; } }
+
+/* Zdziwienie: odskok, łapki na policzkach, wielkie oczy, buzia w „o” */
+.maskotka.zdziwiony { --rp: -57deg; --lp: -176deg; --rl: 57deg; --ll: 176deg; }
+.maskotka:is(.zdziwiony, .mysli) .mk-usta { opacity: 0; }
+.maskotka:is(.zdziwiony, .mysli) .mk-usta-o, .maskotka:is(.zdziwiony, .mysli) .mk-brwi { opacity: 1; }
+.maskotka.zdziwiony .mk-gora { animation: odskok .5s ease-out; }
+.maskotka.zdziwiony .mk-oczy { scale: 1.2; transform-origin: 100px 98px; }
+.maskotka.zdziwiony .mk-brwi { translate: 0 -7px; }
+.maskotka.zdziwiony .mk-ucho-l, .maskotka.zdziwiony .mk-ucho-p { rotate: 9deg; }
+.maskotka.zdziwiony .mk-glowa { animation: kreci-glowa 1.2s ease-in-out .3s; }
+@keyframes odskok { 30% { translate: 0 -16px; scale: .95 1.1; } 65% { translate: 0 0; scale: 1.06 .93; } }
+@keyframes kreci-glowa { 20%, 60% { rotate: -5deg; } 40%, 80% { rotate: 5deg; } }
+
+/* Myślenie: łapka pod brodą, wzrok w górę, głowa na bok */
+.maskotka.mysli { --rp: 67deg; --lp: 77deg; }
+.maskotka.mysli .mk-glowa { rotate: 8deg; animation: duma 1.6s ease-in-out; }
+.maskotka.mysli .mk-twarz { translate: 5px -5px; }
+.maskotka.mysli .mk-zrenice { translate: 3px -4px; }
+.maskotka.mysli .mk-usta-o { scale: .55; translate: 5px 0; }
+.maskotka.mysli .mk-brwi { rotate: -5deg; transform-origin: 100px 80px; }
+.maskotka.mysli .mk-stopa-l { animation: tupie .5s ease-in-out 3; }
+.maskotka.mowi:is(.zdziwiony, .mysli) .mk-usta-o { opacity: 0; }
+@keyframes duma { 50% { rotate: 11deg; } }
+
+/* Taniec na finał: biodra, przeciwny ruch głowy, ręce na zmianę, stopy w takt */
+.maskotka.tanczy { --rp: -90deg; --lp: -80deg; --rl: 90deg; --ll: 80deg; }
+.tanczy .mk-gora { animation: taniec 1s ease-in-out 5; }
+.tanczy .mk-glowa { animation: taniec-glowa 1s ease-in-out .06s 5; }
+.tanczy .mk-ramie-p { animation: taniec-rp 1s ease-in-out 5; }
+.tanczy .mk-lokiec-p { animation: taniec-lp 1s ease-in-out .08s 5; }
+.tanczy .mk-ramie-l { animation: taniec-rl 1s ease-in-out 5; }
+.tanczy .mk-lokiec-l { animation: taniec-ll 1s ease-in-out .08s 5; }
+.tanczy .mk-stopa-l { animation: tupie 1s ease-in-out 5; }
+.tanczy .mk-stopa-p { animation: tupie 1s ease-in-out .5s 5; }
+.tanczy .mk-ucho-l, .tanczy .mk-ucho-p { animation: ucho 1s ease-in-out .1s 5; }
+.tanczy .mk-cien { animation: cien-taniec .5s ease-in-out 10; }
+.maskotka.tanczy:not(.zyje) [class^="mk-"] { animation: none; }
+@keyframes taniec { 0%, 100% { rotate: 0deg; translate: 0 0; } 12% { translate: -3px -12px; } 25% { rotate: -8deg; translate: -7px 0; scale: 1.03 .96; } 50% { rotate: 0deg; translate: 0 0; } 62% { translate: 3px -12px; } 75% { rotate: 8deg; translate: 7px 0; scale: 1.03 .96; } }
+@keyframes taniec-glowa { 25% { rotate: 10deg; } 75% { rotate: -10deg; } }
+@keyframes taniec-rp { 25% { rotate: -112deg; } 75% { rotate: -40deg; } }
+@keyframes taniec-lp { 25% { rotate: -46deg; } 75% { rotate: -116deg; } }
+@keyframes taniec-rl { 25% { rotate: 40deg; } 75% { rotate: 112deg; } }
+@keyframes taniec-ll { 25% { rotate: 116deg; } 75% { rotate: 46deg; } }
+@keyframes cien-taniec { 25% { scale: .85; } }
+
+/* ---------- Popis po dotknięciu (2,6 s, CZAS_POPISU w maskotka.js) ---------- */
+/* Tygrys: gogle na oczy, łapki na niewidzialnej kierownicy, gaz, podskok na wyboju */
+.gest .g-tygrys .mk-gogle { animation: gogle 2.6s ease-in-out; transform-origin: 100px 66px; }
+.gest .g-tygrys .mk-gora { animation: gaz 2.6s linear; }
+.gest .g-tygrys .mk-glowa { animation: gaz-glowa 2.6s ease-in-out; }
+.gest .g-tygrys .mk-ramie-p { animation: kier-rp 2.6s ease-in-out; }
+.gest .g-tygrys .mk-lokiec-p { animation: kier-lp 2.6s ease-in-out; }
+.gest .g-tygrys .mk-ramie-l { animation: kier-rl 2.6s ease-in-out; }
+.gest .g-tygrys .mk-lokiec-l { animation: kier-ll 2.6s ease-in-out; }
+@keyframes gogle { 0%, 100% { translate: 0 0; } 10% { translate: 0 -5px; } 20% { translate: 0 35px; scale: 1.14; } 24%, 84% { translate: 0 32px; scale: 1.1; } 92% { translate: 0 -4px; } }
+@keyframes gaz { 0%, 22%, 100% { rotate: 0deg; translate: 0 0; } 26% { translate: 1px -1px; } 29% { translate: -1px 0; } 32% { translate: 1px -2px; } 35% { translate: -1px 0; } 40% { rotate: -11deg; translate: 0 -2px; } 50% { rotate: -9deg; } 58% { rotate: 7deg; translate: 0 0; } 64% { translate: 0 -20px; rotate: 0deg; } 71% { translate: 0 0; scale: 1.07 .92; } 78% { rotate: -5deg; scale: 1 1; } 86% { rotate: 5deg; } }
+@keyframes gaz-glowa { 14% { translate: 0 5px; } 22% { translate: 0 0; } 42% { rotate: 7deg; } 58% { rotate: -5deg; translate: 0 3px; } 66% { translate: 0 -5px; } 73% { translate: 0 6px; } 88% { rotate: 0deg; } }
+@keyframes kier-rp { 16%, 84% { rotate: 3deg; } 60% { rotate: -6deg; } }
+@keyframes kier-lp { 16%, 84% { rotate: 89deg; } 26% { rotate: 70deg; } 32% { rotate: 92deg; } 40% { rotate: 66deg; } 60% { rotate: 96deg; } }
+@keyframes kier-rl { 16%, 84% { rotate: -3deg; } 60% { rotate: 6deg; } }
+@keyframes kier-ll { 16%, 84% { rotate: -89deg; } 60% { rotate: -96deg; } }
+
+/* Lis: podbicie stopą, dwa odbicia od głowy, piłka wraca pod nogę */
+.gest .g-lis .mk-pilka { animation: pilka-x 2.6s linear; }
+.gest .g-lis .mk-pilka-y { animation: pilka-y 2.6s; }
+.gest .g-lis .mk-pilka-r { animation: pilka-r 2.6s linear; }
+.gest .g-lis .mk-stopa-l { animation: kopie 2.6s ease-out; }
+.gest .g-lis .mk-glowa { animation: glowkuje 2.6s ease-in-out; }
+.gest .g-lis .mk-gora { animation: glowkuje-gora 2.6s ease-in-out; }
+.gest .g-lis .mk-twarz { animation: sledzi 2.6s ease-in-out; }
+.gest .g-lis :is(.mk-ramie-p) { animation: balans-p 2.6s ease-in-out; }
+.gest .g-lis :is(.mk-ramie-l) { animation: balans-l 2.6s ease-in-out; }
+@keyframes pilka-x { 0%, 8% { translate: 0 0; } 36%, 60% { translate: 72px 0; } 92%, 100% { translate: 0 0; } }
+@keyframes pilka-y { 0%, 8% { translate: 0 0; animation-timing-function: cubic-bezier(.2, .7, .5, 1); } 26% { translate: 0 -222px; animation-timing-function: cubic-bezier(.5, 0, .8, .5); } 36% { translate: 0 -186px; animation-timing-function: cubic-bezier(.2, .6, .5, 1); } 48% { translate: 0 -232px; animation-timing-function: cubic-bezier(.5, 0, .8, .4); } 60% { translate: 0 -186px; animation-timing-function: cubic-bezier(.2, .6, .5, 1); } 68% { translate: 0 -204px; animation-timing-function: cubic-bezier(.5, 0, .8, .6); } 88% { translate: 0 0; animation-timing-function: ease-out; } 94% { translate: 0 -14px; animation-timing-function: ease-in; } 100% { translate: 0 0; } }
+@keyframes pilka-r { to { rotate: 1080deg; } }
+@keyframes kopie { 4% { rotate: 14deg; } 9% { rotate: -32deg; translate: -6px -12px; } 20% { rotate: 0deg; translate: 0 0; } }
+@keyframes glowkuje { 9% { rotate: -6deg; } 30% { translate: 0 8px; } 36% { translate: 0 -5px; } 42% { translate: 0 0; } 54% { translate: 0 8px; } 60% { translate: 0 -5px; } 66% { translate: 0 0; } }
+@keyframes glowkuje-gora { 9% { rotate: 5deg; } 22% { rotate: 0deg; } 30%, 54% { scale: 1.05 .94; } 36%, 60% { scale: .97 1.05; } 44%, 68% { scale: 1 1; } }
+@keyframes sledzi { 6% { translate: -7px 6px; } 26%, 62% { translate: 0 -9px; } 86% { translate: -7px 6px; } }
+@keyframes balans-p { 14%, 70% { rotate: -46deg; } 40% { rotate: -60deg; } }
+@keyframes balans-l { 14%, 70% { rotate: 46deg; } 40% { rotate: 60deg; } }
+
+/* Kucyk: staje dęba, przebiera kopytami, rży i potrząsa grzywą */
+.gest .g-kon .mk-gora { animation: deba 2.6s ease-in-out; transform-origin: 122px 230px; }
+.gest .g-kon .mk-glowa { animation: rzy 2.6s ease-in-out; }
+.gest .g-kon .mk-ramie-p { animation: kopyta-p 2.6s ease-in-out; }
+.gest .g-kon .mk-ramie-l { animation: kopyta-l 2.6s ease-in-out; }
+.gest .g-kon .mk-lokiec-p { animation: kopyta-lp .4s ease-in-out .5s 4; }
+.gest .g-kon .mk-lokiec-l { animation: kopyta-ll .4s ease-in-out .7s 4; }
+.gest .g-kon .mk-grzywa { animation: wlos-mocno .5s ease-in-out 4; }
+.gest .g-kon .mk-grzywa2 { animation: wlos2-mocno .5s ease-in-out .06s 4; }
+.gest .g-kon .mk-grzywka { animation: wlos-mocno .5s ease-in-out .06s 4; }
+.gest .g-kon .mk-usta-otwarte { opacity: 1; animation: gadaj .8s linear 3; }
+.gest .g-kon .mk-usta { opacity: 0; }
+@keyframes deba { 8% { scale: 1.06 .92; } 22%, 56% { rotate: 13deg; translate: 0 -8px; scale: .98 1.04; } 40% { rotate: 16deg; translate: 0 -12px; } 68% { rotate: -4deg; translate: 0 0; scale: 1.07 .92; } 78% { rotate: 0deg; scale: 1 1; } }
+@keyframes rzy { 22% { rotate: -14deg; } 34%, 50% { rotate: -8deg; } 42%, 56% { rotate: -18deg; } 72% { rotate: 12deg; translate: 0 5px; } 78%, 90% { rotate: -9deg; } 84% { rotate: 9deg; } }
+@keyframes kopyta-p { 20%, 60% { rotate: -72deg; } 30%, 50% { rotate: -96deg; } 40% { rotate: -58deg; } 72% { rotate: 0deg; } }
+@keyframes kopyta-l { 20%, 60% { rotate: 96deg; } 30%, 50% { rotate: 58deg; } 40% { rotate: 98deg; } 72% { rotate: 0deg; } }
+@keyframes kopyta-lp { 50% { rotate: -78deg; } }
+@keyframes kopyta-ll { 50% { rotate: 78deg; } }
+@keyframes wlos-mocno { 25% { rotate: 13deg; } 75% { rotate: -11deg; } }
+@keyframes wlos2-mocno { 25% { rotate: 26deg; } 75% { rotate: -22deg; } }
+
+/* Panda: łapka z bambusem idzie do pyszczka, trzy gryzy, przeżuwanie, błogość */
+.gest .g-panda .mk-ramie-l { animation: je-ramie 2.6s ease-in-out; }
+.gest .g-panda .mk-lokiec-l { animation: je-lokiec 2.6s ease-in-out; }
+.gest .g-panda .mk-bambus { animation: je-bambus 2.6s ease-in-out; }
+.gest .g-panda .mk-glowa { animation: je-glowa 2.6s ease-in-out; }
+.gest .g-panda .mk-usta { opacity: 0; }
+.gest .g-panda .mk-usta-otwarte { opacity: 1; animation: gryzie 2.6s linear; }
+.gest .g-panda .mk-policzki { animation: zuje .26s ease-in-out .6s 7; transform-origin: 100px 122px; }
+.gest .g-panda .mk-oczy { animation: przygas 2.6s; }
+.gest .g-panda .mk-oczy-radosne { animation: pojaw 2.6s; }
+.gest .g-panda :is(.mk-stopa-l) { animation: tupie .5s ease-in-out .5s 4; }
+.gest .g-panda :is(.mk-stopa-p) { animation: tupie .5s ease-in-out .75s 4; }
+@keyframes je-ramie { 20%, 74% { rotate: 56deg; } 30%, 48% { rotate: 62deg; } 39% { rotate: 56deg; } }
+@keyframes je-lokiec { 20%, 74% { rotate: -104deg; } 30%, 48% { rotate: -112deg; } 39% { rotate: -104deg; } }
+@keyframes je-bambus { 20%, 74% { rotate: 108deg; } 30%, 48% { rotate: 114deg; } 39% { rotate: 106deg; } }
+@keyframes je-glowa { 20% { rotate: -5deg; translate: -2px 2px; } 30% { rotate: -9deg; } 39% { rotate: -4deg; } 48% { rotate: -9deg; } 60%, 74% { rotate: -3deg; translate: 0 2px; } 86% { rotate: 5deg; } }
+@keyframes gryzie { 0%, 12%, 100% { scale: .8 .15; } 20% { scale: .9 1; } 28% { scale: .9 .2; } 38% { scale: .9 1; } 46% { scale: .9 .2; } 54% { scale: .7 .45; } 60% { scale: .8 .2; } 66% { scale: .7 .45; } 72% { scale: .8 .2; } 78% { scale: .7 .4; } 86% { scale: 1 .7; } }
+@keyframes zuje { 50% { scale: 1.12 .9; } }
+
+/* Jednorożka: przysiad, skok, tęcza rozwija się nad głową, z rogu strzelają gwiazdki */
+.gest .g-jednorozec .mk-gora { animation: czaruje 2.6s ease-in-out; }
+.gest .g-jednorozec .mk-glowa { animation: czaruje-glowa 2.6s ease-in-out; }
+.gest .g-jednorozec .mk-tecza { opacity: 1; }
+.gest .g-jednorozec .mk-tecza path { stroke-dasharray: 100 200; animation: tecza 2.6s ease-in-out both; }
+.gest .g-jednorozec .mk-tecza path:nth-child(2n) { animation-delay: .07s; }
+.gest .g-jednorozec .mk-iskra { animation: iskra .85s ease-out .55s 2; }
+.gest .g-jednorozec .mk-iskra.i1, .gest .g-jednorozec .mk-iskra.i2 { animation-delay: .7s; }
+.gest .g-jednorozec .mk-iskra.i3, .gest .g-jednorozec .mk-iskra.i4 { animation-delay: .85s; }
+.gest .g-jednorozec .mk-ramie-p { animation: przeciaga-rp 2.6s ease-in-out; }
+.gest .g-jednorozec .mk-ramie-l { animation: przeciaga-rl 2.6s ease-in-out; }
+.gest .g-jednorozec .mk-lokiec-p { animation: przeciaga-lp 2.6s ease-in-out; }
+.gest .g-jednorozec .mk-lokiec-l { animation: przeciaga-ll 2.6s ease-in-out; }
+.gest .g-jednorozec .mk-grzywa { animation: wlos-mocno .8s ease-in-out 3; }
+.gest .g-jednorozec .mk-grzywa2 { animation: wlos2-mocno .8s ease-in-out .1s 3; }
+.gest .g-jednorozec .mk-oczy, .gest .g-jednorozec .mk-usta { opacity: 0; }
+.gest .g-jednorozec .mk-oczy-radosne, .gest .g-jednorozec .mk-usta-otwarte { opacity: 1; }
+@keyframes czaruje { 12% { scale: 1.09 .88; } 28% { translate: 0 -24px; scale: .95 1.07; } 42% { translate: 0 0; scale: 1.05 .94; } 52% { scale: 1 1; } 64% { rotate: -4deg; } 78% { rotate: 4deg; } }
+@keyframes czaruje-glowa { 12% { rotate: 7deg; translate: 0 5px; } 26% { rotate: -9deg; } 44% { rotate: 3deg; } 66% { rotate: 6deg; } 80% { rotate: -6deg; } }
+@keyframes tecza { 0%, 12% { stroke-dashoffset: 100; opacity: 1; } 48%, 78% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes iskra { 0% { opacity: 0; scale: .1; translate: 0 26px; } 25% { opacity: 1; scale: 1.15; } 70% { opacity: 1; scale: 1; rotate: 60deg; } 100% { opacity: 0; scale: .5; translate: 0 -16px; rotate: 110deg; } }
+
+.gest :is(.g-kon, .g-panda, .g-jednorozec) .mk-usta-o { opacity: 0; }
+
+/* ==================== Znaczniki na drodze ==================== */
+.motorek svg { display: block; width: 100%; overflow: visible; }
+.pj-usta { scale: .8 .35; }
+
+/* ---------- Na postoju, seria co 18 s ---------- */
+.zyje .pj-ogon { animation: pj-ogon 1.4s ease-in-out 2; }
+.zyje .pj-ogon2 { animation: pj-ogon 1.4s ease-in-out .12s 2; }
+.zyje .pj-ogon3 { animation: pj-ogon3 1.4s ease-in-out .24s 2; }
+.zyje .pj-oko { animation: mrug .7s 1.3s; }
+.zyje .pj-ucho { animation: ucho .8s ease-in-out .8s; }
+.zyje .pj-glowa { animation: pj-spojrzenie 3s ease-in-out .3s; }
+.zyje .pj-szal { animation: pj-szal 1.6s ease-in-out 2; }
+.zyje .pj-szal2 { animation: pj-szal2 1.6s ease-in-out .14s 2; }
+.zyje .pj-motor .pj-buda { animation: silnik .14s linear 20; }
+.zyje .pj-motor .pj-ramie { animation: pj-macha-ramie 2.6s ease-in-out .3s; }
+.zyje .pj-motor .pj-lokiec { animation: pj-macha-lokiec 2.6s ease-in-out .3s; }
+.zyje .pj-usta { animation: pj-smiech 2.6s ease-in-out .3s; }
+.zyje .pj-pilka { animation: pj-podbija 1s ease-in-out .5s 2; }
+.zyje .pj-lis .pj-udo.pj-a { animation: pj-kopie 1s ease-in-out .5s 2; }
+.zyje .pj-panda .pj-ramie.pj-b { animation: pj-panda-macha .5s ease-in-out .4s 4; }
+.zyje .pj-panda .pj-kula { animation: pj-kiwa 1.5s ease-in-out 2; }
+.zyje .pj-wlos { animation: pj-wlos 1.5s ease-in-out 2; }
+.zyje .pj-wlos2 { animation: pj-wlos2 1.5s ease-in-out .15s 2; }
+.zyje .pj-szyja { animation: pj-kiwa-szyja 3s ease-in-out; }
+.zyje .pj-kon-udo.n4 { animation: pj-grzebie 1s ease-in-out .4s 2; }
+.zyje .pj-kon-lydka.n4 { animation: pj-grzebie-lydka 1s ease-in-out .4s 2; }
+.zyje .pj-skrzydlo { animation: pj-skrzydlo .7s ease-in-out .3s 3; }
+@keyframes pj-ogon { 30% { rotate: -12deg; } 70% { rotate: 14deg; } }
+@keyframes pj-ogon3 { 30% { rotate: -24deg; } 70% { rotate: 26deg; } }
+@keyframes pj-spojrzenie { 20%, 70% { rotate: -9deg; translate: -1px 0; } }
+@keyframes pj-szal { 30% { rotate: 9deg; } 70% { rotate: -7deg; } }
+@keyframes pj-szal2 { 30% { rotate: -18deg; } 70% { rotate: 20deg; } }
+@keyframes silnik { 50% { translate: .4px -.8px; } }
+@keyframes pj-macha-ramie { 15%, 80% { rotate: -36deg; } }
+@keyframes pj-macha-lokiec { 15%, 80% { rotate: 14deg; } 28%, 54% { rotate: 36deg; } 41%, 67% { rotate: 0deg; } }
+@keyframes pj-smiech { 15%, 80% { scale: 1.1 1; } }
+@keyframes pj-podbija { 20% { translate: 0 0; } 50% { translate: 2px -26px; animation-timing-function: ease-in; } 80% { translate: 0 0; } }
+@keyframes pj-kopie { 8% { rotate: 12deg; } 22% { rotate: -46deg; } 45% { rotate: 0deg; } }
+@keyframes pj-panda-macha { 50% { rotate: -38deg; } }
+@keyframes pj-kiwa { 25% { rotate: -6deg; } 75% { rotate: 6deg; } }
+@keyframes pj-wlos { 30% { rotate: 8deg; } 70% { rotate: -6deg; } }
+@keyframes pj-wlos2 { 30% { rotate: 18deg; } 70% { rotate: -14deg; } }
+@keyframes pj-kiwa-szyja { 20% { rotate: 8deg; } 45% { rotate: -5deg; } 70% { rotate: 6deg; } }
+@keyframes pj-grzebie { 30% { rotate: -42deg; } 60% { rotate: 14deg; } }
+@keyframes pj-grzebie-lydka { 30% { rotate: 70deg; } 60% { rotate: 6deg; } }
+@keyframes pj-skrzydlo { 50% { rotate: -30deg; scale: 1 .7; } }
+
+/* ---------- Jazda (2,4 s, CZAS_JAZDY w app.js) ---------- */
+.jedzie .pj-ped { animation: ped .3s linear .4s 6; }
+.jedzie .pj-oko { animation: mrug .7s 1.3s; }
+@keyframes ped { 0% { opacity: 0; translate: 16px 0; } 40% { opacity: .9; } 100% { opacity: 0; translate: -18px 0; } }
+
+/* Motor: przysiad na zawieszeniu, jazda na tylnym kole, lądowanie, pęd, hamowanie przodem */
+.jedzie .pj-motor .pj-jazda { animation: jazda-motor 2.4s ease-in-out; }
+.jedzie .pj-kolo { animation: kolo .3s linear 8; }
+.jedzie .pj-motor .pj-buda { animation: buda 2.4s ease-in-out; }
+.jedzie .pj-kierowca { animation: kierowca 2.4s ease-in-out; }
+.jedzie .pj-motor .pj-glowa { animation: kierowca-glowa 2.4s ease-in-out; }
+.jedzie .pj-gogle { animation: pj-gogle 2.4s ease-in-out; }
+.jedzie .pj-swiatlo { animation: swiatlo 2.4s linear; }
+.jedzie .pj-szal { animation: lopot .22s ease-in-out infinite; }
+.jedzie .pj-szal2 { animation: lopot2 .22s ease-in-out .06s infinite; }
+.jedzie .pj-ogon { animation: pedzi-ogon 2.4s ease-in-out; }
+.jedzie .pj-ogon2 { animation: lopot .3s ease-in-out infinite; }
+.jedzie .pj-ogon3 { animation: lopot2 .3s ease-in-out .08s infinite; }
+.jedzie .pj-ucho { animation: ucho-pod-wiatr 2.4s ease-in-out; }
+.jedzie .pj-usta { animation: pj-smiech 2.4s ease-in-out; }
+@keyframes kolo { to { rotate: 360deg; } }
+@keyframes jazda-motor { 0%, 100% { rotate: 0deg; translate: 0 0; } 7% { rotate: 2deg; translate: -3px 0; } 18% { rotate: -27deg; } 30% { rotate: -22deg; } 41% { rotate: 0deg; animation-timing-function: linear; } 46% { translate: 0 -5px; rotate: -3deg; } 52% { translate: 0 0; rotate: 0deg; } 66% { translate: 0 -3px; } 72% { translate: 0 0; } 82% { rotate: 0deg; } 89% { rotate: 6deg; translate: 3px -5px; } 95% { rotate: -2deg; translate: 0 0; } }
+@keyframes buda { 0%, 100% { translate: 0 0; } 7% { translate: 0 3px; } 18% { translate: 0 -1px; } 41% { translate: 0 5px; } 46% { translate: 0 -3px; } 52% { translate: 0 3px; } 60%, 72% { translate: 0 1px; } 66% { translate: 0 -2px; } 89% { translate: 0 3px; } 95% { translate: 0 -1px; } }
+@keyframes kierowca { 7% { rotate: -5deg; } 18%, 30% { rotate: 7deg; } 41% { translate: 0 2px; } 47% { rotate: 3deg; translate: 0 -5px; } 54%, 80% { rotate: 6deg; translate: 0 0; } 89% { rotate: 9deg; } 96% { rotate: -5deg; } }
+@keyframes kierowca-glowa { 7% { rotate: -6deg; } 18%, 30% { rotate: 10deg; } 42% { rotate: 4deg; translate: 0 3px; } 48% { rotate: -6deg; translate: 0 -3px; } 56%, 80% { rotate: -7deg; } 89% { rotate: 6deg; } 96% { rotate: -7deg; } }
+@keyframes pj-gogle { 0%, 100% { translate: 0 0; } 8%, 86% { translate: 0 11px; } }
+@keyframes swiatlo { 0%, 100% { opacity: 0; } 10%, 85% { opacity: .4; } }
+@keyframes lopot { 25% { rotate: 14deg; } 75% { rotate: -12deg; } }
+@keyframes lopot2 { 25% { rotate: -26deg; } 75% { rotate: 24deg; } }
+@keyframes pedzi-ogon { 12%, 84% { rotate: 16deg; } 94% { rotate: -20deg; } }
+@keyframes ucho-pod-wiatr { 12%, 82% { rotate: -20deg; } 92% { rotate: 12deg; } }
+
+/* Lis: bieg z ugiętymi kolanami, piłka prowadzona przed nogą */
+.jedzie .pj-biegacz { animation: biegnie .24s ease-in-out infinite; }
+.jedzie .pj-lis .pj-udo { animation: bieg-udo .48s ease-in-out infinite; }
+.jedzie .pj-lis .pj-lydka { animation: bieg-lydka .48s ease-in-out infinite; }
+.jedzie .pj-lis .pj-ramie { animation: bieg-reka .48s ease-in-out infinite; }
+.jedzie .pj-lis .pj-b { animation-delay: -.24s; }
+.jedzie .pj-lis .pj-glowa { animation: pj-kiwa .48s ease-in-out infinite; }
+.jedzie .pj-toczy { animation: kolo .4s linear 6; }
+.jedzie .pj-pilka { animation: prowadzi .48s ease-in-out infinite; }
+@keyframes biegnie { 0%, 100% { translate: 0 0; rotate: 6deg; } 50% { translate: 0 -7px; rotate: 9deg; } }
+@keyframes bieg-udo { 0%, 100% { rotate: -58deg; } 50% { rotate: 46deg; } }
+@keyframes bieg-lydka { 0%, 100% { rotate: 34deg; } 25% { rotate: 14deg; } 50% { rotate: 44deg; } 75% { rotate: 98deg; } }
+@keyframes bieg-reka { 0%, 100% { rotate: 50deg; } 50% { rotate: -54deg; } }
+@keyframes prowadzi { 35% { translate: 13px -3px; } 70% { translate: 3px 0; } }
+
+/* Panda: chowa głowę, zwija się i toczy, na końcu rozkłada łapki */
+.jedzie .pj-kula { animation: turla 2.4s; }
+.jedzie .pj-chowa { animation: chowa 2.4s ease-in-out; }
+.jedzie .pj-panda .pj-ramie.pj-a { animation: zwija-a 2.4s ease-in-out; }
+.jedzie .pj-panda .pj-ramie.pj-b { animation: zwija-b 2.4s ease-in-out; }
+@keyframes turla { 0% { rotate: 0deg; animation-timing-function: ease-out; } 9% { rotate: -12deg; scale: 1.05 .92; animation-timing-function: cubic-bezier(.3, .1, .6, 1); } 84% { rotate: 1090deg; scale: 1 1; } 91% { rotate: 1072deg; } 100% { rotate: 1080deg; } }
+@keyframes chowa { 12%, 80% { translate: 0 18px; scale: .92; } 92% { translate: 0 -4px; } }
+.pj-chowa { transform-origin: 78px 60px; }
+@keyframes zwija-a { 12%, 80% { rotate: -40deg; } 92% { rotate: 60deg; } }
+@keyframes zwija-b { 12%, 80% { rotate: 60deg; } 92% { rotate: -40deg; } }
+
+/* Kucyk i jednorożec: galop, każda noga w swojej fazie; grzywa i ogon płyną za ruchem */
+.jedzie .pj-galop { animation: galop .46s ease-in-out infinite; }
+.jedzie .pj-szyja { animation: galop-szyja .46s ease-in-out infinite; }
+.jedzie .pj-kon-udo { animation: galop-udo .46s ease-in-out infinite; }
+.jedzie .pj-kon-lydka { animation: galop-lydka .46s ease-in-out infinite; }
+.jedzie :is(.pj-kon-udo, .pj-kon-lydka).n1 { animation-delay: -.05s; }
+.jedzie :is(.pj-kon-udo, .pj-kon-lydka).n2 { animation-delay: -.12s; }
+.jedzie :is(.pj-kon-udo, .pj-kon-lydka).n3 { animation-delay: -.26s; }
+.jedzie :is(.pj-kon-udo, .pj-kon-lydka).n4 { animation-delay: -.33s; }
+.jedzie .pj-wlos { animation: wieje .46s ease-in-out infinite; }
+.jedzie .pj-wlos2 { animation: wieje2 .46s ease-in-out .07s infinite; }
+.jedzie :is(.pj-wlos, .pj-wlos2).g1 { animation-delay: .05s; }
+.jedzie :is(.pj-wlos, .pj-wlos2).g2 { animation-delay: .1s; }
+.jedzie .pj-skrzydlo { animation: pj-skrzydlo .3s ease-in-out infinite; }
+@keyframes galop { 0%, 100% { translate: 0 0; rotate: 4deg; } 30% { translate: 0 -9px; rotate: -3deg; } 60% { translate: 0 -5px; rotate: -5deg; } 85% { translate: 0 1px; rotate: 2deg; } }
+@keyframes galop-szyja { 0%, 100% { rotate: 12deg; } 50% { rotate: -3deg; } }
+@keyframes galop-udo { 0%, 100% { rotate: -48deg; } 50% { rotate: 44deg; } }
+@keyframes galop-lydka { 0%, 100% { rotate: 20deg; } 25% { rotate: 4deg; } 50% { rotate: 30deg; } 75% { rotate: 92deg; } }
+@keyframes wieje { 0%, 100% { rotate: 24deg; } 50% { rotate: 40deg; } }
+@keyframes wieje2 { 0%, 100% { rotate: -14deg; } 50% { rotate: 22deg; } }

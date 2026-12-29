@@ -162,7 +162,7 @@ p { margin: .45em 0; }
 }
 .naglowek:not(:has(.postep)) .cisza { margin-left: auto; }
 
-.droga { position: relative; height: 66px; margin-top: 4px; --szer: calc(100% - 52px); }
+.droga { position: relative; height: 76px; margin-top: 2px; --szer: calc(100% - 72px); }
 .droga-asfalt {
   position: absolute; left: 0; right: 0; bottom: 6px; height: 20px; border-radius: 999px;
   background: #495057; border: 3px solid var(--kontur); overflow: hidden;
@@ -175,7 +175,7 @@ p { margin: .45em 0; }
 @keyframes pasy { to { transform: translateX(-26px); } }
 .flaga, .meta, .motorek {
   position: absolute; translate: -50% 0;
-  left: calc(26px + var(--szer) * var(--x));
+  left: calc(36px + var(--szer) * var(--x));
 }
 .flaga {
   --x: calc(var(--i) / (var(--n) + 1));
@@ -190,21 +190,9 @@ p { margin: .45em 0; }
 .meta { --x: 1; bottom: 24px; font-size: 38px; line-height: 1; }
 .motorek {
   --x: calc(var(--p) / (var(--n) + 1));
-  bottom: 14px; width: 62px; z-index: 2;
-  transition: --p 1.4s cubic-bezier(.45, .05, .25, 1);
+  bottom: 13px; width: 78px; margin-left: -11px; /* nie zasłania numeru następnej stacji */ z-index: 2;
+  transition: --p 2.4s cubic-bezier(.5, .02, .2, 1);
 }
-.motorek svg { display: block; width: 100%; overflow: visible; }
-.motorek .mt-kolo { transform-box: fill-box; transform-origin: center; }
-.motorek.jedzie .mt-kolo { animation: kolo .28s linear infinite; }
-/* Znacznik rusza się tylko w czasie jazdy; na postoju stoi i nie zużywa baterii. */
-.motorek.jedzie svg { animation: podskok-motor .12s ease-in-out infinite alternate; }
-.mt-kierowca { transform-box: fill-box; transform-origin: 45% 100%; }
-.mt-glowa { transform-box: fill-box; transform-origin: 30% 90%; }
-.jedzie .mt-kierowca { animation: kiwaj .5s ease-in-out infinite alternate; }
-.jedzie .mt-glowa { animation: kiwaj .4s ease-in-out infinite alternate-reverse; }
-@keyframes kolo { to { rotate: 360deg; } }
-@keyframes podskok-motor { to { translate: 0 -2px; } }
-@keyframes kiwaj { from { rotate: -4deg; } to { rotate: 4deg; } }
 
 /* ---------- Panele ---------- */
 .panel {
@@ -273,84 +261,7 @@ p { margin: .45em 0; }
 /* ---------- Maskotka ---------- */
 .maskotka { width: 128px; flex: none; }
 .maskotka.maly { width: 86px; }
-.maskotka svg { display: block; width: 100%; height: auto; overflow: visible; }
-.maskotka [class^="mk-"] { transform-box: view-box; }
-/* Oddycha cały blok (to tanie, animacja na samym svg już nie), a ogon, głowa i oczy ruszają się seriami — klasa .zyje co kilka
-   sekund (js/maskotka.js). Ruch części SVG bez przerwy zjadał pół sekundy pracy procesora na sekundę. */
-.maskotka { transform-origin: 50% 98%; animation: oddech 2.6s ease-in-out infinite; }
-.zyje .mk-ogon { animation: ogon 1.2s ease-in-out 2; }
-.zyje .mk-glowa { animation: glowa 2.4s ease-in-out; }
-.zyje .mk-oko { animation: mrug 2.4s; }
-.mk-ogon { transform-origin: 142px 196px; }
-.mk-cialo { transform-origin: 100px 232px; }
-.mk-glowa { transform-origin: 100px 150px; transition: rotate .4s var(--sprezyna); }
-.mk-uszy { transition: translate .3s; }
-.mk-reka { transform-origin: 136px 172px; transition: rotate .4s var(--sprezyna); }
-.mk-oko { transform-box: fill-box !important; transform-origin: center; }
-.mk-zrenice { translate: var(--ox, 0) var(--oy, 0); transition: translate .25s ease-out; }
-.mk-oczy, .mk-oczy-radosne, .mk-usta, .mk-usta-otwarte { transition: opacity .15s; }
-.mk-oczy-radosne, .mk-usta-otwarte, .mk-usta-o, .mk-brwi, .mk-iskry { opacity: 0; }
-.mk-usta-otwarte { transform-box: fill-box !important; transform-origin: top center; }
-.mk-cien { transform-box: fill-box !important; transform-origin: center; }
-@keyframes ogon { 25% { rotate: -10deg; } 75% { rotate: 12deg; } }
-@keyframes oddech { 50% { scale: 1 1.025; } }
-@keyframes glowa { 25% { rotate: -3deg; } 75% { rotate: 3.5deg; } }
-@keyframes mrug { 0%, 40%, 50%, 100% { scale: 1 1; } 45% { scale: 1 .08; } }
-
-.mk-reka-gora { transform-origin: 140px 176px; opacity: 0; }
-/* Machanie: spoczywająca łapa znika, uniesiona (osobny rysunek) kiwa się wokół barku. */
-.maskotka:is(.macha, .cieszy, .tanczy) .mk-reka { opacity: 0; }
-.maskotka:is(.macha, .cieszy, .tanczy) .mk-reka-gora { opacity: 1; }
-.maskotka.zyje:is(.macha, .cieszy, .tanczy) .mk-reka-gora { animation: machaj .8s ease-in-out 3; }
-@keyframes machaj { 25% { rotate: -10deg; } 75% { rotate: 16deg; } }
-.maskotka.mowi .mk-usta { opacity: 0; }
-.maskotka.mowi .mk-usta-otwarte { opacity: 1; animation: gadaj .2s ease-in-out infinite alternate; }
-@keyframes gadaj { from { scale: 1 .35; } to { scale: 1 1; } }
-.maskotka.cieszy .mk-oczy { opacity: 0; }
-.maskotka.cieszy .mk-oczy-radosne, .maskotka.cieszy .mk-usta-otwarte { opacity: 1; }
-.maskotka.cieszy .mk-usta { opacity: 0; }
-.maskotka.cieszy svg { animation: skok .55s cubic-bezier(.3, .7, .4, 1.5) 2; }
-.maskotka.cieszy .mk-cien { animation: cien-skok .55s ease-in-out 2; }
-@keyframes skok { 0%, 100% { translate: 0 0; scale: 1 1; } 15% { scale: 1.08 .9; } 50% { translate: 0 -34px; scale: .95 1.06; } }
-@keyframes cien-skok { 50% { scale: .6; opacity: .06; } }
-.maskotka.smutny .mk-glowa { animation: none; rotate: -13deg; }
-.maskotka.smutny .mk-uszy { translate: 0 7px; }
-.maskotka.tanczy svg { animation: taniec .9s ease-in-out infinite; }
-.maskotka.tanczy .mk-oczy { opacity: 0; }
-.maskotka.tanczy .mk-oczy-radosne, .maskotka.tanczy .mk-usta-otwarte { opacity: 1; }
-.maskotka.tanczy .mk-usta { opacity: 0; }
-@keyframes taniec { 0%, 100% { rotate: -7deg; translate: 0 0; } 25% { translate: 0 -14px; } 50% { rotate: 7deg; translate: 0 0; } 75% { translate: 0 -14px; } }
-
-/* Zdziwienie: wielkie oczy, buzia w „o”, brwi w górze */
-.maskotka.zdziwiony .mk-usta, .maskotka.mysli .mk-usta { opacity: 0; }
-.maskotka:is(.zdziwiony, .mysli) .mk-usta-o, .maskotka:is(.zdziwiony, .mysli) .mk-brwi { opacity: 1; }
-.maskotka.zdziwiony .mk-oczy { scale: 1.18; transform-origin: 100px 98px; }
-.maskotka.zdziwiony .mk-uszy { translate: 0 -5px; }
-.maskotka.zdziwiony .mk-brwi { translate: 0 -4px; }
-/* Myślenie: głowa na bok, wzrok w górę, jedna brew wyżej */
-.maskotka.mysli .mk-glowa { animation: none; rotate: 8deg; }
-.maskotka.mysli .mk-zrenice { translate: 3px -4px; }
-.maskotka.mysli .mk-usta-o { transform-box: fill-box !important; transform-origin: center; scale: .6; translate: 6px 0; }
-.maskotka.mysli .mk-brwi { transform-box: fill-box !important; transform-origin: center; rotate: -7deg; }
-.maskotka.mowi:is(.zdziwiony, .mysli) .mk-usta-o { opacity: 0; }
-
-/* Popis po dotknięciu — każdy gatunek ma własny (klasa g-… na rysunku) */
-.maskotka { cursor: pointer; }
-.gest .g-tygrys .mk-gogle { animation: gogle 1.6s ease-in-out; }
-@keyframes gogle { 25%, 75% { translate: 0 30px; scale: 1.12; } }
-.mk-gogle { transform-origin: 100px 66px; }
-.gest .g-lis .mk-pilka { animation: podbij .8s cubic-bezier(.3, .6, .5, 1) 2; }
-.mk-pilka { transform-origin: 34px 212px; }
-@keyframes podbij { 50% { translate: 0 -120px; rotate: 200deg; } 100% { rotate: 360deg; } }
-.gest .g-kon .mk-glowa { animation: parska .4s ease-in-out 4 alternate; }
-@keyframes parska { from { rotate: -9deg; } to { rotate: 11deg; translate: 0 -4px; } }
-.gest .g-panda .mk-bambus { animation: chrup .4s ease-in-out 4; }
-@keyframes chrup { 0%, 100% { translate: 34px -34px; rotate: 26deg; } 50% { translate: 38px -40px; rotate: 30deg; } }
-.mk-bambus { transform-origin: 26px 190px; }
-.gest .g-panda .mk-usta { opacity: 0; }
-.gest .g-panda .mk-usta-otwarte { opacity: 1; animation: gadaj .2s ease-in-out 8 alternate; }
-.gest .g-jednorozec .mk-iskry { animation: iskry 1.6s ease-out; transform-box: fill-box; transform-origin: center; }
-@keyframes iskry { 0% { opacity: 0; scale: .2; } 30% { opacity: 1; } 70% { opacity: 1; rotate: 30deg; } 100% { opacity: 0; scale: 1.5; rotate: 60deg; } }
+/* Ruch maskotek i znaczników na drodze: css/postacie.css */
 
 /* Dymek z wypowiedzią maskotki */
 .scena-maskotki, .pytanie { display: flex; align-items: center; gap: 10px; }
@@ -642,18 +553,6 @@ p { margin: .45em 0; }
 .skaner-info { position: relative; color: #fff; font-weight: 800; font-size: 24px; text-align: center; padding: 0 16px; margin: 0; text-shadow: 0 2px 6px #000; }
 .skaner .przycisk { position: relative; width: auto; padding: 10px 28px; }
 
-/* ---------- Znaczniki drogi: kucyk galopuje, piłka i panda się toczą ---------- */
-.motorek .kn-noga { transform-box: fill-box; transform-origin: 50% 0; }
-.motorek.jedzie .kn-noga { animation: noga .14s ease-in-out infinite alternate; }
-.motorek.jedzie .kn-b { animation-direction: alternate-reverse; }
-.motorek .kn-glowa { transform-box: fill-box; transform-origin: 20% 80%; }
-.motorek.jedzie .kn-glowa { animation: kiwaj .5s ease-in-out infinite alternate; }
-.motorek.jedzie .kn-cialo { animation: galop .28s ease-in-out infinite alternate; }
-@keyframes noga { from { rotate: -14deg; } to { rotate: 14deg; } }
-@keyframes galop { to { translate: 0 -5px; rotate: -3deg; } }
-.motorek .mt-toczy { transform-box: fill-box; transform-origin: center; }
-.motorek.jedzie .mt-toczy { animation: kolo .45s linear infinite; }
-
 /* ---------- Motywy gier ---------- */
 [data-styl="pilka"] {
   --tlo-gora: #e7f5ff; --tlo-dol: #d3f9d8;
@@ -716,6 +615,6 @@ p { margin: .45em 0; }
 /* ---------- Ogranicz ruch: zostaje tylko to, co niesie informację ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-  .mk-zrenice { translate: none !important; }
+  .mk-zrenice, .mk-twarz, .mk-pysk { translate: none !important; }
   .opcja.zla { background: #ffe3e3; }
 }
