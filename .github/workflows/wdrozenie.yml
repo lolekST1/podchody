@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   testy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.56 nie obsługuje 26.04, na które wskazuje już ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
