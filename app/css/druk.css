@@ -43,6 +43,7 @@ body { margin: 0; background: #e9ecef; color: #111; font-family: system-ui, -app
 .sciagawka th, .sciagawka td { border: .4mm solid #333; padding: 2mm; text-align: left; vertical-align: top; }
 .sciagawka th { background: #eee; }
 .sciagawka ol { margin: 2mm 0; padding-left: 6mm; }
+.sciagawka .obr { width: 7mm; height: 7mm; vertical-align: middle; }
 .sciagawka .duze { font-size: 7mm; font-weight: 800; }
 
 @page { size: A4 portrait; margin: 0; }
@@ -59,4 +60,4 @@ body { margin: 0; background: #e9ecef; color: #111; font-family: system-ui, -app
 
 /* Na wydruku maskotka stoi spokojnie: bez uniesionej łapki i bez otwartego pyszczka
    (te części pokazuje dopiero animacja w grze). */
-.ikona-druk .mk-reka-gora, .ikona-druk .mk-oczy-radosne, .ikona-druk .mk-usta-otwarte { display: none; }
+.ikona-druk :is(.mk-reka-gora, .mk-oczy-radosne, .mk-usta-otwarte, .mk-usta-o, .mk-brwi, .mk-iskry) { display: none; }

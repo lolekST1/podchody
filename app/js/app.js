@@ -5,8 +5,10 @@ import {
 } from './logika.js';
 import { mow, przerwijMowe, mowaDostepna } from './mowa.js';
 import { otworzSkaner } from './skaner.js';
-import { maskotkaSVG, nastroj } from './maskotka.js';
-import { skrzyniaSVG, pojazdSVG } from './sceny.js';
+import { maskotkaSVG, nastroj, gest } from './maskotka.js';
+import { pojazdSVG } from './sceny.js';
+import { skarbSVG } from './skarby.js';
+import { obrazek } from './obrazki.js';
 import { wybuch, deszcz, fontanna, spaliny, dzwiek, wibruj, czyCisza, przelaczCisze } from './efekty.js';
 
 const $ekran = document.getElementById('ekran');
@@ -49,7 +51,13 @@ function pokaz(html, { rodzic = true, klasa = '' } = {}) {
   const tytul = $ekran.querySelector('h1');
   if (tytul) tytul.setAttribute('tabindex', '-1');
   podepnijNaglowek();
+  // Rysunki poza ekranem stoją — animowanie tego, czego nie widać, tylko zjada baterię.
+  widoczne?.disconnect();
+  $ekran.querySelectorAll('.maskotka, .radar, .medal, .scena-skarbu, .naglowek').forEach((el) => widoczne?.observe(el));
 }
+const widoczne = 'IntersectionObserver' in window
+  ? new IntersectionObserver((wpisy) => wpisy.forEach((w) => w.target.classList.toggle('poza-ekranem', !w.isIntersecting)))
+  : null;
 const na = (sel, fn, zdarzenie = 'click') => $ekran.querySelectorAll(sel).forEach((el) => el.addEventListener(zdarzenie, fn));
 const liczbaStacji = () => gra.stacje.length;
 const czytaTryb = (czesc) => stan && potrzebneCzesci(stan.tryb).includes(czesc);
@@ -64,7 +72,7 @@ const motyw = () => ({
   okrzyk: gra.motyw.okrzyk ?? 'Hurra! Jedziemy dalej!',
   dzwiekRuchu: gra.motyw.dzwiekRuchu ?? 'wrrum',
 });
-const maskotka = (klasa = '', etykieta) => `<div class="maskotka ${klasa}" aria-hidden="${etykieta ? 'false' : 'true'}">${maskotkaSVG({ gatunek: motyw().gatunek, etykieta })}</div>`;
+const maskotka = (klasa = '', etykieta) => `<div class="maskotka zyje ${klasa}" aria-hidden="${etykieta ? 'false' : 'true'}">${maskotkaSVG({ gatunek: motyw().gatunek, etykieta })}</div>`;
 
 function naglowek() {
   const n = liczbaStacji();
@@ -74,12 +82,12 @@ function naglowek() {
     <div class="droga" style="--n:${n}" data-droga="${pozycja}">
       <div class="droga-asfalt"><div class="droga-pasy"></div></div>
       ${gra.stacje.map((s) => `<span class="flaga ${s.nr <= zrobione ? 'zdobyta' : ''} ${s.nr === zrobione + 1 ? 'nastepna' : ''}" style="--i:${s.nr}">${s.nr}</span>`).join('')}
-      <span class="meta" aria-hidden="true">🎁</span>
+      <span class="meta" aria-hidden="true">${obrazek(gra.motyw.skarb.ikona ?? '🎁')}</span>
       <div class="motorek" style="--p:${postepNaDrodze ?? pozycja}">${pojazdSVG(motyw().pojazd)}</div>
     </div>`;
   return `<header class="naglowek" ${wej(0)}>
     <div class="naglowek-gora">
-      <span class="tytul-gry"><span class="ikony" aria-hidden="true">${esc(gra.motyw.ikona)}</span><span class="nazwa">${esc(gra.tytul)}</span></span>
+      <span class="tytul-gry"><span class="ikony" aria-hidden="true">${obrazek(gra.motyw.ikona)}</span><span class="nazwa">${esc(gra.tytul)}</span></span>
       ${stan ? `<span class="postep" aria-label="Zaliczone karty">${zrobione} / ${n} ✅</span>` : ''}
       <button class="cisza" type="button" data-cisza aria-label="${czyCisza() ? 'Włącz dźwięki' : 'Wycisz dźwięki'}">${czyCisza() ? '🔇' : '🔊'}</button>
     </div>
@@ -199,10 +207,9 @@ function ekranGlowny() {
 async function ekranKonfiguracji(poprzedni = {}) {
   let gry = [gra.id];
   try { gry = await listaGier(); } catch { /* offline bez listy — zostaje bieżąca gra */ }
-  const tytuly = {};
-  for (const id of gry) {
-    try { tytuly[id] = id === gra.id ? gra : await wczytajGre(id); } catch { /* pomijamy uszkodzony plik */ }
-  }
+  const wczytane = await Promise.allSettled(gry.map((id) => (id === gra.id ? gra : wczytajGre(id))));
+  const tytuly = {}; // bez gier z uszkodzonym plikiem
+  for (const w of wczytane) if (w.status === 'fulfilled') tytuly[w.value.id] = w.value;
   const wybor = { gra: gra.id, tryb: null, wariant: null };
   const kafel = (atr, wart, emo, tytul, opis) => `<button class="wybor" type="button" data-${atr}="${wart}" aria-pressed="false">
       <span class="emo" aria-hidden="true">${emo}</span><span>${tytul}${opis ? `<small>${opis}</small>` : ''}</span><span class="ptaszek" aria-hidden="true">✓</span></button>`;
@@ -212,7 +219,7 @@ async function ekranKonfiguracji(poprzedni = {}) {
       ${maskotka('macha', `${motyw().imie} macha na powitanie`)}
       <div>
         <p class="nadtytul">Gra terenowa</p>
-        <p class="logo">Podchody</p>
+        <p class="logo napis" data-napis="Podchody"><span>Podchody</span></p>
         <p class="cichy">${esc(gra.tytul)} · ${gra.stacje.length} kart</p>
       </div>
     </section>
@@ -220,7 +227,7 @@ async function ekranKonfiguracji(poprzedni = {}) {
     <p class="cichy" ${wej(1)}>Ten ekran jest dla rodzica. Dzieci zobaczą grę po naciśnięciu „Zaczynamy!”.</p>
     ${Object.keys(tytuly).length > 1 ? `<div class="panel" ${wej(2)}><h2>Gra</h2><div class="wybory">
       ${Object.values(tytuly).map((g) => `<button class="wybor" type="button" data-gra="${esc(g.id)}" aria-pressed="${g.id === gra.id}">
-        <span class="emo">${esc(g.motyw.ikona)}</span><span>${esc(g.tytul)}<small>${esc(g.opis ?? '')}</small></span><span class="ptaszek" aria-hidden="true">✓</span></button>`).join('')}
+        <span class="emo" aria-hidden="true">${obrazek(g.motyw.ikona)}</span><span>${esc(g.tytul)}<small>${esc(g.opis ?? '')}</small></span><span class="ptaszek" aria-hidden="true">✓</span></button>`).join('')}
     </div></div>` : ''}
     <div class="panel" ${wej(2)}><h2>Kto gra?</h2><div class="wybory">
       ${kafel('tryb', 'maluch', '🧸', TRYBY.maluch, 'Zagadka czytana na głos, odpowiedź obrazkiem')}
@@ -302,7 +309,7 @@ function ekranSzukania({ brawo = false, pominieta = false, powitanie = false } =
     <h1 class="centrum tytul-szukania" ${wej(2)}>Szukajcie karty</h1>
     <div class="medal" data-szukana="${nr}" ${wej(3)}><span class="medal-cyfra">${nr}</span></div>
     <div class="panel wskazowka" data-wskazowka ${wej(4)}>
-      ${maluch ? `<div class="radar" aria-hidden="true"><span class="radar-fala"></span><span class="radar-fala"></span><span class="radar-obrazek">${esc(w.obrazek)}</span></div>` : ''}
+      ${maluch ? `<div class="radar" aria-hidden="true"><span class="radar-fala"></span><span class="radar-fala"></span><span class="radar-obrazek">${obrazek(w.obrazek)}</span></div>` : ''}
       <p class="zagadka">${esc(starszak ? w.starszak : w.maluch)}</p>
       ${maluch ? przyciskMowy(w.maluch, '🔊 Posłuchaj, gdzie szukać') : ''}
     </div>
@@ -338,7 +345,7 @@ function ekranStacji(nr, { poSkanie = false } = {}) {
       </div>
       <div class="opcje ${m.opcje.length === 3 ? 'trzy' : ''}">
         ${m.opcje.map((o, i) => `<button class="opcja" type="button" data-opcja="${i}" aria-label="${esc(o.nazwa)}" style="--k:${i}">
-          <span class="${[...o.obrazek].length > 2 ? 'wiele' : ''}" aria-hidden="true">${esc(o.obrazek)}</span></button>`).join('')}
+          <span class="${[...o.obrazek.replaceAll('\uFE0F', '')].length > 1 ? 'wiele' : ''}" aria-hidden="true">${obrazek(o.obrazek)}</span></button>`).join('')}
       </div>
     </div>`;
   };
@@ -411,6 +418,8 @@ function ekranStacji(nr, { poSkanie = false } = {}) {
     }
   });
 
+  // Starszak pisze — maskotka zastanawia się razem z nim.
+  na('[data-odpowiedz] input', () => nastroj('mysli', 1500), 'input');
   na('[data-odpowiedz]', (e) => {
     e.preventDefault();
     const pole = e.currentTarget.elements.odp;
@@ -446,10 +455,10 @@ function ekranStacji(nr, { poSkanie = false } = {}) {
 function ekranKomunikatu(typ, nr) {
   const szukana = stan ? stan.aktualna + 1 : 1;
   const tresci = {
-    'za-wczesnie': { ikona: '🙈', nastroj: 'smutny', tytul: 'To jeszcze nie ta kryjówka!',
+    'za-wczesnie': { ikona: '🙈', nastroj: 'zdziwiony', tytul: 'To jeszcze nie ta kryjówka!',
       tekst: `Ta karta poczeka na swoją kolej. Najpierw znajdźcie kartę nr ${szukana}. Odłóżcie tę kartę tam, gdzie leżała.` },
     'juz-byla': { ikona: '👍', nastroj: 'macha', tytul: 'Tę kartę już znaleźliście!', tekst: `Teraz szukacie karty nr ${szukana}.` },
-    obca: { ikona: '🤔', nastroj: 'smutny', tytul: 'Ta karta nie pasuje do gry', tekst: 'Ten kod jest z innej gry albo z innego wydruku. Poproście rodzica o pomoc.' },
+    obca: { ikona: '🤔', nastroj: 'mysli', tytul: 'Ta karta nie pasuje do gry', tekst: 'Ten kod jest z innej gry albo z innego wydruku. Poproście rodzica o pomoc.' },
     'nie-rozpoczeta': { ikona: '⏳', nastroj: 'macha', tytul: 'Gra jeszcze się nie zaczęła', tekst: 'Poproście rodzica, żeby uruchomił grę na tym telefonie.' },
   }[typ];
   pokaz(`
@@ -477,17 +486,17 @@ function ekranSkarbu() {
   pokaz(`
     ${naglowek()}
     <div class="skarb" data-skarb>
-      <h1 class="tytul-skarbu" ${wej(1)}>${esc(gra.motyw.skarb.tytul)}</h1>
+      <h1 class="tytul-skarbu napis" data-napis="${esc(gra.motyw.skarb.tytul)}" ${wej(1)}><span>${esc(gra.motyw.skarb.tytul)}</span></h1>
       <div class="scena-skarbu" ${wej(2)}>
         <div class="promienie" aria-hidden="true"></div>
-        <button class="skrzynia" type="button" data-skrzynia aria-label="Otwórz skrzynię skarbu">${skrzyniaSVG()}</button>
+        <button class="skrzynia" type="button" data-skrzynia aria-label="Otwórz skarb">${skarbSVG(gra.motyw.styl)}</button>
         ${maskotka('tanczy')}
       </div>
-      <p class="podpowiedz-skrzyni" ${wej(3)}>👆 Dotknijcie skrzyni!</p>
+      <p class="podpowiedz-skrzyni" ${wej(3)}>👆 Dotknijcie skarbu!</p>
       <p class="zagadka" ${wej(3)}>${esc(gra.motyw.skarb.tekst)}</p>
       <div class="panel" ${wej(4)}>
         <h2>Gdzie jest prawdziwy skarb?</h2>
-        <div class="radar" aria-hidden="true"><span class="radar-fala"></span><span class="radar-fala"></span><span class="radar-obrazek">${esc(ostatnia.obrazek)}</span></div>
+        <div class="radar" aria-hidden="true"><span class="radar-fala"></span><span class="radar-fala"></span><span class="radar-obrazek">${obrazek(ostatnia.obrazek)}</span></div>
         <p class="zagadka">${esc(starszak ? ostatnia.starszak : ostatnia.maluch)}</p>
         ${przyciskMowy(ostatnia.maluch)}
       </div>
@@ -626,6 +635,12 @@ function ekranRodzica(komunikat = '') {
 }
 
 $rodzic.addEventListener('click', () => ekranPinu());
+
+// Dotknięta maskotka pokazuje swój popis (lisek podbija piłkę, panda chrupie bambus…).
+$ekran.addEventListener('click', (e) => {
+  const $m = e.target.closest('.maskotka');
+  if ($m && gest($m)) dzwiek('klik');
+});
 
 // ---------- Offline ----------
 if ('serviceWorker' in navigator) {

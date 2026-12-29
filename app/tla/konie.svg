@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f5"/><stop offset=".55" stop-color="#fff6e3"/></linearGradient>
+    <g id="drzewo"><path d="M-9 0 L-6 -60 H6 L9 0 Z" fill="#c08a5a"/><path d="M-46 -46 Q-74 -76 -44 -104 Q-44 -146 0 -146 Q44 -146 44 -104 Q74 -76 46 -46 Q0 -28 -46 -46 Z" fill="#a9d489"/><path d="M-20 -104 q10 -14 22 -2 M10 -74 q10 -12 20 0" fill="none" stroke="#8cc070" stroke-width="5" stroke-linecap="round"/></g>
+    <g id="bela"><ellipse cx="0" cy="0" rx="42" ry="40" fill="#f0cf82"/><path d="M0 -40 H54 Q96 -36 96 0 Q96 36 54 40 H0 Z" fill="#e6bf6c"/><circle r="40" fill="#f7dd9c"/><path d="M0 0 m-6 0 a6 6 0 1 1 12 4 a16 16 0 1 1 -28 -8 a26 26 0 1 1 44 20" fill="none" stroke="#d9ab55" stroke-width="4"/></g>
+    <g id="slup"><rect x="-9" y="-74" width="18" height="96" rx="5" fill="#d2a679"/><path d="M-9 -60 Q0 -84 9 -60" fill="#e0b98f"/></g>
+  </defs>
+  <rect width="1200" height="900" fill="url(#n)"/>
+  <path d="M0 460 Q200 340 420 430 Q640 330 860 420 Q1040 350 1200 430 V900 H0 Z" fill="#dcecb8"/>
+  <path d="M0 540 Q300 430 600 510 Q900 440 1200 530 V900 H0 Z" fill="#cbe39c"/>
+  <use href="#drzewo" transform="translate(700 500) scale(.8)"/><use href="#drzewo" transform="translate(640 506) scale(.6)"/><use href="#drzewo" transform="translate(1000 520) scale(1.3)"/><use href="#drzewo" transform="translate(120 540) scale(1.4)"/>
+  <!-- stajnia -->
+  <g transform="translate(356 300)">
+    <path d="M0 240 V92 L90 14 L180 92 V240 Z" fill="#e59a7c"/><path d="M-16 100 L90 6 L196 100" fill="none" stroke="#b8694c" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="50" y="138" width="80" height="102" fill="#fff3e0"/><path d="M50 138 H130 V240 H50 Z M50 138 L130 240 M130 138 L50 240" fill="none" stroke="#c27a5b" stroke-width="7"/>
+    <circle cx="90" cy="84" r="20" fill="#fff3e0" stroke="#c27a5b" stroke-width="6"/>
+    <path d="M82 80 v8 a8 8 0 0 0 16 0 v-8" fill="none" stroke="#b8694c" stroke-width="5"/>
+    <path d="M14 120 V236 M30 110 V236 M150 110 V236 M166 120 V236" stroke="#d3846a" stroke-width="4"/>
+  </g>
+  <path d="M0 620 Q300 530 600 580 Q900 530 1200 610 V900 H0 Z" fill="#b9db86"/>
+  <use href="#bela" transform="translate(735 566) scale(.8)"/><use href="#bela" transform="translate(238 600)"/><use href="#bela" transform="translate(940 600)"/>
+  <!-- ścieżka i płotek -->
+  <path d="M470 900 Q560 760 520 660 Q490 590 446 540 L472 540 Q560 600 610 670 Q680 770 730 900 Z" fill="#ecd6ac"/>
+  <path d="M0 676 H510 M0 712 H520 M650 676 H1200 M668 712 H1200" stroke="#e0b98f" stroke-width="13"/>
+  <g><use href="#slup" x="60" y="710"/><use href="#slup" x="180" y="710"/><use href="#slup" x="300" y="710"/><use href="#slup" x="410" y="710"/><use href="#slup" x="510" y="710"/><use href="#slup" x="660" y="710"/><use href="#slup" x="770" y="710"/><use href="#slup" x="890" y="710"/><use href="#slup" x="1010" y="710"/><use href="#slup" x="1130" y="710"/></g>
+  <path d="M0 740 Q230 716 440 756 Q300 830 0 830 Z M760 756 Q980 716 1200 740 V830 Q900 830 760 756 Z" fill="#abd276"/>
+</svg>

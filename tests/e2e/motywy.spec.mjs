@@ -56,3 +56,11 @@ test('wybór gry na ekranie rodzica przebiera ekran w jej motyw i zachowuje wybo
   }
   await zrzut(page, 'motyw-wybor-gry');
 });
+
+test('dotknięta maskotka pokazuje popis, a po chwili wraca do spoczynku', async ({ page }) => {
+  await page.goto('./');
+  const m = page.locator('.powitanie-gry .maskotka');
+  await m.click({ force: true }); // maskotka oddycha, więc nigdy nie jest „stabilna”
+  await expect(m).toHaveClass(/gest/);
+  await expect(m).not.toHaveClass(/gest/, { timeout: 4000 });
+});

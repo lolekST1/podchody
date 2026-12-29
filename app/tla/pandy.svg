@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeed5"/><stop offset=".5" stop-color="#f6fcee"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b6e39a"/><stop offset="1" stop-color="#93d07e"/></linearGradient>
+    <g id="lisc"><path d="M0 0 C16 -16 54 -18 84 4 C52 16 18 14 0 0 Z"/></g>
+    <g id="bambus">
+      <rect x="-15" y="-900" width="30" height="900" fill="url(#b)"/>
+      <path d="M-17 -110 H17 M-17 -240 H17 M-17 -370 H17 M-17 -500 H17 M-17 -630 H17 M-17 -760 H17" stroke="#74b866" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g id="kepa" fill="#8fd07f"><use href="#lisc" transform="rotate(-24)"/><use href="#lisc" transform="rotate(18)"/><use href="#lisc" transform="rotate(54) scale(.8)"/></g>
+  </defs>
+  <rect width="1200" height="900" fill="url(#n)"/>
+  <!-- góry we mgle -->
+  <path d="M160 560 L330 280 Q356 250 384 284 L560 560 Z" fill="#cfe8d6"/><path d="M620 560 L800 240 Q830 200 862 244 L1060 560 Z" fill="#cfe8d6"/>
+  <path d="M400 580 L566 360 Q592 330 620 362 L800 580 Z" fill="#bfe0c6"/>
+  <path d="M566 360 Q592 330 620 362 L640 388 Q610 380 596 400 Q576 380 546 388 Z M330 280 Q356 250 384 284 L404 314 Q370 306 352 322 Q334 306 312 310 Z M800 240 Q830 200 862 244 L884 280 Q850 268 830 290 Q806 270 780 278 Z" fill="#fff"/>
+  <g fill="#fff" opacity=".75"><rect x="240" y="470" width="360" height="26" rx="13"/><rect x="520" y="506" width="420" height="24" rx="12"/><rect x="700" y="440" width="240" height="20" rx="10"/></g>
+  <path d="M0 600 Q300 510 600 560 Q900 510 1200 600 V900 H0 Z" fill="#cdeaa6"/>
+  <!-- staw z mostkiem -->
+  <ellipse cx="600" cy="690" rx="250" ry="62" fill="#b5e0ee"/><path d="M430 684 h70 M560 716 h90 M690 676 h60" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M400 668 Q600 540 800 668 L784 682 Q600 574 416 682 Z" fill="#e79c7c"/><path d="M412 630 Q600 502 788 630" fill="none" stroke="#e79c7c" stroke-width="9"/><path d="M450 606 V646 M510 578 V616 M570 566 V602 M630 566 V602 M690 578 V616 M750 606 V646" stroke="#e79c7c" stroke-width="7"/>
+  <g fill="#a9dc8c"><ellipse cx="500" cy="712" rx="24" ry="8"/><ellipse cx="716" cy="704" rx="26" ry="8"/></g><circle cx="720" cy="696" r="8" fill="#ffb3c7"/>
+  <!-- bambusy po bokach -->
+  <use href="#bambus" transform="translate(404 940) rotate(-2)"/><use href="#bambus" transform="translate(452 760) rotate(2) scale(.72 .8)"/>
+  <use href="#bambus" transform="translate(800 940) rotate(2)"/><use href="#bambus" transform="translate(752 750) rotate(-2) scale(.72 .8)"/>
+  <use href="#bambus" x="70" y="920"/><use href="#bambus" x="170" y="920"/><use href="#bambus" x="286" y="920"/><use href="#bambus" x="920" y="920"/><use href="#bambus" x="1030" y="920"/><use href="#bambus" x="1140" y="920"/>
+  <use href="#kepa" transform="translate(400 310)"/><use href="#kepa" transform="translate(462 420) scale(.8)"/><use href="#kepa" transform="translate(806 240) scale(-1 1)"/><use href="#kepa" transform="translate(746 400) scale(-.8 .8)"/>
+  <use href="#kepa" transform="translate(180 300) scale(1.2)"/><use href="#kepa" transform="translate(1024 330) scale(-1.2 1.2)"/><use href="#kepa" transform="translate(290 520)"/><use href="#kepa" transform="translate(916 500) scale(-1 1)"/>
+  <path d="M0 780 Q300 730 600 790 Q900 730 1200 780 V900 H0 Z" fill="#bce392"/>
+</svg>

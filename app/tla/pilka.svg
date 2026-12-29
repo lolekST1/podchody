@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9dcfb"/><stop offset=".55" stop-color="#f0f8ff"/></linearGradient>
+    <pattern id="kibice" width="60" height="44" patternUnits="userSpaceOnUse">
+      <rect width="60" height="44" fill="#b9cfe6"/>
+      <circle cx="10" cy="12" r="7" fill="#ffd8a8"/><circle cx="30" cy="10" r="7" fill="#fff"/><circle cx="50" cy="13" r="7" fill="#ffc9c9"/>
+      <circle cx="20" cy="33" r="7" fill="#a5d8ff"/><circle cx="40" cy="32" r="7" fill="#ffec99"/><circle cx="60" cy="34" r="7" fill="#fff"/><circle cx="0" cy="34" r="7" fill="#fff"/>
+    </pattern>
+    <g id="maszt">
+      <path d="M-6 0 L-4 -300 H4 L6 0 Z" fill="#9fb4c9"/><path d="M-5 -60 L5 -110 M5 -60 L-5 -110 M-5 -160 L4 -210 M5 -160 L-4 -210" stroke="#8399b0" stroke-width="3"/>
+      <rect x="-48" y="-352" width="96" height="56" rx="8" fill="#8399b0"/>
+      <g fill="#fff9db"><circle cx="-30" cy="-338" r="9"/><circle cx="0" cy="-338" r="9"/><circle cx="30" cy="-338" r="9"/><circle cx="-30" cy="-312" r="9"/><circle cx="0" cy="-312" r="9"/><circle cx="30" cy="-312" r="9"/></g>
+    </g>
+  </defs>
+  <rect width="1200" height="900" fill="url(#n)"/>
+  <use href="#maszt" x="432" y="500"/><use href="#maszt" x="772" y="500"/><use href="#maszt" x="140" y="520"/><use href="#maszt" x="1060" y="520"/>
+  <!-- trybuny -->
+  <path d="M0 330 Q600 430 1200 330 V600 H0 Z" fill="url(#kibice)"/>
+  <path d="M0 310 Q600 410 1200 310 V340 Q600 440 0 340 Z" fill="#7fa6cf"/>
+  <g fill="#fff"><path d="M420 372 l34 5 -4 26 -34 -5 z M780 372 l-34 5 4 26 34 -5 z" opacity=".9"/></g>
+  <path d="M0 500 Q600 550 1200 500 V560 H0 Z" fill="#fff"/>
+  <path d="M0 512 Q600 562 1200 512 V560 H0 Z" fill="#91bfe8"/>
+  <!-- murawa w pasy -->
+  <path d="M0 540 Q600 570 1200 540 V900 H0 Z" fill="#a6e3a1"/>
+  <g fill="#95d991"><path d="M560 556 H640 L690 900 H510 Z"/><path d="M400 553 H480 L330 900 H150 Z"/><path d="M720 553 H800 L1050 900 H870 Z"/><path d="M240 549 H320 L-30 900 H-210 Z"/><path d="M880 549 H960 L1410 900 H1230 Z"/></g>
+  <g fill="none" stroke="#fff" stroke-width="7" opacity=".9"><path d="M0 610 H1200"/><ellipse cx="600" cy="800" rx="230" ry="75"/><path d="M0 800 H1200"/></g>
+  <!-- bramka -->
+  <g stroke="#dbe7f3" stroke-width="2.5"><path d="M520 480 V600 M540 480 V600 M560 480 V600 M580 480 V600 M600 480 V600 M620 480 V600 M640 480 V600 M660 480 V600 M680 480 V600 M510 500 H690 M510 520 H690 M510 540 H690 M510 560 H690 M510 580 H690"/></g>
+  <path d="M506 610 V476 H694 V610" fill="none" stroke="#fff" stroke-width="11"/><path d="M506 610 V476 H694 V610" fill="none" stroke="#8399b0" stroke-width="2"/>
+  <!-- chorągiewki -->
+  <g><path d="M404 660 V560" stroke="#8399b0" stroke-width="6"/><path d="M404 560 L452 576 L404 594 Z" fill="#ff8787"/><path d="M800 660 V560" stroke="#8399b0" stroke-width="6"/><path d="M800 560 L752 576 L800 594 Z" fill="#ff8787"/></g>
+</svg>

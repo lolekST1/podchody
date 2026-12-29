@@ -15,6 +15,7 @@ test.use({
 test('przycisk „Skanuj kartę” czyta kod z aparatu i otwiera zagadkę', async ({ page }) => {
   await nagrywajMowe(page);
   await ustawGre(page, { tryb: 'maluch' });
+  expect(await page.evaluate(() => typeof window.jsQR), 'czytnik nie obciąża startu gry').toBe('undefined');
   await page.getByRole('button', { name: /Skanuj kartę/ }).click();
   await expect(page.locator('#skaner')).toBeVisible();
   await expect(page.locator('[data-opcja]')).toHaveCount(gra.stacje[0].maluch.opcje.length, { timeout: 15_000 });
@@ -22,4 +23,35 @@ test('przycisk „Skanuj kartę” czyta kod z aparatu i otwiera zagadkę', asyn
   // Po skanie w aplikacji mowa rusza sama — dotknięcie przycisku już było.
   expect(await page.evaluate(() => window.__mowa)).toContain(gra.stacje[0].maluch.zagadka);
   await zrzut(page, 'skaner-01-po-skanie');
+});
+
+test.describe('bez czytnika', () => {
+test.use({ serviceWorkers: 'block' }); // inaczej jsQR przyszedłby z pamięci offline
+test('gdy czytnika kodów nie da się wczytać, skaner mówi o tym i pozwala wrócić', async ({ page }) => {
+  await page.addInitScript(() => { delete window.BarcodeDetector; });
+  await page.route('**/vendor/jsQR.js', (r) => r.abort());
+  await nagrywajMowe(page);
+  await ustawGre(page, { tryb: 'maluch' });
+  await page.getByRole('button', { name: /Skanuj kartę/ }).click();
+  await expect(page.locator('#skaner-info')).toContainText('Nie mogę włączyć czytnika');
+  await page.locator('#skaner-zamknij').click();
+  await expect(page.locator('#skaner')).toBeHidden();
+});
+});
+
+test('zamknięcie skanera, zanim aparat ruszy, nie zostawia włączonej kamery', async ({ page }) => {
+  await page.addInitScript(() => {
+    const prawdziwe = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = async (c) => {
+      await new Promise((r) => setTimeout(r, 800));
+      window.__strumien = await prawdziwe(c);
+      return window.__strumien;
+    };
+  });
+  await nagrywajMowe(page);
+  await ustawGre(page, { tryb: 'maluch' });
+  await page.getByRole('button', { name: /Skanuj kartę/ }).click();
+  await page.locator('#skaner-zamknij').click();
+  await expect.poll(() => page.evaluate(() => window.__strumien?.getTracks()[0].readyState)).toBe('ended');
+  await expect(page.locator('#skaner')).toBeHidden();
 });

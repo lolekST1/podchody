@@ -84,7 +84,7 @@ Każda gra to jeden plik JSON w `app/gry/`. Najprościej poprosić Claude. Skopi
 > W repo `lolekST1/podchody` dodaj nową grę. Wzoruj się dokładnie na formacie
 > `app/gry/tygrysy-i-motory.json`. Motyw: **[np. dinozaury i kosmos]**. Wiek dzieci: **[np. 4 i 9 lat]**.
 > Liczba kart: **[np. 6]**. Kryjówki w domu: **[np. kanapa, łazienka, …]**. Kryjówki w ogrodzie:
-> **[…]**. Skarb: **[gdzie]**. Zagadki dla malucha: bardzo proste, 3–4 obrazki emoji, bez postaci
+> **[…]**. Skarb: **[gdzie]**. Zagadki dla malucha: bardzo proste, 3–4 obrazki emoji (najlepiej takie, które mają rysunek w `app/js/obrazki.js`), bez postaci
 > z bajek i znaków towarowych. Zagadki dla starszaka: dla podanego wieku, z kilkoma akceptowanymi
 > odpowiedziami, i na każdej karcie z **inną odpowiedzią niż u malucha** (w trybie mieszanym obie są na jednym ekranie). Nowe losowe tokeny. Dopisz grę do `app/gry/index.json`, uruchom `npm test`
 > i wypchnij zmiany na `main`.
@@ -94,7 +94,7 @@ Po wdrożeniu (około 3 minut) nowa gra pojawi się na ekranie „Przygotuj grę
 Motyw wybiera się w `motyw`: `styl` (tygrysy, pilka, konie, pandy, jednorozce), `maskotka.gatunek`
 (tygrys, lis, kon, panda, jednorozec), `pojazd` (motor, pilka, kucyk, panda, jednorozec), `dzwiekRuchu`
 (wrrum, gwizdek, patataj, boing, magia) i `okrzyk`. Zupełnie nowy motyw, np. dinozaury, wymaga
-nowej maskotki i kolorów w kodzie: poproś o to Claude tym samym poleceniem.
+nowej maskotki, kolorów, scenerii (`app/tla/`) i skarbu (`app/js/skarby.js`) w kodzie: poproś o to Claude tym samym poleceniem.
 
 Najważniejsze pola pliku gry:
 - `stacje[].maluch`: `zagadka` (czytana na głos), `opcje` (3–4 obrazki: `obrazek` + `nazwa`), `poprawna` (numer obrazka, **liczony od 0**),

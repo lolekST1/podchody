@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a8"/><stop offset=".6" stop-color="#fff6dc"/></linearGradient>
+    <linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbe88f"/><stop offset="1" stop-color="#a4d977"/></linearGradient>
+    <g id="palma">
+      <path d="M-9 0 Q-2 -120 14 -230 L28 -228 Q18 -120 13 0 Z" fill="#d9a566"/>
+      <path d="M-7 -40 H13 M-5 -80 H15 M-1 -120 H18 M4 -160 H21 M9 -195 H25" stroke="#b98046" stroke-width="4"/>
+      <g fill="#7cc576">
+        <path d="M20 -230 Q-40 -290 -98 -232 Q-40 -250 20 -222 Z"/><path d="M20 -230 Q80 -296 140 -238 Q78 -254 20 -222 Z"/>
+      </g>
+      <g fill="#94d58a">
+        <path d="M20 -230 Q-50 -240 -74 -170 Q-30 -218 22 -220 Z"/><path d="M20 -230 Q92 -240 112 -170 Q70 -218 20 -220 Z"/><path d="M20 -228 Q-10 -310 40 -318 Q56 -270 24 -224 Z"/>
+      </g>
+      <circle cx="12" cy="-220" r="9" fill="#b98046"/><circle cx="30" cy="-218" r="9" fill="#b98046"/>
+    </g>
+    <g id="krzak"><path d="M-70 0 Q-84 -40 -44 -46 Q-34 -84 4 -70 Q44 -86 52 -44 Q88 -38 72 0 Z"/></g>
+  </defs>
+  <rect width="1200" height="900" fill="url(#n)"/>
+  <path d="M0 470 Q130 330 260 420 Q400 280 560 410 Q700 300 830 400 Q980 290 1200 430 V900 H0 Z" fill="#f6d9a0"/>
+  <path d="M0 540 Q200 420 420 500 Q620 430 800 500 Q1000 420 1200 520 V900 H0 Z" fill="#e3e6a0"/>
+  <g fill="#c5dd8c"><use href="#krzak" transform="translate(330 512) scale(1.1)"/><use href="#krzak" transform="translate(560 506) scale(.8)"/><use href="#krzak" transform="translate(690 500) scale(.7)"/><use href="#krzak" transform="translate(900 510) scale(1.2)"/></g>
+  <path d="M0 610 Q300 520 600 570 Q900 520 1200 600 V900 H0 Z" fill="url(#t)"/>
+  <!-- droga wijąca się do gór -->
+  <path d="M430 900 C500 790 760 760 700 690 C650 640 560 640 596 568 L612 568 C592 636 760 630 800 690 C850 770 720 800 740 900 Z" fill="#b8b2a7"/>
+  <path d="M585 900 C625 800 800 760 748 690 C704 640 588 640 604 570" fill="none" stroke="#fff3bf" stroke-width="6" stroke-dasharray="26 20"/>
+  <use href="#palma" transform="translate(420 640) scale(1.15)"/>
+  <use href="#palma" transform="translate(786 610) scale(-1 1)"/>
+  <use href="#palma" transform="translate(180 700) scale(1.4)"/>
+  <use href="#palma" transform="translate(1030 700) scale(-1.4 1.4)"/>
+  <g fill="#8fd07f"><use href="#krzak" transform="translate(400 690)"/><use href="#krzak" transform="translate(850 660) scale(.9)"/><use href="#krzak" transform="translate(120 760) scale(1.5)"/><use href="#krzak" transform="translate(1100 770) scale(1.5)"/></g>
+  <g fill="#ff9f7a"><circle cx="380" cy="660" r="7"/><circle cx="418" cy="672" r="6"/><circle cx="842" cy="640" r="7"/><circle cx="872" cy="650" r="5"/></g>
+</svg>

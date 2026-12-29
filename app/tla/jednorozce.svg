@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd2fb"/><stop offset=".5" stop-color="#ffe9f3"/><stop offset="1" stop-color="#fbe3ff"/></linearGradient>
+    <g id="chmura"><path d="M-110 30 Q-140 -14 -92 -26 Q-80 -74 -30 -58 Q4 -96 46 -58 Q92 -66 96 -22 Q138 -10 112 30 Z"/></g>
+    <path id="gwiazda" d="M0 -16 L4.600 -5 L16 -4 L7.500 4 L10 15 L0 9 L-10 15 L-7.500 4 L-16 -4 L-4.600 -5 Z"/>
+    <g id="wieza"><rect x="-22" y="-110" width="44" height="110" fill="#f3dcfb"/><path d="M-30 -108 L0 -178 L30 -108 Z" fill="#cda2ee"/><path d="M0 -178 V-204" stroke="#b588db" stroke-width="4"/><path d="M0 -204 L24 -196 L0 -188 Z" fill="#ffa8c9"/><path d="M-8 -62 v-14 a8 8 0 0 1 16 0 v14 z" fill="#b99be0"/></g>
+  </defs>
+  <rect width="1200" height="900" fill="url(#n)"/>
+  <!-- tęcza przez cały ekran telefonu -->
+  <g fill="none" stroke-width="24" opacity=".75">
+    <circle cx="600" cy="560" r="330" stroke="#ffa3a3"/><circle cx="600" cy="560" r="306" stroke="#ffcf9c"/><circle cx="600" cy="560" r="282" stroke="#fff0a0"/>
+    <circle cx="600" cy="560" r="258" stroke="#b8efc0"/><circle cx="600" cy="560" r="234" stroke="#aad7ff"/><circle cx="600" cy="560" r="210" stroke="#cdbcfb"/>
+  </g>
+  <g fill="#ffe066"><use href="#gwiazda" x="430" y="170"/><use href="#gwiazda" transform="translate(770 210) scale(.8)"/><use href="#gwiazda" transform="translate(420 520) scale(1.1)"/><use href="#gwiazda" transform="translate(640 420) scale(.7)"/><use href="#gwiazda" transform="translate(180 260) scale(1.4)"/><use href="#gwiazda" transform="translate(1010 250) scale(1.4)"/><use href="#gwiazda" transform="translate(90 440)"/><use href="#gwiazda" transform="translate(1110 420)"/></g>
+  <!-- zamek na chmurze -->
+  <g transform="translate(726 560)"><use href="#wieza" x="-62" y="6"/><use href="#wieza" x="62" y="6"/><rect x="-50" y="-70" width="100" height="76" fill="#f8e8fd"/><path d="M-50 -70 v-14 h16 v14 h16 v-14 h16 v14 h16 v-14 h16 v14 h20 v-14 h0 v14 z" fill="#e6c8f5"/><use href="#wieza" transform="translate(0 -40) scale(1.1)"/><path d="M-16 6 v-34 a16 16 0 0 1 32 0 v34 z" fill="#b99be0"/></g>
+  <g fill="#fff"><use href="#chmura" transform="translate(730 590) scale(1.2)"/><use href="#chmura" transform="translate(420 610) scale(1.1)"/><use href="#chmura" transform="translate(200 560) scale(1.3)"/><use href="#chmura" transform="translate(1020 580) scale(1.4)"/></g>
+  <g fill="#fdeaf6"><path d="M0 690 Q60 620 150 650 Q220 590 310 640 Q400 580 480 640 Q570 590 650 644 Q740 590 820 644 Q910 590 990 646 Q1090 600 1200 670 V900 H0 Z"/></g>
+  <g fill="#f3dcfb"><path d="M0 790 Q80 720 180 752 Q270 696 370 750 Q460 700 560 756 Q660 700 750 754 Q850 700 940 752 Q1060 706 1200 780 V900 H0 Z"/></g>
+</svg>

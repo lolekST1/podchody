@@ -4,7 +4,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { maRysunek, obrazek } from '../../app/js/obrazki.js';
+import { STYLE_SKARBOW } from '../../app/js/skarby.js';
 import {
+  MOTYWY,
   czyPoprawna, normalizuj, sprawdzGre, nowyStan, ocenSkan, zaliczCzesc,
   pominStacje, cofnijStacje, biezacaWskazowka, adresKarty, czytajAdres,
 } from '../../app/js/logika.js';
@@ -135,12 +138,25 @@ test('adres karty i jego odczyt to para odwrotna', () => {
   assert.equal(czytajAdres('nie adres'), null);
 });
 
+test('każde emoji w grach ma własny rysunek, a każdy styl gry swój skarb i scenerię', () => {
+  const zbierz = (o) => (o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => (k === 'obrazek' ? [v] : zbierz(v))) : []);
+  for (const id of JSON.parse(readFileSync('app/gry/index.json', 'utf8')).gry) {
+    const g = JSON.parse(readFileSync(`app/gry/${id}.json`, 'utf8'));
+    for (const e of [...zbierz(g), g.motyw.ikona, g.motyw.skarb.ikona]) assert.ok(maRysunek(e), `${id}: brak rysunku dla ${e}`);
+  }
+  assert.equal(obrazek('⚽⚽⚽').split('<svg').length - 1, 3, 'trzy piłki to trzy rysunki');
+  assert.equal(obrazek('🦖'), '🦖', 'emoji bez rysunku zostaje emoji');
+  assert.equal(obrazek('<b>'), '&#60;b&#62;', 'tekst z pliku gry nie staje się HTML-em');
+  assert.deepEqual([...STYLE_SKARBOW].sort(), [...MOTYWY.styl].sort());
+  for (const s of MOTYWY.styl) assert.ok(statSync(`app/tla/${s}.svg`).isFile());
+});
+
 test('service worker zapisuje offline każdy plik aplikacji', () => {
   const sw = readFileSync('app/sw.js', 'utf8');
   const pliki = [];
   const przejdz = (k) => readdirSync(k).forEach((p) => {
     const s = join(k, p);
-    if (statSync(s).isDirectory()) przejdz(s); else pliki.push(relative('app', s));
+    if (statSync(s).isDirectory()) przejdz(s); else pliki.push(relative('app', s).replaceAll('\\', '/')); // Windows: ukośniki jak w sw.js
   });
   przejdz('app');
   const pomijane = (p) => p === 'sw.js' || p.startsWith('gry/') && p !== 'gry/index.json';

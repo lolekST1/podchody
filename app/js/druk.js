@@ -1,6 +1,7 @@
 import { sprawdzGre, adresKarty, WARIANTY } from './logika.js';
 import { maskotkaSVG } from './maskotka.js';
 import { pojazdSVG } from './sceny.js';
+import { obrazek } from './obrazki.js';
 
 const $gra = document.getElementById('gra');
 const $baza = document.getElementById('baza');
@@ -73,7 +74,7 @@ function rysuj() {
           <thead><tr><th>Karta</th><th>Gdzie schować</th><th>Maluch wskazuje</th><th>Starszak wpisuje</th></tr></thead>
           <tbody>
             ${gra.stacje.map((s) => `<tr><td class="duze">${s.nr}</td><td>${esc(kryjowka(s.nr))}</td>
-              <td>${esc(s.maluch.opcje[s.maluch.poprawna].obrazek)} ${esc(s.maluch.opcje[s.maluch.poprawna].nazwa)}</td>
+              <td>${obrazek(s.maluch.opcje[s.maluch.poprawna].obrazek)} ${esc(s.maluch.opcje[s.maluch.poprawna].nazwa)}</td>
               <td>${esc(s.starszak.odpowiedzi.join(', '))}</td></tr>`).join('')}
             <tr><td class="duze">🎁</td><td colspan="3"><strong>Skarb:</strong> ${esc(gra.stacje[n - 1].wskazowka[wariant].schowek.replace(/^SKARB:\s*/, ''))}</td></tr>
           </tbody>

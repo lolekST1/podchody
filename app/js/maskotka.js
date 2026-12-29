@@ -1,7 +1,8 @@
 // Maskotki gier — własne rysunki z jednego szablonu „pluszaka”. Każdy gatunek to zestaw
 // kolorów i dodatków (uszy, grzywa, róg, koszulka…), a części mają wspólne klasy mk-*,
 // więc te same animacje CSS działają dla wszystkich (mruganie, ogon, mówienie, machanie).
-// Nastrój ustawia klasa na .maskotka: macha | mowi | cieszy | smutny | tanczy.
+// Nastrój ustawia klasa na .maskotka: macha | mowi | cieszy | smutny | tanczy | zdziwiony | mysli,
+// a klasa gest uruchamia popis gatunku. Źrenice (mk-zrenice) przesuwają zmienne --ox i --oy.
 
 const K = '#2b2118'; // kontur
 
@@ -80,15 +81,15 @@ function oczy(g) {
     return `<ellipse cx="78" cy="98" rx="17" ry="21" transform="rotate(-24 78 98)" fill="${K}"/>
       <ellipse cx="122" cy="98" rx="17" ry="21" transform="rotate(24 122 98)" fill="${K}"/>
       <g class="mk-oczy">
-        <g class="mk-oko"><circle cx="80" cy="97" r="8" fill="#fff"/><circle cx="81" cy="98" r="5" fill="${K}"/><circle cx="83" cy="95.5" r="2" fill="#fff"/></g>
-        <g class="mk-oko"><circle cx="120" cy="97" r="8" fill="#fff"/><circle cx="119" cy="98" r="5" fill="${K}"/><circle cx="121" cy="95.5" r="2" fill="#fff"/></g>
+        <g class="mk-oko"><circle cx="80" cy="97" r="8" fill="#fff"/><g class="mk-zrenice"><circle cx="81" cy="98" r="5" fill="${K}"/><circle cx="83" cy="95.5" r="2" fill="#fff"/></g></g>
+        <g class="mk-oko"><circle cx="120" cy="97" r="8" fill="#fff"/><g class="mk-zrenice"><circle cx="119" cy="98" r="5" fill="${K}"/><circle cx="121" cy="95.5" r="2" fill="#fff"/></g></g>
       </g>
       <path class="mk-oczy-radosne" d="M71 101 q9 -12 18 0 M111 101 q9 -12 18 0" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>`;
   }
   const rzesy = g.rzesy ? `<path d="M70 92 l-6 -5 M73 88 l-4 -7 M130 92 l6 -5 M127 88 l4 -7" stroke="${K}" stroke-width="2.5" stroke-linecap="round"/>` : '';
   return `<g class="mk-oczy">
-      <g class="mk-oko"><ellipse cx="79" cy="98" rx="8.5" ry="10.5" fill="${K}"/><circle cx="82" cy="94" r="3.2" fill="#fff"/></g>
-      <g class="mk-oko"><ellipse cx="121" cy="98" rx="8.5" ry="10.5" fill="${K}"/><circle cx="124" cy="94" r="3.2" fill="#fff"/></g>
+      <g class="mk-oko"><g class="mk-zrenice"><ellipse cx="79" cy="98" rx="8.5" ry="10.5" fill="${K}"/><circle cx="82" cy="94" r="3.2" fill="#fff"/><circle cx="76.5" cy="102" r="1.6" fill="#fff" opacity=".7"/></g></g>
+      <g class="mk-oko"><g class="mk-zrenice"><ellipse cx="121" cy="98" rx="8.5" ry="10.5" fill="${K}"/><circle cx="124" cy="94" r="3.2" fill="#fff"/><circle cx="118.5" cy="102" r="1.6" fill="#fff" opacity=".7"/></g></g>
       ${rzesy}
     </g>
     <path class="mk-oczy-radosne" d="M70 100 q9 -12 18 0 M112 100 q9 -12 18 0" stroke="${K}" stroke-width="5" stroke-linecap="round" fill="none"/>`;
@@ -139,6 +140,8 @@ export function maskotkaSVG({ gatunek = 'tygrys', etykieta } = {}) {
   const rog = !g.rog ? '' : `
     <path d="M90 50 L100 2 L110 50 Z" fill="url(#${id}-zloto)" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>
     <path d="M92 40 L108 36 M94 28 L106 25 M97 16 L103 14" stroke="#e67700" stroke-width="2.5" stroke-linecap="round"/>`;
+  const iskra = (x, y, r, f) => `<path d="M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r} Z" fill="${f}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`;
+  const iskry = !g.rog ? '' : `<g class="mk-iskry">${iskra(100, -14, 13, '#ffd43b')}${iskra(72, 8, 10, '#ff8787')}${iskra(128, 8, 10, '#74c0fc')}${iskra(80, -20, 7, '#69db7c')}${iskra(122, -20, 7, '#cc5de8')}</g>`;
   const pregi = !g.pregi ? '' : `
     <path d="M100 44 v14 M86 47 l4 12 M114 47 l-4 12" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
     <path d="M37 90 h14 M38 104 h12 M163 90 h-14 M162 104 h-12" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`;
@@ -154,17 +157,20 @@ export function maskotkaSVG({ gatunek = 'tygrys', etykieta } = {}) {
   const policzki = g.laty ? '' : `<circle cx="62" cy="120" r="9" fill="#ff8787" opacity=".45"/><circle cx="138" cy="120" r="9" fill="#ff8787" opacity=".45"/>`;
   const rekaKolor = g.konczyny;
 
-  return `<svg class="maskotka-svg" viewBox="0 0 200 236" role="img" aria-label="${etykieta ?? g.imie}">
+  return `<svg class="maskotka-svg g-${gatunek}" viewBox="0 0 200 236" role="img" aria-label="${etykieta ?? g.imie}">
   <defs>
     <radialGradient id="${id}-futro" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="${g.futroJasne}"/><stop offset="1" stop-color="${g.futro}"/></radialGradient>
     <radialGradient id="${id}-szklo" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e7f5ff"/><stop offset=".55" stop-color="#74c0fc"/><stop offset="1" stop-color="#1c7ed6"/></radialGradient>
     <linearGradient id="${id}-zloto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".5" stop-color="#fcc419"/><stop offset="1" stop-color="#f08c00"/></linearGradient>
+    <radialGradient id="${id}-cien" cx="45%" cy="30%" r="72%"><stop offset=".62" stop-color="${K}" stop-opacity="0"/><stop offset="1" stop-color="${K}" stop-opacity=".26"/></radialGradient>
   </defs>
   <ellipse class="mk-cien" cx="100" cy="228" rx="62" ry="7" fill="#000" opacity=".14"/>
   <g class="mk-ogon">${ogon(g, id)}</g>
   <g class="mk-cialo">
     <ellipse cx="100" cy="186" rx="54" ry="44" fill="url(#${id}-futro)" stroke="${K}" stroke-width="4"/>
+    <ellipse cx="100" cy="186" rx="52" ry="42" fill="url(#${id}-cien)"/>
     <ellipse cx="100" cy="194" rx="31" ry="32" fill="${g.brzuch}"/>
+    <path d="M52 158 Q100 176 148 158 Q140 145 100 145 Q60 145 52 158 Z" fill="${K}" opacity=".16"/>
     ${pregiCiala}${koszulka}
     ${stopa(74)}${stopa(126)}
     ${bambus}
@@ -178,11 +184,15 @@ export function maskotkaSVG({ gatunek = 'tygrys', etykieta } = {}) {
     ${grzywaTyl(g)}
     <g class="mk-uszy">${uszy(g)}</g>
     <ellipse cx="100" cy="98" rx="64" ry="56" fill="url(#${id}-futro)" stroke="${K}" stroke-width="4"/>
-    ${pregi}${gwiazdka}${grzywka(g)}${rog}${gogle}
+    <ellipse cx="100" cy="98" rx="62" ry="54" fill="url(#${id}-cien)"/>
+    <ellipse cx="66" cy="66" rx="17" ry="8" transform="rotate(-36 66 66)" fill="#fff" opacity=".32"/>
+    ${pregi}${gwiazdka}${grzywka(g)}${rog}${iskry}
     ${policzki}
     ${oczy(g)}
     ${pyszczek(g)}
-    ${wasy}
+    <ellipse class="mk-usta-o" cx="100" cy="${g.pyszczek === 'kon' ? 139 : 132}" rx="6.5" ry="7.5" fill="#c92a2a" stroke="${K}" stroke-width="3.5"/>
+    <path class="mk-brwi" d="M70 ${g.gogle ? 85 : 80} q9 -6 18 -1 M112 ${g.gogle ? 84 : 79} q9 -5 18 1" stroke="${g.laty ? '#868e96' : K}" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    ${wasy}${gogle}
   </g>
   <g class="mk-reka-gora">
     ${kontur('M140 176 Q184 170 178 128', 20, rekaKolor)}
@@ -191,13 +201,31 @@ export function maskotkaSVG({ gatunek = 'tygrys', etykieta } = {}) {
 </svg>`;
 }
 
+const NASTROJE = ['cieszy', 'smutny', 'macha', 'tanczy', 'zdziwiony', 'mysli', 'gest'];
+
+// Seria ruchów: ogon, głowa, mrugnięcie, machanie. Pomiędzy seriami rysunek tylko oddycha.
+function ozyw(el) {
+  el.classList.remove('zyje');
+  void el.offsetWidth;
+  el.classList.add('zyje');
+}
+
+// Popis po dotknięciu; zwraca false, gdy poprzedni jeszcze trwa.
+export function gest(el) {
+  if (el.classList.contains('gest')) return false;
+  el.classList.add('gest');
+  setTimeout(() => el.classList.remove('gest'), 1700);
+  return true;
+}
+
 // Chwilowy nastrój (np. radość po dobrej odpowiedzi), potem powrót do spoczynku.
 export function nastroj(nastroj, ms = 1600) {
   document.querySelectorAll('.maskotka').forEach((el) => {
     clearTimeout(el._nastrojTimer);
-    el.classList.remove('cieszy', 'smutny', 'macha', 'tanczy');
+    el.classList.remove(...NASTROJE);
     void el.offsetWidth; // restart animacji, gdy ten sam nastrój przychodzi drugi raz
     el.classList.add(nastroj);
+    ozyw(el);
     if (ms) el._nastrojTimer = setTimeout(() => el.classList.remove(nastroj), ms);
   });
 }
@@ -205,6 +233,28 @@ export function nastroj(nastroj, ms = 1600) {
 // Pyszczek rusza się, gdy telefon czyta na głos.
 // Strażnik na document: moduł ładuje też Node (podgląd rysunków w scripts/).
 if (typeof document !== 'undefined') {
+  // Wzrok idzie za palcem (albo myszą) — najwyżej raz na klatkę, bez ciągłej pętli.
+  let klatka = 0;
+  const patrz = (e) => {
+    if (klatka) return;
+    klatka = requestAnimationFrame(() => {
+      klatka = 0;
+      document.querySelectorAll('.maskotka').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height * 0.4);
+        const d = Math.hypot(dx, dy) || 1;
+        const sila = Math.min(1, d / 60) * 4;
+        el.style.setProperty('--ox', `${((dx / d) * sila).toFixed(1)}px`);
+        el.style.setProperty('--oy', `${((dy / d) * sila).toFixed(1)}px`);
+      });
+    });
+  };
+  setInterval(() => {
+    if (!document.hidden) document.querySelectorAll('.maskotka:not(.poza-ekranem)').forEach(ozyw);
+  }, 7000);
+  document.addEventListener('pointermove', patrz, { passive: true });
+  document.addEventListener('pointerdown', patrz, { passive: true });
   document.addEventListener('mowa', (e) => {
     document.querySelectorAll('.maskotka').forEach((el) => el.classList.toggle('mowi', e.detail.trwa));
   });
