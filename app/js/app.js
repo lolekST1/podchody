@@ -431,6 +431,9 @@ function ekranStacji(nr, { poSkanie = false } = {}) {
         stary.replaceWith(h(panel(czesc)));
         // Druga część czeka — przewiń do niej, żeby starszak od razu wiedział, że teraz jego kolej.
         $ekran.querySelector('[data-czesc]:not(.zrobione)')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Maluch nie przeczyta swojej zagadki sam, więc po zadaniu wspólnym narrator czyta ją od razu.
+        const nastepna = czesci.find((c) => !zrobione.has(c));
+        if (nastepna === 'maluch' && czytaTryb('maluch')) mow(s.maluch.zagadka);
       }, 650);
     }
   };

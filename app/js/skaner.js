@@ -1,6 +1,7 @@
 // Skaner QR w aplikacji. Ważniejszy, niż wygląda: gdy dzieci skanują w aplikacji,
 // zostają na tej samej stronie (ten sam zapis postępu, mowa działa bez dodatkowego dotknięcia).
 // BarcodeDetector jest szybki, ale go nie ma w Safari i Firefoksie — wtedy jsQR.
+// Na Androidzie bez usług Google (Huawei) istnieje, lecz zgłasza błąd albo milczy: wtedy też jsQR.
 const $skaner = document.getElementById('skaner');
 const $wideo = document.getElementById('skaner-wideo');
 const $info = document.getElementById('skaner-info');
@@ -34,16 +35,35 @@ function zamknij() {
 }
 $zamknij.addEventListener('click', zamknij);
 
+const zLimitem = (obietnica, ms) => Promise.race([
+  obietnica, new Promise((_, blad) => setTimeout(() => blad(new Error('limit czasu')), ms)),
+]);
+const CIERPLIWOSC = 3000; // tyle czekamy na wbudowany czytnik, zanim zastąpi go jsQR
+
 async function detektor() {
   if ('BarcodeDetector' in window) {
     try {
-      const formaty = await window.BarcodeDetector.getSupportedFormats();
+      const formaty = await zLimitem(window.BarcodeDetector.getSupportedFormats(), CIERPLIWOSC);
       if (formaty.includes('qr_code')) {
         const d = new window.BarcodeDetector({ formats: ['qr_code'] });
-        return async (zrodlo) => (await d.detect(zrodlo))[0]?.rawValue ?? null;
+        const start = Date.now();
+        let zapas = null;
+        return async (zrodlo) => {
+          if (zapas) return zapas(zrodlo);
+          let tekst = null;
+          let zawiodl = false;
+          try { tekst = (await zLimitem(d.detect(zrodlo), CIERPLIWOSC))[0]?.rawValue ?? null; } catch { zawiodl = true; }
+          if (tekst) return tekst;
+          if (zawiodl || Date.now() - start > CIERPLIWOSC) zapas = await czytnikJsQR();
+          return null;
+        };
       }
     } catch { /* spadamy do jsQR */ }
   }
+  return czytnikJsQR();
+}
+
+async function czytnikJsQR() {
   const odczytaj = await wczytajJsQR();
   const plotno = document.createElement('canvas');
   const ctx = plotno.getContext('2d', { willReadFrequently: true });

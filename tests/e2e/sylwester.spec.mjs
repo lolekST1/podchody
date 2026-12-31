@@ -135,15 +135,18 @@ for (const [tryb, wariant] of [['mieszany', 'dom'], ['maluch', 'ogrod'], ['stars
     for (const s of gra.stacje) {
       await expect(page.locator('[data-kapitan]')).toContainText(['Ala', 'Olek', '<b>Iga</b>'][(s.nr - 1) % 3]);
       await skanuj(page, s);
-      const czesci = ['maluch', 'starszak', 'wspolne'].filter((c) => s[c] && (c === 'wspolne' || tryb === 'mieszany' || tryb === c));
+      const czesci = ['wspolne', 'maluch', 'starszak'].filter((c) => s[c] && (c === 'wspolne' || tryb === 'mieszany' || tryb === c));
       await expect(page.locator('[data-czesc]')).toHaveCount(czesci.length);
       if (obrazy) await zrzut(page, `sylwester-stacja-${String(s.nr).padStart(2, '0')}`);
-      if (s.nr === 1 && tryb === 'maluch') expect((await mowa(page)).join(' ')).toContain(s.maluch.zagadka);
+      // Narrator zaczyna od tego zadania, które jest na ekranie pierwsze.
+      await expect(page.locator('[data-czesc]').first()).toHaveAttribute('data-czesc', czesci[0]);
+      if (tryb !== 'starszak') expect((await mowa(page)).at(-1), `karta ${s.nr}`).toContain(s[czesci[0]].zagadka);
       for (const c of czesci) {
         const typ = s[c].typ ?? DOMYSLNY[c];
         await ROZWIAZ[typ](page, page.locator(`[data-czesc="${c}"]`), s[c]);
         await page.clock.runFor(700);
         if (c !== czesci.at(-1)) await expect(page.locator(`[data-czesc="${c}"]`)).toHaveClass(/zrobione/);
+        if (tryb !== 'starszak' && c === 'wspolne' && czesci[1] === 'maluch') expect((await mowa(page)).at(-1)).toBe(s.maluch.zagadka);
       }
       await page.clock.runFor(1200);
       if (s.nr === gra.stacje.length) break;
@@ -196,16 +199,16 @@ test('rodzic może pominąć hasło, a cofnięcie karty zabiera literę', async 
   await expect(page.locator('[data-skarb]')).toBeVisible();
 });
 
-test('ekrany zadań nie przewijają się w bok, a droga mieści 12 flag także na wąskim telefonie', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
+for (const [ekran, width, height] of [['wąskim telefonie', 360, 740], ['tablecie pionowo', 800, 1280], ['tablecie poziomo', 1280, 800]]) test(`ekrany zadań nie przewijają się w bok, a droga mieści 12 flag na ${ekran}`, async ({ page }) => {
+  await page.setViewportSize({ width, height });
   await zacznij(page, { tryb: 'mieszany' });
   for (const s of gra.stacje) {
     await page.evaluate(([id, n]) => { const k = `podchody:stan:${id}`; localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), aktualna: n, czesci: {} })); }, [gra.id, s.nr - 1]);
     await skanuj(page, s);
     await expect(page.locator('[data-czesc]').first()).toBeVisible();
     for (const b of await page.locator('[data-start]').all()) await b.click();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), `karta ${s.nr}`).toBeLessThanOrEqual(360);
-    await zrzut(page, `sylwester-gra-${String(s.nr).padStart(2, '0')}`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `karta ${s.nr}`).toBeLessThanOrEqual(width);
+    await zrzut(page, `sylwester-gra-${width}-${String(s.nr).padStart(2, '0')}`);
   }
   const flagi = await page.locator('.flaga').evaluateAll((f) => f.map((x) => x.offsetLeft));
   for (let i = 1; i < flagi.length; i++) expect(flagi[i] - flagi[i - 1]).toBeGreaterThanOrEqual(15);

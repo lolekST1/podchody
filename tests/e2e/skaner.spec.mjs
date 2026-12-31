@@ -25,6 +25,23 @@ test('przycisk „Skanuj kartę” czyta kod z aparatu i otwiera zagadkę', asyn
   await zrzut(page, 'skaner-01-po-skanie');
 });
 
+for (const [opis, wykryj] of [
+  ['zgłasza błąd', () => Promise.reject(new Error('Barcode detection service unavailable'))],
+  ['nie odpowiada', () => new Promise(() => {})],
+  ['nic nie widzi', () => Promise.resolve([])],
+]) {
+  test(`tablet bez usług Google: gdy wbudowany czytnik ${opis}, kod czyta jsQR`, async ({ page }) => {
+    await page.addInitScript(`window.BarcodeDetector = class {
+      static getSupportedFormats() { return Promise.resolve(['qr_code']); }
+      detect() { return (${wykryj})(); }
+    };`);
+    await nagrywajMowe(page);
+    await ustawGre(page, { tryb: 'maluch' });
+    await page.getByRole('button', { name: /Skanuj kartę/ }).click();
+    await expect(page.locator('[data-opcja]')).toHaveCount(gra.stacje[0].maluch.opcje.length, { timeout: 15_000 });
+  });
+}
+
 test.describe('bez czytnika', () => {
 test.use({ serviceWorkers: 'block' }); // inaczej jsQR przyszedłby z pamięci offline
 test('gdy czytnika kodów nie da się wczytać, skaner mówi o tym i pozwala wrócić', async ({ page }) => {
