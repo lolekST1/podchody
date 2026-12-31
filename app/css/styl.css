@@ -235,6 +235,7 @@ p { margin: .45em 0; }
 .przycisk-dobry { background: linear-gradient(180deg, #40c057, var(--dobrze)); }
 .przycisk-zly { background: linear-gradient(180deg, #fa5252, var(--zle)); }
 .przycisk-maly { min-height: 56px; font-size: 20px; }
+.przycisk[hidden] { display: none; } /* bez tego display: flex unieważnia ukrycie */
 .przycisk[disabled] { opacity: .45; filter: grayscale(.6); }
 .przycisk-mowy { font-size: 22px; }
 

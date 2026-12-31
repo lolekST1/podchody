@@ -31,10 +31,14 @@ function odliczaj(el, $tarcza, sekundy, koniec) {
     koniec();
   });
 }
+// Zabawa pojawia się pod treścią zadania, więc przewijamy tak, żeby była widoczna w całości.
+const pokazCale = (el) => el.scrollIntoView({ behavior: 'smooth', block: el.offsetHeight > innerHeight ? 'start' : 'center' });
+// Przycisk wskakuje w miejsce poprzedniego: chwila przerwy, żeby podwójne dotknięcie nie nacisnęło obu.
+const oddech = (el, $b) => { $b.disabled = true; za(el, 500, () => { $b.disabled = false; }); };
 // Ekran „gotowi?” dla zadań, które ruszają z zegarem albo muzyką.
 function poStarcie(el, etykieta, fn, uwaga = '') {
   el.innerHTML = `${uwaga}${przycisk(etykieta, 'data-start', 'przycisk-dobry')}`;
-  el.querySelector('[data-start]').addEventListener('click', () => { przerwijMowe(); dzwiek('klik'); fn(); });
+  el.querySelector('[data-start]').addEventListener('click', () => { przerwijMowe(); dzwiek('klik'); fn(); pokazCale(el); });
 }
 
 // ---------- Kroki do wykonania (niektóre na czas) ----------
@@ -44,6 +48,7 @@ function wyzwanie(el, z, gra) {
     el.innerHTML = `<ol class="kroki">${z.kroki.map((k, i) => `<li class="${i < krok ? 'gotowy' : i === krok ? 'teraz' : ''}">${esc(k.tekst)}</li>`).join('')}</ol>
       <div class="tarcza" hidden></div>${przycisk(z.kroki[krok].sekundy ? '⏱️ Start!' : 'Zrobione! 👍', 'data-krok', 'przycisk-dobry')}`;
     const $b = el.querySelector('[data-krok]');
+    if (krok) oddech(el, $b);
     const dalej = () => {
       krok += 1;
       if (krok >= z.kroki.length) { $b.disabled = true; gra.zalicz($b); return; }
@@ -285,7 +290,9 @@ function prawda(el, z, gra) {
         <p class="komentarz" role="status"></p>${przycisk('🏃 Biegniemy!', 'data-bieg', 'przycisk-dobry')}`;
       mow(p.tekst);
       const $b = el.querySelector('[data-bieg]');
+      oddech(el, $b);
       $b.addEventListener('click', () => {
+        $b.disabled = true; // jedno odliczanie, choćby dotknęło kilkoro dzieci naraz
         $b.hidden = true;
         przerwijMowe();
         odliczaj(el, el.querySelector('.tarcza'), z.sekundy ?? 8, () => {
