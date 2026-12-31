@@ -374,10 +374,10 @@
       },
       "wskazowka": {
         "dom": {
-          "schowek": "przy lustrze w łazience",
+          "schowek": "w szafce pod lustrem w łazience",
           "obrazek": "🪞",
-          "maluch": "Super! Następna karta jest w łazience, przy lustrze.",
-          "starszak": "Siódme uderzenie stoi przed kimś, kto wygląda dokładnie jak ono, tylko wszystko robi na odwrót. Myjecie tam zęby."
+          "maluch": "Super! Następna karta jest w łazience, w szafce pod lustrem.",
+          "starszak": "W miejscu, w którym myjecie zęby, ktoś wygląda dokładnie jak wy, tylko wszystko robi na odwrót. Siódme uderzenie schowało się pod nim, za drzwiczkami."
         },
         "ogrod": {
           "schowek": "przy samochodzie, obok lusterka",
