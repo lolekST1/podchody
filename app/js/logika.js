@@ -17,7 +17,8 @@ export const MOTYWY = {
 
 // Części stacji i rodzaje zadań. Bez pola "typ" maluch dostaje obrazki, a starszak pole do wpisania.
 // Zadanie „wspolne” robi cała grupa, niezależnie od trybu gry.
-export const CZESCI = ['maluch', 'starszak', 'wspolne'];
+// Kolejność na ekranie: opowieść i narrator zapowiadają zadanie wspólne, więc ono jest pierwsze.
+export const CZESCI = ['wspolne', 'maluch', 'starszak'];
 export const typZadania = (czesc, z) => z?.typ ?? { maluch: 'obrazki', starszak: 'tekst' }[czesc];
 
 const lista = (t, min = 1) => Array.isArray(t) && t.length >= min;

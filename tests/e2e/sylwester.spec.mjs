@@ -135,15 +135,18 @@ for (const [tryb, wariant] of [['mieszany', 'dom'], ['maluch', 'ogrod'], ['stars
     for (const s of gra.stacje) {
       await expect(page.locator('[data-kapitan]')).toContainText(['Ala', 'Olek', '<b>Iga</b>'][(s.nr - 1) % 3]);
       await skanuj(page, s);
-      const czesci = ['maluch', 'starszak', 'wspolne'].filter((c) => s[c] && (c === 'wspolne' || tryb === 'mieszany' || tryb === c));
+      const czesci = ['wspolne', 'maluch', 'starszak'].filter((c) => s[c] && (c === 'wspolne' || tryb === 'mieszany' || tryb === c));
       await expect(page.locator('[data-czesc]')).toHaveCount(czesci.length);
       if (obrazy) await zrzut(page, `sylwester-stacja-${String(s.nr).padStart(2, '0')}`);
-      if (s.nr === 1 && tryb === 'maluch') expect((await mowa(page)).join(' ')).toContain(s.maluch.zagadka);
+      // Narrator zaczyna od tego zadania, które jest na ekranie pierwsze.
+      await expect(page.locator('[data-czesc]').first()).toHaveAttribute('data-czesc', czesci[0]);
+      if (tryb !== 'starszak') expect((await mowa(page)).at(-1), `karta ${s.nr}`).toContain(s[czesci[0]].zagadka);
       for (const c of czesci) {
         const typ = s[c].typ ?? DOMYSLNY[c];
         await ROZWIAZ[typ](page, page.locator(`[data-czesc="${c}"]`), s[c]);
         await page.clock.runFor(700);
         if (c !== czesci.at(-1)) await expect(page.locator(`[data-czesc="${c}"]`)).toHaveClass(/zrobione/);
+        if (tryb !== 'starszak' && c === 'wspolne' && czesci[1] === 'maluch') expect((await mowa(page)).at(-1)).toBe(s.maluch.zagadka);
       }
       await page.clock.runFor(1200);
       if (s.nr === gra.stacje.length) break;

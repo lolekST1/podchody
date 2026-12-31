@@ -136,8 +136,8 @@ const sylwester = wszystkieGry.find((g) => g.id === 'sylwester-polnocek');
 test('zadania: zadanie wspólne obowiązuje w każdym trybie, a brakujących części gra nie wymaga', () => {
   const s = sylwester.stacje[1]; // starszak + wspolne
   assert.deepEqual(potrzebneCzesci('maluch', s), ['wspolne']);
-  assert.deepEqual(potrzebneCzesci('starszak', s), ['starszak', 'wspolne']);
-  assert.deepEqual(potrzebneCzesci('mieszany', sylwester.stacje[0]), ['maluch', 'starszak', 'wspolne']);
+  assert.deepEqual(potrzebneCzesci('starszak', s), ['wspolne', 'starszak']);
+  assert.deepEqual(potrzebneCzesci('mieszany', sylwester.stacje[0]), ['wspolne', 'maluch', 'starszak']);
   for (const g of wszystkieGry) for (const st of g.stacje) for (const t of ['maluch', 'starszak', 'mieszany']) assert.ok(potrzebneCzesci(t, st).length, `${g.id} ${st.nr} ${t}`);
 });
 
