@@ -108,10 +108,10 @@
       },
       "wskazowka": {
         "dom": {
-          "schowek": "za zasłoną przy oknie",
+          "schowek": "za żaluzją w oknie",
           "obrazek": "🪟",
-          "maluch": "Brawo! Następna karta schowała się za zasłoną, przy oknie.",
-          "starszak": "Drugie uderzenie chce popatrzeć na fajerwerki, więc stanęło w najlepszym miejscu widokowym i nakryło się materiałem."
+          "maluch": "Brawo! Następna karta schowała się w oknie, za żaluzją.",
+          "starszak": "Drugie uderzenie chce popatrzeć na fajerwerki, więc stanęło w najlepszym miejscu widokowym i schowało się za czymś, co jest całe w paski i wpuszcza tyle światła, ile mu pozwolicie."
         },
         "ogrod": {
           "schowek": "przy największym drzewie",

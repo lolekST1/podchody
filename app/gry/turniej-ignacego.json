@@ -252,10 +252,10 @@
       },
       "wskazowka": {
         "dom": {
-          "schowek": "za zasłoną przy oknie",
+          "schowek": "za żaluzją w oknie",
           "obrazek": "🪟",
-          "maluch": "Jeszcze tylko jedna! Następna karta jest za zasłoną, przy oknie.",
-          "starszak": "Przedostatnia karta stoi jak mur obrońców: schowała się za zasłoną przy oknie."
+          "maluch": "Jeszcze tylko jedna! Następna karta jest w oknie, za żaluzją.",
+          "starszak": "Przedostatnia karta stoi jak mur obrońców: schowała się w oknie, za żaluzją."
         },
         "ogrod": {
           "schowek": "pod folią (w tunelu foliowym lub szklarni)",
