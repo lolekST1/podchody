@@ -1,7 +1,8 @@
 import {
   TRYBY, WARIANTY, normalizuj, czyPoprawna, podpowiedzLiter, sprawdzGre,
   nowyStan, ocenSkan, potrzebneCzesci, zaliczCzesc, pominStacje, cofnijStacje,
-  biezacaWskazowka, adresKarty, czytajAdres,
+  biezacaWskazowka, adresKarty, czytajAdres, typZadania, czytajZaloge, kapitanowie,
+  literyNaZegarze, czekaFinal, czyHaslo,
 } from './logika.js';
 import { mow, przerwijMowe, mowaDostepna } from './mowa.js';
 import { otworzSkaner } from './skaner.js';
@@ -10,7 +11,9 @@ import { pojazdSVG } from './sceny.js';
 import { lagodnie } from './rysuj.js';
 import { skarbSVG } from './skarby.js';
 import { obrazek } from './obrazki.js';
-import { wybuch, deszcz, fontanna, spaliny, dzwiek, wibruj, czyCisza, przelaczCisze } from './efekty.js';
+import { ZADANIA } from './zadania.js';
+import { zegarLiter } from './zegar.js';
+import { wybuch, deszcz, fontanna, fajerwerki, spaliny, dzwiek, wibruj, czyCisza, przelaczCisze } from './efekty.js';
 
 const $ekran = document.getElementById('ekran');
 const $rodzic = document.getElementById('przycisk-rodzic');
@@ -54,13 +57,19 @@ function pokaz(html, { rodzic = true, klasa = '' } = {}) {
   podepnijNaglowek();
   // Rysunki poza ekranem stoją — animowanie tego, czego nie widać, tylko zjada baterię.
   widoczne?.disconnect();
-  $ekran.querySelectorAll('.maskotka, .radar, .medal, .scena-skarbu, .naglowek').forEach((el) => widoczne?.observe(el));
+  $ekran.querySelectorAll('.maskotka, .radar, .medal, .scena-skarbu, .naglowek, .zegar-gry').forEach((el) => widoczne?.observe(el));
 }
 const widoczne = 'IntersectionObserver' in window
   ? new IntersectionObserver((wpisy) => wpisy.forEach((w) => w.target.classList.toggle('poza-ekranem', !w.isIntersecting)))
   : null;
 const na = (sel, fn, zdarzenie = 'click') => $ekran.querySelectorAll(sel).forEach((el) => el.addEventListener(zdarzenie, fn));
 const liczbaStacji = () => gra.stacje.length;
+// Kto przy tej karcie trzyma telefon — z listy imion wpisanej przez rodzica.
+function kapitan(nr, d) {
+  const kto = kapitanowie(stan.zaloga, nr, liczbaStacji());
+  return kto.length ? `<p class="kapitan" data-kapitan ${wej(d)}>🎖️ ${kto.length > 1 ? 'Kapitanowie' : 'Kapitan'} karty: ${kto.map(esc).join(' i ')}</p>` : '';
+}
+const zegarGry = (opcje, d) => `<div class="zegar-gry" ${wej(d)}>${zegarLiter(literyNaZegarze(gra, stan.aktualna), opcje)}</div>`;
 const czytaTryb = (czesc) => stan && potrzebneCzesci(stan.tryb).includes(czesc);
 const adresBazowy = () => new URL('./', location.href).href;
 // Kolejne elementy ekranu wjeżdżają po sobie — --d to opóźnienie w krokach.
@@ -80,7 +89,7 @@ function naglowek() {
   const zrobione = stan ? Math.min(stan.aktualna, n) : 0;
   const pozycja = stan && stan.aktualna >= n ? n + 1 : zrobione; // po ostatniej karcie motorek staje na mecie
   const droga = !stan ? '' : `
-    <div class="droga" style="--n:${n}" data-droga="${pozycja}">
+    <div class="droga ${n > 8 ? 'droga-gesta' : ''}" style="--n:${n}" data-droga="${pozycja}">
       <div class="droga-asfalt"><div class="droga-pasy"></div></div>
       ${gra.stacje.map((s) => `<span class="flaga ${s.nr <= zrobione ? 'zdobyta' : ''} ${s.nr === zrobione + 1 ? 'nastepna' : ''}" style="--i:${s.nr}">${s.nr}</span>`).join('')}
       <span class="meta" aria-hidden="true">${obrazek(gra.motyw.skarb.ikona ?? '🎁')}</span>
@@ -194,13 +203,13 @@ async function obsluzSkan(dane) {
     zapiszStan();
     return ekranStacji(wynik.nr, { poSkanie: true });
   }
-  if (wynik.typ === 'koniec') return ekranSkarbu();
+  if (wynik.typ === 'koniec') return ekranKonca();
   ekranKomunikatu(wynik.typ, wynik.nr);
 }
 
 function ekranGlowny() {
   if (!stan) return ekranKonfiguracji();
-  if (stan.aktualna >= liczbaStacji()) return ekranSkarbu();
+  if (stan.aktualna >= liczbaStacji()) return ekranKonca();
   if (stan.otwarta === stan.aktualna + 1) return ekranStacji(stan.otwarta);
   ekranSzukania();
 }
@@ -244,12 +253,18 @@ async function ekranKonfiguracji(poprzedni = {}) {
       <p class="cichy">4 cyfry. Otwiera panel rodzica: postęp, pominięcie zgubionej karty, reset.</p>
       <input id="pin" class="pole" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="np. 2580" aria-label="PIN rodzica">
     </div>
+    <div class="panel" ${wej(4)}><h2>Załoga (nieobowiązkowo)</h2>
+      <p class="cichy">Wpisz imiona po przecinku, a przy każdej karcie gra wskaże innego kapitana, który trzyma telefon. Kolejność z listy to kolejność kart, więc przeplataj młodszych ze starszymi. Imiona zostają tylko w tym telefonie.</p>
+      <textarea id="zaloga" class="pole" rows="3" autocomplete="off" spellcheck="false" aria-label="Imiona dzieci"></textarea>
+    </div>
     <button id="zaczynamy" class="przycisk przycisk-dobry przycisk-start" type="button" disabled ${wej(5)}>🚀 Zaczynamy!</button>
     <a class="przycisk przycisk-jasny przycisk-maly" id="link-druk" href="druk.html?g=${encodeURIComponent(gra.id)}" ${wej(5)}>🖨️ Wydrukuj karty</a>
   `, { rodzic: false, klasa: 'ekran-konfiguracji' });
 
   const $start = document.getElementById('zaczynamy');
   const $pin = document.getElementById('pin');
+  const $zaloga = document.getElementById('zaloga');
+  $zaloga.value = poprzedni.zaloga ?? '';
   const odswiez = () => {
     const gotowe = Boolean(wybor.tryb && wybor.wariant && /^\d{4}$/.test($pin.value));
     if (gotowe && $start.disabled) wybuch($start, { ile: 18, vMax: 380 });
@@ -265,7 +280,7 @@ async function ekranKonfiguracji(poprzedni = {}) {
     if (id === gra.id) return;
     dzwiek('klik');
     await ustawGre(id);
-    ekranKonfiguracji({ tryb: wybor.tryb, wariant: wybor.wariant, pin: $pin.value });
+    ekranKonfiguracji({ tryb: wybor.tryb, wariant: wybor.wariant, pin: $pin.value, zaloga: $zaloga.value });
   });
   na('[data-tryb]', (e) => { wybor.tryb = e.currentTarget.dataset.tryb; zaznacz('tryb', wybor.tryb); odswiez(); });
   na('[data-wariant]', (e) => { wybor.wariant = e.currentTarget.dataset.wariant; zaznacz('wariant', wybor.wariant); odswiez(); });
@@ -277,7 +292,7 @@ async function ekranKonfiguracji(poprzedni = {}) {
   odswiez();
   $start.addEventListener('click', async () => {
     if (wybor.gra !== gra.id) await ustawGre(wybor.gra);
-    stan = nowyStan({ tryb: wybor.tryb, wariant: wybor.wariant, pin: $pin.value });
+    stan = nowyStan({ tryb: wybor.tryb, wariant: wybor.wariant, pin: $pin.value, zaloga: czytajZaloge($zaloga.value) });
     zapiszStan();
     postepNaDrodze = 0;
     dzwiek(motyw().dzwiekRuchu);
@@ -304,12 +319,16 @@ function ekranSzukania({ brawo = false, pominieta = false, powitanie = false } =
     ${naglowek()}
     ${brawo ? `<div class="wstega" data-brawo ${wej(1)}><span>🎉 Brawo! Karta nr ${nr - 1} zaliczona!</span></div>` : ''}
     ${pominieta ? `<div class="panel centrum" ${wej(1)}><p>Rodzic przesunął grę dalej.</p></div>` : ''}
+    ${gra.przerwa && gra.przerwa.po === stan.aktualna ? `<div class="panel centrum" data-przerwa ${wej(1)}><h2>☕ Przerwa?</h2><p>${esc(gra.przerwa.tekst)}</p></div>` : ''}
     <section class="scena-maskotki" ${wej(1)}>
       ${maskotka(brawo ? '' : 'macha')}
       <p class="dymek">${esc(dymek)}</p>
     </section>
     <h1 class="centrum tytul-szukania" ${wej(2)}>Szukajcie karty</h1>
-    <div class="medal" data-szukana="${nr}" ${wej(3)}><span class="medal-cyfra">${nr}</span></div>
+    ${kapitan(nr, 2)}
+    ${gra.final
+    ? `<div data-szukana="${nr}" ${wej(3)}>${zegarGry({ srodek: nr, nowa: brawo ? gra.stacje[nr - 2].litera.godzina : null }, 3)}</div>`
+    : `<div class="medal" data-szukana="${nr}" ${wej(3)}><span class="medal-cyfra">${nr}</span></div>`}
     <div class="panel wskazowka" data-wskazowka ${wej(4)}>
       ${maluch ? `<div class="radar" aria-hidden="true"><span class="radar-fala"></span><span class="radar-fala"></span><span class="radar-obrazek">${obrazek(w.obrazek)}</span></div>` : ''}
       <p class="zagadka">${esc(starszak ? w.starszak : w.maluch)}</p>
@@ -322,7 +341,7 @@ function ekranSzukania({ brawo = false, pominieta = false, powitanie = false } =
   podepnijSkan();
   if (brawo) {
     nastroj('cieszy', 1500);
-    dzwiek('dobrze');
+    if (gra.final) setTimeout(() => dzwiek('dong'), 700); else dzwiek('dobrze');
     deszcz({ ile: 90 });
     wibruj([40, 60, 40]);
   }
@@ -332,8 +351,23 @@ function ekranSzukania({ brawo = false, pominieta = false, powitanie = false } =
 // ---------- Stacja z zagadką ----------
 function ekranStacji(nr, { poSkanie = false } = {}) {
   const s = gra.stacje[nr - 1];
-  const czesci = potrzebneCzesci(stan.tryb);
+  const czesci = potrzebneCzesci(stan.tryb, s);
   const zrobione = new Set(stan.czesci[nr] ?? []);
+  // Panel zadania z js/zadania.js: treść i przycisk czytania, a samą zabawę wstawia uruchomZadania().
+  const NAZWY = { maluch: ['Dla malucha', 'Brawo, maluchu!'], starszak: ['Dla starszaka', 'Dobra robota!'], wspolne: ['Cała załoga', 'Cała załoga dała radę!'] };
+  const wlasne = (czesc) => Object.hasOwn(ZADANIA, typZadania(czesc, s[czesc]) ?? '');
+  const panelZadania = (czesc, d = 3) => {
+    const z = s[czesc];
+    if (zrobione.has(czesc)) return `<div class="panel panel-${czesc} zrobione centrum" data-czesc="${czesc}"><span class="etykieta-czesci">${NAZWY[czesc][0]}</span><h2>✅ ${NAZWY[czesc][1]}</h2></div>`;
+    return `<div class="panel panel-${czesc}" data-czesc="${czesc}" ${wej(d)}>
+      <span class="etykieta-czesci">${NAZWY[czesc][0]}</span>
+      ${z.tytul ? `<h2 class="tytul-zadania">${esc(z.tytul)}</h2>` : ''}
+      <p class="zagadka">${esc(z.zagadka)}</p>
+      ${przyciskMowy(z.zagadka)}
+      <div class="zadanie" data-zadanie="${typZadania(czesc, z)}"></div>
+    </div>`;
+  };
+  const panel = (czesc, d) => (wlasne(czesc) ? panelZadania(czesc, d) : czesc === 'maluch' ? panelMalucha(d) : panelStarszaka(d));
   const panelMalucha = (d = 3) => {
     const m = s.maluch;
     if (zrobione.has('maluch')) return `<div class="panel panel-maluch zrobione centrum" data-czesc="maluch"><span class="etykieta-czesci">Maluch</span><h2>✅ Brawo, maluchu!</h2></div>`;
@@ -358,6 +392,7 @@ function ekranStacji(nr, { poSkanie = false } = {}) {
     return `<div class="panel panel-starszak" data-czesc="starszak" ${wej(d)}>
       ${czesci.length > 1 ? '<span class="etykieta-czesci">Dla starszaka</span>' : ''}
       ${czesci.length === 1 ? `<div class="pytanie">${maskotka('maly')}<p class="dymek">Zagadka dla was!</p></div>` : ''}
+      ${st.tytul ? `<h2 class="tytul-zadania">${esc(st.tytul)}</h2>` : ''}
       <p class="zagadka">${esc(st.zagadka)}</p>
       <form data-odpowiedz novalidate>
         <input class="pole" name="odp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Wasza odpowiedź" placeholder="Wpiszcie odpowiedź">
@@ -370,15 +405,17 @@ function ekranStacji(nr, { poSkanie = false } = {}) {
   pokaz(`
     ${naglowek()}
     <h1 class="tytul-karty" ${wej(1)}><span class="odznaka" aria-hidden="true">${nr}</span><span>Karta nr ${nr}</span></h1>
-    ${czesci.includes('maluch') ? panelMalucha() : ''}
-    ${czesci.includes('starszak') ? panelStarszaka() : ''}
+    ${kapitan(nr, 1)}
+    ${s.opowiesc ? `<section class="scena-maskotki" ${wej(2)}>${maskotka('maly')}<p class="dymek opowiesc">${esc(s.opowiesc)}</p></section>` : ''}
+    ${czesci.map((c, i) => panel(c, 3 + i)).join('')}
   `, { klasa: 'ekran-stacji' });
   podepnijMowe();
   if (poSkanie) { dzwiek('klik'); wibruj(25); }
 
   let bledneProby = 0;
   const zalicz = (czesc, $zrodlo) => {
-    const koniecStacji = zaliczCzesc(stan, nr, czesc);
+    if (zrobione.has(czesc) || stan.aktualna >= nr) return;
+    const koniecStacji = zaliczCzesc(stan, nr, czesc, s);
     if (stan.aktualna >= liczbaStacji()) stan.koniec = Date.now();
     zapiszStan();
     wybuch($zrodlo, { ile: 50 });
@@ -386,12 +423,12 @@ function ekranStacji(nr, { poSkanie = false } = {}) {
     wibruj([30, 40, 60]);
     nastroj('cieszy', 1500);
     if (koniecStacji) {
-      setTimeout(() => (stan.aktualna >= liczbaStacji() ? ekranSkarbu() : ekranSzukania({ brawo: true })), 1100);
+      setTimeout(() => (stan.aktualna >= liczbaStacji() ? ekranKonca() : ekranSzukania({ brawo: true })), 1100);
     } else {
       zrobione.add(czesc);
       const stary = $ekran.querySelector(`[data-czesc="${czesc}"]`);
       setTimeout(() => {
-        stary.replaceWith(h(czesc === 'maluch' ? panelMalucha() : panelStarszaka()));
+        stary.replaceWith(h(panel(czesc)));
         // Druga część czeka — przewiń do niej, żeby starszak od razu wiedział, że teraz jego kolej.
         $ekran.querySelector('[data-czesc]:not(.zrobione)')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 650);
@@ -402,6 +439,10 @@ function ekranStacji(nr, { poSkanie = false } = {}) {
     wibruj(120);
     nastroj('smutny', 1100);
   };
+  czesci.filter((c) => wlasne(c) && !zrobione.has(c)).forEach((c) => {
+    const $z = $ekran.querySelector(`[data-czesc="${c}"] .zadanie`);
+    ZADANIA[typZadania(c, s[c])]($z, s[c], { zalicz: ($zrodlo) => zalicz(c, $zrodlo), zle });
+  });
 
   na('[data-opcja]', (e) => {
     const btn = e.currentTarget;
@@ -451,7 +492,8 @@ function ekranStacji(nr, { poSkanie = false } = {}) {
 
   // Po skanie aparatem telefonu przeglądarka zwykle blokuje mowę bez dotknięcia ekranu —
   // dlatego zawsze jest też przycisk „Posłuchaj zagadki”.
-  if (czesci.includes('maluch') && !zrobione.has('maluch')) mow(s.maluch.zagadka, { poSkanie });
+  const doCzytania = czesci.find((c) => c !== 'starszak' && !zrobione.has(c));
+  if (doCzytania && czytaTryb('maluch')) mow([zrobione.size ? '' : s.opowiesc, s[doCzytania].zagadka].filter(Boolean).join(' '));
 }
 
 // ---------- Komunikaty po skanie ----------
@@ -482,6 +524,48 @@ function ekranKomunikatu(typ, nr) {
   mow(tresci.tytul, { poSkanie: true });
 }
 
+// ---------- Hasło z zegara ----------
+const ekranKonca = () => (czekaFinal(gra, stan) ? ekranFinalu() : ekranSkarbu());
+
+function ekranFinalu() {
+  const f = gra.final;
+  pokaz(`
+    ${naglowek()}
+    <h1 class="centrum" ${wej(1)}>Hasło z zegara</h1>
+    <section class="scena-maskotki" ${wej(1)}>${maskotka('macha')}<p class="dymek">${esc(f.starszak)}</p></section>
+    ${zegarGry({ nowa: gra.stacje.at(-1).litera.godzina, srodek: '?' }, 2)}
+    <div class="panel" data-final ${wej(3)}>
+      <form novalidate>
+        <input class="pole" name="odp" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Hasło z zegara" placeholder="Wpiszcie hasło">
+        <button class="przycisk przycisk-dobry" type="submit">🕛 Wybij północ!</button>
+      </form>
+      <p class="komunikat" role="status"></p>
+    </div>
+  `, { klasa: 'ekran-finalu' });
+  setTimeout(() => dzwiek('dong'), 700);
+  if (czytaTryb('maluch')) mow(f.maluch);
+  let bledy = 0;
+  na('[data-final] form', (e) => {
+    e.preventDefault();
+    const pole = e.currentTarget.elements.odp;
+    const $kom = $ekran.querySelector('[data-final] .komunikat');
+    if (!normalizuj(pole.value)) { $kom.textContent = 'Najpierw coś wpiszcie 🙂'; return; }
+    if (czyHaslo(pole.value, f.haslo)) {
+      stan.final = true;
+      stan.koniec = Date.now();
+      zapiszStan();
+      pole.blur();
+      ekranSkarbu();
+      return;
+    }
+    bledy += 1;
+    $kom.className = 'komunikat zle';
+    $kom.textContent = bledy >= 2 ? `Podpowiedź: pierwsze słowo to „${f.haslo.split(' ')[0]}”.` : 'To jeszcze nie to. Zacznijcie od litery przy godzinie 1.';
+    dzwiek('zle');
+    nastroj('smutny', 1100);
+  }, 'submit');
+}
+
 // ---------- Skarb ----------
 function ekranSkarbu() {
   const ostatnia = gra.stacje[liczbaStacji() - 1].wskazowka[stan.wariant];
@@ -510,8 +594,27 @@ function ekranSkarbu() {
   const $skrzynia = $ekran.querySelector('[data-skrzynia]');
   let otwarta = false;
   const otworz = () => {
-    if (otwarta) { fontanna($skrzynia, { ile: 30 }); dzwiek('klik'); return; }
+    if (otwarta) { if ($scena.classList.contains('otwarta')) { fontanna($skrzynia, { ile: 30 }); dzwiek('klik'); } return; }
     otwarta = true;
+    if (!gra.final?.odliczanie) { odslon(); return; }
+    // Sylwestrowe odliczanie: cała grupa krzyczy liczby, potem pudło strzela.
+    przerwijMowe();
+    let ile = gra.final.odliczanie;
+    $ekran.querySelector('.podpowiedz-skrzyni').textContent = 'Odliczajcie na głos!';
+    const $licz = h('<div class="odliczanie-skarbu" data-odliczanie></div>').firstElementChild;
+    $scena.append($licz);
+    const krok = () => {
+      if (!$scena.isConnected) return;
+      if (!ile) { $licz.remove(); dzwiek('dong'); odslon(); fajerwerki(12); return; }
+      $licz.innerHTML = `<span>${ile}</span>`;
+      dzwiek('tik');
+      wibruj(40);
+      ile -= 1;
+      setTimeout(krok, 1000);
+    };
+    krok();
+  };
+  const odslon = () => {
     $scena.classList.add('otwarta');
     $ekran.querySelector('.podpowiedz-skrzyni').textContent = '✨ Hurra! ✨';
     dzwiek('skrzynia');
@@ -522,7 +625,7 @@ function ekranSkarbu() {
   };
   $skrzynia.addEventListener('click', otworz);
   // Gdy nikt nie dotknie, skrzynia otwiera się sama — finał nie może przepaść.
-  setTimeout(() => { if ($skrzynia.isConnected) otworz(); }, 4500);
+  setTimeout(() => { if ($skrzynia.isConnected && !otwarta) otworz(); }, gra.final ? 12000 : 4500);
   mow(`${gra.motyw.skarb.tytul} ${ostatnia.maluch}`);
 }
 
@@ -594,7 +697,7 @@ function ekranRodzica(komunikat = '') {
     <div class="panel">
       <h2>Karta zginęła?</h2>
       <p class="cichy">Przesuwa grę o jedną stację i pokazuje dzieciom wskazówkę do następnej kryjówki.</p>
-      <button class="przycisk" type="button" data-pomin ${stan.aktualna >= n ? 'disabled' : ''}>⏭️ Przejdź do następnej stacji</button>
+      <button class="przycisk" type="button" data-pomin ${stan.aktualna >= n && !czekaFinal(gra, stan) ? 'disabled' : ''}>⏭️ ${czekaFinal(gra, stan) ? 'Pomiń hasło i pokaż skarb' : 'Przejdź do następnej stacji'}</button>
       <button class="przycisk przycisk-jasny przycisk-maly" type="button" data-cofnij ${stan.aktualna <= 0 ? 'disabled' : ''}>⏮️ Cofnij o jedną stację</button>
     </div>
     <div class="panel">
@@ -609,9 +712,9 @@ function ekranRodzica(komunikat = '') {
   `, { rodzic: false, klasa: 'ekran-rodzica' });
 
   na('[data-pomin]', () => {
-    pominStacje(stan, n);
+    if (czekaFinal(gra, stan)) stan.final = true; else pominStacje(stan, n);
     zapiszStan();
-    if (stan.aktualna >= n) ekranSkarbu(); else ekranSzukania({ pominieta: true });
+    if (stan.aktualna >= n) ekranKonca(); else ekranSzukania({ pominieta: true });
   });
   na('[data-cofnij]', () => { cofnijStacje(stan); zapiszStan(); ekranRodzica(`Cofnięto. Dzieci szukają karty nr ${stan.aktualna + 1}.`); });
   na('[data-zmien-tryb]', (e) => { stan.tryb = e.currentTarget.dataset.zmienTryb; zapiszStan(); ekranRodzica(`Tryb: ${TRYBY[stan.tryb]}`); });

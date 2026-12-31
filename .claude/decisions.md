@@ -11,3 +11,6 @@ data | decyzja | uzasadnienie | jak cofnąć
 2026-12-29 | Postacie mają stawy, a ich ruch jest w osobnym `css/postacie.css` | Bogatszy ruch wymagał osobnych części ciała, a `styl.css` zrobiłby się nieczytelny | Cofnąć commit z animacjami postaci
 2026-12-29 | Serie ruchu co 6 s: dwa razy maskotka, raz pojazd, nigdy naraz (zastępuje „co 7 s”) | Każda ruszająca się część SVG kosztuje, a dwie serie naraz obciążały słabsze telefony | Zmienić odstęp i `kolej % 3` w `maskotka.js`
 2026-12-29 | Jazda po drodze trwa 2,4 s zamiast 1,5 s, a pojazd ma 78 px zamiast 62 px | Start, pęd i hamowanie muszą być widoczne | `CZAS_JAZDY` w `app.js` oraz `.motorek` w `styl.css`
+2026-12-31 | Nowe rodzaje zadań to pole `typ` w częściach stacji i część `wspolne`; stare gry bez zmian | Dotychczasowe pliki działają dalej, a nowa gra może mieszać typy | Usunąć grę sylwestrową, `zadania.js` i część `wspolne` z `logika.js`
+2026-12-31 | Hasło z zegara omija tryb „Maluch” | Trzylatki nie czytają ani nie piszą | Zmienić warunek w `czekaFinal()`
+2026-12-31 | Imiona kapitanów są tylko w localStorage telefonu | Repozytorium jest publicznie wdrażane, a to cudze dzieci | Nie dotyczy

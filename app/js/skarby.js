@@ -118,7 +118,23 @@ const szkatulka = `${cien}
   </g>
   ${skrzydlo('sk-lewe')}${skrzydlo('sk-prawe', true)}`;
 
-const SKARBY = { tygrysy: kufer, pilka: puchar, konie: skrzynia, pandy: kosz, jednorozce: szkatulka };
+// Sylwestrowe pudło z zegarem na przodzie: wieko podskakuje, a ze środka strzelają balony i gwiazdy.
+const balon = (x, y, f) => `<path d="M${x} ${y + 24} Q${x + 6} ${y + 50} ${x - 2} 92" fill="none" stroke="${K}" stroke-width="2.500"/><ellipse cx="${x}" cy="${y}" rx="19" ry="23" fill="${f}" stroke="${K}" stroke-width="4"/><ellipse cx="${x - 6}" cy="${y - 8}" rx="4" ry="7" fill="#fff" opacity=".6"/>`;
+const pudlo = `${cien}
+  <rect x="36" y="80" width="148" height="20" fill="#14183f"/>
+  ${blask()}
+  <g class="sk-wyskok">${balon(66, 38, '#ff6b6b')}${balon(154, 38, '#51cf66')}${gwiazda(110, 42, 1.5)}${gwiazda(90, 80, 0.6, '#fff', '#4263eb')}${gwiazda(132, 78, 0.6, '#ffc9de', '#cc5de8')}</g>
+  <g class="sk-korpus">
+    <path d="M34 90 H186 V168 Q186 176 176 176 H44 Q34 176 34 168 Z" fill="#364fc7" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+    ${[[52, 108], [168, 108], [54, 156], [166, 156]].map(([x, y]) => gwiazda(x, y, 0.45)).join('')}
+    <circle cx="110" cy="134" r="33" fill="#fffbe6" stroke="${K}" stroke-width="5"/>
+    ${[0, 90, 180, 270].map((k) => `<path d="M110 106 v6" transform="rotate(${k} 110 134)" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`).join('')}
+    <path d="M110 134 V113 M110 134 L104 118" stroke="${K}" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="134" r="4.500" fill="#fa5252"/>
+  </g>
+  <g class="sk-wieko"><rect x="26" y="68" width="168" height="26" rx="6" fill="#4c6ef5" stroke="${K}" stroke-width="5"/>
+    <path d="M110 68 Q84 34 70 48 Q66 66 110 68 Q154 66 150 48 Q136 34 110 68 Z" fill="#ffd43b" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><circle cx="110" cy="66" r="8" fill="#ffe066" stroke="${K}" stroke-width="4"/></g>`;
+
+const SKARBY = { tygrysy: kufer, pilka: puchar, konie: skrzynia, pandy: kosz, jednorozce: szkatulka, sylwester: pudlo };
 
 export function skarbSVG(styl = 'tygrysy') {
   const klucz = Object.hasOwn(SKARBY, styl) ? styl : 'tygrysy';

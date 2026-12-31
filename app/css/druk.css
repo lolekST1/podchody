@@ -61,3 +61,21 @@ body { margin: 0; background: #e9ecef; color: #111; font-family: system-ui, -app
 /* Na wydruku maskotka stoi spokojnie: z zamkniętym pyszczkiem i jedną parą oczu
    (te części pokazuje dopiero animacja w grze). */
 .ikona-druk :is(.mk-oczy-radosne, .mk-oczy-zamkniete, .mk-usta-otwarte, .mk-usta-o, .mk-brwi, .mk-iskry, .mk-tecza, .mk-poduszki) { display: none; }
+
+/* Karty z częścią zagadki na papierze */
+.z-nadrukiem .gora .ikona-druk { width: 26mm; height: 26mm; margin-bottom: 2mm; }
+.z-nadrukiem .numer { font-size: 36mm; }
+.karta.z-nadrukiem .qr { width: 98mm; height: 98mm; }
+.nadruk { width: 100%; text-align: center; }
+.nadruk small { display: block; font-size: 4mm; margin-top: 2mm; }
+.lustrzane { transform: scaleX(-1); margin: 0; font-size: 9.5mm; font-weight: 800; line-height: 1.15; }
+.zegary { display: flex; justify-content: center; gap: 3mm; }
+.zegary svg { width: 29mm; height: 29mm; }
+.karta.ogrod .zegary svg { width: 27mm; height: 27mm; }
+.sciagawka.gesta { font-size: 3.5mm; padding: 5mm; }
+.gesta h2 { font-size: 6mm; margin-bottom: 2mm; }
+.gesta p { margin: 1.5mm 0; }
+.gesta th, .gesta td { padding: 1mm 1.6mm; }
+.gesta td:nth-child(2) { width: 52mm; }
+.gesta em { font-style: normal; font-weight: 800; }
+.gesta .obr { display: inline-block; width: 4.5mm; height: 4.5mm; }

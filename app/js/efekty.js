@@ -177,6 +177,23 @@ export function fontanna(el, o = {}) {
   })));
 }
 
+// Pokaz fajerwerków: rakiety pękają jedna po drugiej w górnej części ekranu.
+export function fajerwerki(ile = 6) {
+  if (ograniczRuch()) return;
+  for (let i = 0; i < ile; i++) {
+    setTimeout(() => {
+      const x = los(0.12, 0.88) * innerWidth;
+      const y = los(0.1, 0.5) * innerHeight;
+      const kolory = [wybierz(KOLORY), wybierz(KOLORY), '#ffffff'];
+      dodaj(Array.from({ length: 44 }, (_, n) => czastka(x, y, {
+        kierunek: (Math.PI * 2 * n) / 44, vMin: 190, vMax: 330, grawitacja: 170, opor: 1.5,
+        ksztalty: ['kolo', 'gwiazda'], kolory, rMin: 3, rMax: 7, zycieMin: 1, zycieMax: 1.7,
+      })));
+      dzwiek('huk');
+    }, i * 420);
+  }
+}
+
 // Ślad za znacznikiem na drodze postępu — każdy motyw zostawia coś innego.
 const SLADY = {
   motor: { kolory: ['#adb5bd', '#ced4da', '#e9ecef'], ksztalt: 'kolo', grawitacja: -60 },
@@ -184,6 +201,7 @@ const SLADY = {
   kucyk: { kolory: ['#c69c6d', '#a0522d', '#e9d8c4'], ksztalt: 'kolo', grawitacja: -30 },
   panda: { kolory: ['#69db7c', '#40c057', '#b2f2bb'], ksztalt: 'pasek', grawitacja: 120 },
   jednorozec: { kolory: ['#ff6b6b', '#ffd43b', '#69db7c', '#4dabf7', '#cc5de8'], ksztalt: 'gwiazda', grawitacja: 40 },
+  rakieta: { kolory: ['#ffd43b', '#ff922b', '#ff6b6b'], ksztalt: 'gwiazda', grawitacja: 60 },
 };
 export function spaliny(x, y, rodzaj = 'motor') {
   const s = SLADY[rodzaj] ?? SLADY.motor;
@@ -271,8 +289,21 @@ const DZWIEKI = {
   patataj: (ac) => [0, 0.11, 0.22, 0.45, 0.56, 0.67].forEach((start, i) => ton(ac, { f: i % 3 === 2 ? 520 : 680, f2: 300, start, czas: 0.07, typ: 'triangle', glosnosc: 0.22 })),
   boing: (ac) => ton(ac, { f: 180, f2: 620, czas: 0.32, typ: 'sine', glosnosc: 0.22 }),
   magia: (ac) => [1047, 1319, 1568, 2093, 1568, 2637].forEach((f, i) => ton(ac, { f, start: i * 0.06, czas: 0.35, typ: 'sine', glosnosc: 0.1 })),
+  // Uderzenie zegara: niski dzwon z alikwotami
+  dong: (ac) => [[196, 0.24, 1.8], [392, 0.12, 1.3], [523, 0.07, 1], [831, 0.04, 0.6]].forEach(([f, glosnosc, czas]) => ton(ac, { f, czas, typ: 'sine', glosnosc })),
+  tik: (ac) => ton(ac, { f: 1200, f2: 800, czas: 0.05, typ: 'square', glosnosc: 0.06 }),
+  swist: (ac) => { ton(ac, { f: 300, f2: 1900, czas: 0.9, typ: 'sine', glosnosc: 0.1 }); ton(ac, { f: 90, f2: 45, start: 0.9, czas: 0.4, typ: 'sawtooth', glosnosc: 0.14, filtr: 500 }); },
+  huk: (ac) => { ton(ac, { f: 120, f2: 40, czas: 0.35, typ: 'triangle', glosnosc: 0.2 }); ton(ac, { f: 1800, f2: 700, start: 0.06, czas: 0.3, typ: 'sine', glosnosc: 0.03 }); },
+  pyk: (ac) => ton(ac, { f: 900, f2: 180, czas: 0.09, typ: 'triangle', glosnosc: 0.2 }),
   skrzynia: (ac) => { ton(ac, { f: 180, f2: 90, czas: 0.25, typ: 'sawtooth', glosnosc: 0.1, filtr: 500 }); [784, 988, 1175, 1568].forEach((f, i) => ton(ac, { f, start: 0.2 + i * 0.07, czas: 0.3, typ: 'sine', glosnosc: 0.14 })); },
 };
+
+// Pojedyncza nuta — z nich zadania składają melodie (taniec, echo dzwonków).
+export function nuta(f, czas = 0.3, o = {}) {
+  const ac = kontekst();
+  if (!ac) return;
+  try { ton(ac, { f, czas, ...o }); } catch { /* bez dźwięku */ }
+}
 
 export function dzwiek(nazwa) {
   const ac = kontekst();

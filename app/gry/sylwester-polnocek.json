@@ -1,0 +1,713 @@
+{
+  "id": "sylwester-polnocek",
+  "tytul": "Skradziona północ",
+  "opis": "12 kart, sylwester: dla dużej grupy w wieku 3–12 lat, 60–90 minut. Najlepiej w trybie mieszanym. Dom i ogród.",
+  "motyw": {
+    "ikona": "🎆",
+    "ikony": [
+      "🎆",
+      "🕛"
+    ],
+    "kolor": "#1b1f4b",
+    "styl": "sylwester",
+    "maskotka": {
+      "gatunek": "mis",
+      "imie": "Miś Północek"
+    },
+    "pojazd": "rakieta",
+    "dzwiekRuchu": "swist",
+    "okrzyk": "Bim-bam! Mamy kolejne uderzenie zegara!",
+    "powitanie": {
+      "maluch": "Cześć! Jestem Miś Północek i pilnuję zegara. Zegar stanął! Pomożecie mi go naprawić?",
+      "starszak": "Jestem Północek, strażnik sylwestrowego zegara. Zegar stanął, bo uciekło mu dwanaście uderzeń, a bez nich Nowy Rok nie wejdzie! Każda karta oddaje jedno uderzenie i jedną literę hasła."
+    },
+    "skarb": {
+      "ikona": "🎆",
+      "tytul": "Północ uratowana!",
+      "tekst": "Dziękuję wam, załogo! Zegar znowu bije i Nowy Rok może wejść. Niech będzie dla was dobry i pełen przygód!"
+    }
+  },
+  "przerwa": {
+    "po": 6,
+    "tekst": "Połowa zegara już bije! Jeśli chce wam się pić albo jeść, teraz jest dobra pora na przerwę. Gra poczeka."
+  },
+  "final": {
+    "haslo": "NOWY ROK CZEKA",
+    "odliczanie": 10,
+    "maluch": "Zegar jest cały! Teraz starszaki odczytają hasło.",
+    "starszak": "Zegar jest cały! Zacznijcie od pierwszej godziny i czytajcie litery zgodnie z ruchem wskazówek. Wyjdą trzy słowa."
+  },
+  "start": {
+    "dom": {
+      "schowek": "pod stołem, przyklejona od spodu do blatu",
+      "obrazek": "🪑",
+      "maluch": "Pierwsza karta schowała się pod stołem. Zajrzyj tam!",
+      "starszak": "Pierwsze uderzenie wisi głową w dół w miejscu, przy którym zwykle jecie. Zajrzyjcie od spodu."
+    },
+    "ogrod": {
+      "schowek": "pod wycieraczką przy drzwiach wejściowych",
+      "obrazek": "🚪",
+      "maluch": "Pierwsza karta schowała się przy drzwiach, pod wycieraczką. Zajrzyj tam!",
+      "starszak": "Pierwsze uderzenie daje po sobie deptać każdemu, kto wchodzi do domu."
+    }
+  },
+  "stacje": [
+    {
+      "nr": 1,
+      "token": "55494u",
+      "opowiesc": "Zegar stanął, a dwanaście uderzeń północy uciekło i pochowało się po kartach. Zanim ruszycie w pościg, musicie zostać prawdziwą załogą.",
+      "litera": {
+        "znak": "C",
+        "godzina": 8
+      },
+      "wspolne": {
+        "typ": "wyzwanie",
+        "tytul": "Zbiórka załogi",
+        "zagadka": "Zróbcie razem trzy rzeczy. Po każdej kapitan naciska przycisk.",
+        "kroki": [
+          {
+            "tekst": "Stańcie w kole i ułóżcie wieżę z dłoni: każdy kładzie rękę na ręce sąsiada."
+          },
+          {
+            "tekst": "Wymyślcie nazwę załogi. Najmłodszy ma prawo dorzucić do niej jedno słowo."
+          },
+          {
+            "tekst": "Macie 20 sekund, żeby każdy przybił piątkę każdemu.",
+            "sekundy": 20
+          }
+        ]
+      },
+      "maluch": {
+        "zagadka": "Co wybija północ? Pokaż zegar!",
+        "opcje": [
+          {
+            "obrazek": "🧦",
+            "nazwa": "skarpetka"
+          },
+          {
+            "obrazek": "🍌",
+            "nazwa": "banan"
+          },
+          {
+            "obrazek": "🕛",
+            "nazwa": "zegar"
+          },
+          {
+            "obrazek": "🧁",
+            "nazwa": "babeczka"
+          }
+        ],
+        "poprawna": 2
+      },
+      "starszak": {
+        "zagadka": "Ile razy uderza wieżowy zegar, kiedy wybija północ? Wpiszcie liczbę.",
+        "odpowiedzi": [
+          "12",
+          "dwanaście"
+        ]
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "za zasłoną przy oknie",
+          "obrazek": "🪟",
+          "maluch": "Brawo! Następna karta schowała się za zasłoną, przy oknie.",
+          "starszak": "Drugie uderzenie chce popatrzeć na fajerwerki, więc stanęło w najlepszym miejscu widokowym i nakryło się materiałem."
+        },
+        "ogrod": {
+          "schowek": "przy największym drzewie",
+          "obrazek": "🌳",
+          "maluch": "Brawo! Następna karta jest przy dużym drzewie.",
+          "starszak": "Drugie uderzenie schowało się przy kimś, kto stoi na jednej nodze i ma setki rąk. Wybierzcie największego."
+        }
+      }
+    },
+    {
+      "nr": 2,
+      "token": "hxsy3a",
+      "opowiesc": "Ktoś wypuścił sylwestrowe balony i zasłoniły cały cyferblat.",
+      "litera": {
+        "znak": "W",
+        "godzina": 3
+      },
+      "wspolne": {
+        "typ": "balony",
+        "tytul": "Balonowy alarm",
+        "zagadka": "Przebijcie palcami wszystkie balony. Telefon połóżcie na podłodze, żeby każdy mógł sięgnąć!",
+        "ile": 40
+      },
+      "starszak": {
+        "typ": "kolejnosc",
+        "tytul": "Rok w pigułce",
+        "zagadka": "Dotykajcie świąt w takiej kolejności, w jakiej wypadają w kalendarzu. Zacznijcie od stycznia.",
+        "elementy": [
+          {
+            "nazwa": "Dzień Babci"
+          },
+          {
+            "nazwa": "Walentynki"
+          },
+          {
+            "nazwa": "Dzień Dziecka"
+          },
+          {
+            "nazwa": "Święto Niepodległości"
+          },
+          {
+            "nazwa": "Mikołajki"
+          }
+        ]
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "w kieszeni kurtki na wieszaku",
+          "obrazek": "🧥",
+          "maluch": "Super! Następna karta siedzi w kieszeni kurtki, tam gdzie wiszą ubrania.",
+          "starszak": "Szukajcie w przedpokoju: ma rękawy, ale nie ma rąk, a w jej małej jaskini mieszkają chusteczki i rękawiczki."
+        },
+        "ogrod": {
+          "schowek": "przy skrzynce na listy",
+          "obrazek": "📬",
+          "maluch": "Super! Następna karta jest przy skrzynce na listy.",
+          "starszak": "Listonosz zna to miejsce najlepiej ze wszystkich, bo codziennie karmi je papierem."
+        }
+      }
+    },
+    {
+      "nr": 3,
+      "token": "5hn5wd",
+      "opowiesc": "Pingwiny usłyszały o przyjęciu i wśliznęły się bez zaproszenia. Przy okazji ktoś zamknął trzecie uderzenie w sejfie.",
+      "litera": {
+        "znak": "K",
+        "godzina": 11
+      },
+      "maluch": {
+        "typ": "znajdz",
+        "tytul": "Polowanie na pingwiny",
+        "zagadka": "Pingwiny schowały się między bałwanami. Znajdź wszystkie sześć i dotknij każdego!",
+        "cel": "🐧",
+        "ile": 6,
+        "tlo": [
+          "⛄",
+          "🎁",
+          "❄️",
+          "🔔"
+        ],
+        "pola": 20
+      },
+      "starszak": {
+        "typ": "sejf",
+        "tytul": "Sejf Północka",
+        "zagadka": "Kod ma trzy cyfry. Każda zagadka daje jedną, po kolei.",
+        "kod": "365",
+        "wskazowki": [
+          "Tyle świateł ma sygnalizator dla samochodów.",
+          "Tyle ramion ma płatek śniegu.",
+          "Tyle minut brakuje do północy, gdy zegar pokazuje 23:55."
+        ],
+        "poOtwarciu": "365, czyli tyle, ile dni ma cały 2027 rok!"
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "w lodówce",
+          "obrazek": "🧊",
+          "maluch": "Hurra! Następna karta marznie w lodówce.",
+          "starszak": "Następna karta jest tam, gdzie światło zapala się dopiero wtedy, gdy zajrzycie do środka. Ubierzcie się ciepło!"
+        },
+        "ogrod": {
+          "schowek": "pod ławką lub krzesłem ogrodowym",
+          "obrazek": "🪑",
+          "maluch": "Hurra! Następna karta jest pod ławką.",
+          "starszak": "Ma cztery nogi i nigdzie nie chodzi, a latem wszyscy na niej siadają. Zajrzyjcie pod spód."
+        }
+      }
+    },
+    {
+      "nr": 4,
+      "token": "jss8hr",
+      "opowiesc": "Czwarte uderzenie kocha muzykę i wyjdzie z ukrycia tylko do tych, którzy umieją się zatrzymać.",
+      "litera": {
+        "znak": "R",
+        "godzina": 5
+      },
+      "wspolne": {
+        "typ": "taniec",
+        "tytul": "Taniec-stop",
+        "zagadka": "Kiedy gra muzyka, tańczą wszyscy. Kiedy ucichnie, zamieniacie się w lodowe rzeźby. Kapitan patrzy, kto się rusza!",
+        "rundy": 5
+      },
+      "starszak": {
+        "zagadka": "Kiedy jestem młoda, jestem wysoka, a na starość robię się całkiem niska. Świecę, chociaż nie mam żarówki ani baterii. Czym jestem?",
+        "odpowiedzi": [
+          "świeca",
+          "świeczka",
+          "świecą",
+          "świeczką"
+        ]
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "pod poduszką w łóżku",
+          "obrazek": "🛏️",
+          "maluch": "Wspaniale! Następna karta śpi w łóżku, pod poduszką.",
+          "starszak": "Po takim tańcu piąte uderzenie padło ze zmęczenia. Leży tam, gdzie wy będziecie leżeć, kiedy wreszcie skończy się zabawa."
+        },
+        "ogrod": {
+          "schowek": "przy wiaderku lub konewce",
+          "obrazek": "🪣",
+          "maluch": "Wspaniale! Następna karta jest przy wiaderku.",
+          "starszak": "Szukajcie naczynia, które latem nosi wodę, a zimą się nudzi."
+        }
+      }
+    },
+    {
+      "nr": 5,
+      "token": "3wrhfe",
+      "opowiesc": "Na tej karcie wydrukowano pięć zegarów. Każdy pokazuje inną godzinę i żaden się nie myli.",
+      "litera": {
+        "znak": "N",
+        "godzina": 1
+      },
+      "maluch": {
+        "typ": "memory",
+        "tytul": "Znajdź pary",
+        "zagadka": "Odwracaj po dwie karty i szukaj takich samych obrazków.",
+        "obrazki": [
+          "🎈",
+          "🎁",
+          "⛄",
+          "🔔"
+        ]
+      },
+      "starszak": {
+        "tytul": "Szyfr zegarowy",
+        "zagadka": "Każdy zegar na wydrukowanej karcie to jedna litera. Pierwsza godzina to A, druga to B, trzecia to C i tak dalej aż do L (bez polskich liter). Jakie słowo zapisano? Podpowiedź: psotne dzieci lubią je płatać.",
+        "odpowiedzi": [
+          "figle",
+          "figiel"
+        ]
+      },
+      "nadruk": {
+        "typ": "zegary",
+        "godziny": [
+          6,
+          9,
+          7,
+          12,
+          5
+        ]
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "w garnku w kuchennej szafce",
+          "obrazek": "🍲",
+          "maluch": "Brawo! Następna karta wskoczyła do garnka, w kuchni.",
+          "starszak": "Szóste uderzenie gotuje się do drogi. Ma nad głową pokrywkę, a obok siebie patelnie."
+        },
+        "ogrod": {
+          "schowek": "przy furtce lub bramie",
+          "obrazek": "🚪",
+          "maluch": "Brawo! Następna karta jest przy furtce.",
+          "starszak": "Kto wchodzi do ogrodu, mija to miejsce pierwszy, a kto wychodzi, ostatni."
+        }
+      }
+    },
+    {
+      "nr": 6,
+      "token": "d5k8u8",
+      "opowiesc": "Szóste uderzenie straciło głos i potrafi mówić tylko na migi.",
+      "litera": {
+        "znak": "E",
+        "godzina": 10
+      },
+      "wspolne": {
+        "typ": "kalambury",
+        "tytul": "Sylwestrowe kalambury",
+        "zagadka": "Jedna osoba bierze telefon, czyta hasło tak, żeby nikt nie widział, i pokazuje je bez słów. Po odgadniętym haśle telefon dostaje ktoś inny. Maluchom można szepnąć hasło na ucho.",
+        "ile": 6,
+        "hasla": [
+          {
+            "haslo": "bałwan",
+            "obrazek": "⛄"
+          },
+          {
+            "haslo": "pingwin",
+            "obrazek": "🐧"
+          },
+          {
+            "haslo": "fajerwerki",
+            "obrazek": "🎆"
+          },
+          {
+            "haslo": "jazda na nartach"
+          },
+          {
+            "haslo": "pękający balon",
+            "obrazek": "🎈"
+          },
+          {
+            "haslo": "startująca rakieta",
+            "obrazek": "🚀"
+          },
+          {
+            "haslo": "ubieranie choinki",
+            "obrazek": "🎄"
+          },
+          {
+            "haslo": "zegar z kukułką",
+            "obrazek": "🕛"
+          },
+          {
+            "haslo": "kot, który boi się huku"
+          },
+          {
+            "haslo": "rozpakowywanie prezentu",
+            "obrazek": "🎁"
+          },
+          {
+            "haslo": "zasypianie przed północą",
+            "obrazek": "🌙"
+          },
+          {
+            "haslo": "robienie zdjęcia całej rodzinie"
+          }
+        ]
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "przy lustrze w łazience",
+          "obrazek": "🪞",
+          "maluch": "Super! Następna karta jest w łazience, przy lustrze.",
+          "starszak": "Siódme uderzenie stoi przed kimś, kto wygląda dokładnie jak ono, tylko wszystko robi na odwrót. Myjecie tam zęby."
+        },
+        "ogrod": {
+          "schowek": "przy samochodzie, obok lusterka",
+          "obrazek": "🚗",
+          "maluch": "Super! Następna karta jest przy samochodzie.",
+          "starszak": "Siódme uderzenie przegląda się w małym lustrze, które jeździ po ulicach."
+        }
+      }
+    },
+    {
+      "nr": 7,
+      "token": "b65r2g",
+      "opowiesc": "Ta karta jest dziwna. Napis na niej wygląda, jakby pisał go ktoś z drugiej strony szyby.",
+      "litera": {
+        "znak": "O",
+        "godzina": 6
+      },
+      "maluch": {
+        "typ": "kolejnosc",
+        "tytul": "Wychodzimy na śnieg",
+        "zagadka": "Co robimy po kolei? Najpierw skarpetki, potem buty, a na końcu lepimy bałwana!",
+        "elementy": [
+          {
+            "obrazek": "🧦",
+            "nazwa": "skarpetki"
+          },
+          {
+            "obrazek": "👟",
+            "nazwa": "buty"
+          },
+          {
+            "obrazek": "⛄",
+            "nazwa": "bałwan"
+          }
+        ]
+      },
+      "starszak": {
+        "tytul": "Pismo lustrzane",
+        "zagadka": "Przyłóżcie wydrukowaną kartę do lustra i przeczytajcie pytanie. Lusterko w samochodzie też się nada. Jaka jest odpowiedź?",
+        "odpowiedzi": [
+          "grzebień",
+          "grzebyk",
+          "piła",
+          "zamek",
+          "suwak",
+          "zamek błyskawiczny",
+          "widelec",
+          "grabie"
+        ]
+      },
+      "nadruk": {
+        "typ": "lustro",
+        "tekst": "CO MA ZĘBY, ALE NICZEGO NIE GRYZIE?"
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "między książkami na półce",
+          "obrazek": "📚",
+          "maluch": "Hurra! Następna karta schowała się między książkami.",
+          "starszak": "Ósme uderzenie stoi w ciasnym szeregu z kimś, kto ma grzbiet i mnóstwo kartek, a zna więcej historii niż babcia."
+        },
+        "ogrod": {
+          "schowek": "pod krzakiem przy płocie",
+          "obrazek": "🌿",
+          "maluch": "Hurra! Następna karta jest pod krzakiem, przy płocie.",
+          "starszak": "Szukajcie nisko przy ogrodzeniu, tam gdzie latem najłatwiej ukryć się podczas zabawy w chowanego."
+        }
+      }
+    },
+    {
+      "nr": 8,
+      "token": "pty5eb",
+      "opowiesc": "Ósme uderzenie to straszny kłamczuch. Połowę tego, co mówi, zmyślił, więc trzeba sprawdzić każde zdanie.",
+      "litera": {
+        "znak": "A",
+        "godzina": 12
+      },
+      "wspolne": {
+        "typ": "prawda",
+        "tytul": "Prawda czy zmyślenie?",
+        "zagadka": "Kapitan czyta zdanie. Kto myśli, że to prawda, biegnie na lewą stronę, a kto wyczuwa zmyślenie, na prawą. Maluchy biegną z wybranym starszakiem.",
+        "sekundy": 8,
+        "pytania": [
+          {
+            "tekst": "W Australii Nowy Rok zaczyna się wcześniej niż w Polsce.",
+            "prawda": true,
+            "komentarz": "Prawda! Kiedy u nas jest dopiero popołudnie, w Sydney już świętują."
+          },
+          {
+            "tekst": "Niedźwiedzie polarne polują na pingwiny.",
+            "prawda": false,
+            "komentarz": "Zmyślone! Niedźwiedzie polarne żyją na dalekiej północy, a pingwiny na południowej półkuli, więc na wolności nigdy się nie spotkają."
+          },
+          {
+            "tekst": "W Hiszpanii o północy zjada się dwanaście winogron, po jednym na każde uderzenie zegara.",
+            "prawda": true,
+            "komentarz": "Prawda! Trzeba jeść szybko, żeby zdążyć przed ostatnim uderzeniem."
+          },
+          {
+            "tekst": "Huk fajerwerku słychać, zanim zobaczymy błysk.",
+            "prawda": false,
+            "komentarz": "Zmyślone! Światło jest dużo szybsze od dźwięku, dlatego najpierw widać błysk."
+          },
+          {
+            "tekst": "Rok 2027 będzie miał 366 dni.",
+            "prawda": false,
+            "komentarz": "Zmyślone! Będzie miał 365 dni. Rok przestępny wypada dopiero w 2028."
+          },
+          {
+            "tekst": "Ostatni dzień roku nazywa się tak od imienia papieża Sylwestra.",
+            "prawda": true,
+            "komentarz": "Prawda! 31 grudnia obchodzi się jego wspomnienie."
+          }
+        ]
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "w bucie w przedpokoju",
+          "obrazek": "👢",
+          "maluch": "Wspaniale! Następna karta wskoczyła do buta.",
+          "starszak": "Dziewiąte uderzenie weszło w coś, co zawsze chodzi parami i stoi pod drzwiami. Trzymajcie się za nosy."
+        },
+        "ogrod": {
+          "schowek": "pod folią (w tunelu foliowym lub szklarni)",
+          "obrazek": "🌱",
+          "maluch": "Wspaniale! Następna karta jest pod folią, tam gdzie latem rosną warzywa.",
+          "starszak": "Dziewiąte uderzenie zmarzło i poszło tam, gdzie pomidory mają latem najcieplej."
+        }
+      }
+    },
+    {
+      "nr": 9,
+      "token": "awumzg",
+      "opowiesc": "Rakieta Północka zgubiła się w kosmosie. Doleci na miejsce tylko wtedy, gdy czterech pilotów będzie działać zgodnie.",
+      "litera": {
+        "znak": "Y",
+        "godzina": 4
+      },
+      "wspolne": {
+        "typ": "labirynt",
+        "tytul": "Czterech pilotów",
+        "zagadka": "Każdą strzałkę naciska inne dziecko i nikomu nie wolno dotykać cudzej. Zbierzcie trzy gwiazdki i dolećcie do zegara. Reszta załogi podpowiada drogę.",
+        "mapa": [
+          "#########",
+          "#S..#..*#",
+          "###.#.#.#",
+          "#...#*#.#",
+          "#.#####.#",
+          "#.#*....#",
+          "#.#.###.#",
+          "#...#..M#",
+          "#########"
+        ]
+      },
+      "maluch": {
+        "zagadka": "Popatrz na gwiazdki. Gdzie jest ich najwięcej?",
+        "opcje": [
+          {
+            "obrazek": "⭐",
+            "nazwa": "jedna gwiazdka"
+          },
+          {
+            "obrazek": "⭐⭐⭐⭐",
+            "nazwa": "cztery gwiazdki"
+          },
+          {
+            "obrazek": "⭐⭐",
+            "nazwa": "dwie gwiazdki"
+          }
+        ],
+        "poprawna": 1
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "w pudełku z zabawkami",
+          "obrazek": "🧸",
+          "maluch": "Brawo! Następna karta jest w pudełku z zabawkami.",
+          "starszak": "Dziesiąte uderzenie zakopało się w miejscu, które rodzice każą sprzątać, a które po godzinie znowu wygląda tak samo."
+        },
+        "ogrod": {
+          "schowek": "przy karmniku albo na gałęzi dla ptaków",
+          "obrazek": "🐦",
+          "maluch": "Brawo! Następna karta jest tam, gdzie jedzą ptaszki.",
+          "starszak": "Dziesiąte uderzenie poszło do zimowej restauracji, w której goście przylatują na skrzydłach i nie płacą."
+        }
+      }
+    },
+    {
+      "nr": 10,
+      "token": "c2s6z9",
+      "opowiesc": "Dziesiąte uderzenie gra na sylwestrowych dzwonkach i czeka, aż ktoś powtórzy jego melodię.",
+      "litera": {
+        "znak": "Z",
+        "godzina": 9
+      },
+      "wspolne": {
+        "typ": "melodia",
+        "tytul": "Echo dzwonków",
+        "zagadka": "Posłuchajcie i popatrzcie, które dzwonki się zapalają. Potem powtórzcie melodię w tej samej kolejności. Cztery osoby mogą pilnować po jednym kolorze.",
+        "poziomy": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "starszak": {
+        "tytul": "Sanki na górce",
+        "zagadka": "Lis, sowa, zając i jeż zjeżdżali na sankach jedno po drugim. Zając zjechał przed lisem. Sowa ruszyła zaraz po lisie. Jeż nie był ani pierwszy, ani ostatni. Kto zjechał jako trzeci?",
+        "odpowiedzi": [
+          "lis",
+          "lisek",
+          "lisem"
+        ]
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "w koszu na pranie",
+          "obrazek": "🧺",
+          "maluch": "Super! Następna karta jest w koszu na pranie.",
+          "starszak": "Jedenaste uderzenie siedzi w tłumie skarpetek, które czekają na kąpiel."
+        },
+        "ogrod": {
+          "schowek": "przy kranie ogrodowym",
+          "obrazek": "💧",
+          "maluch": "Super! Następna karta jest przy kranie w ogrodzie.",
+          "starszak": "Latem leci stąd woda do podlewania, a zimą trzeba go zakręcić, żeby nie zamarzł."
+        }
+      }
+    },
+    {
+      "nr": 11,
+      "token": "8y8x84",
+      "opowiesc": "Jeszcze dwa uderzenia! Północek chce zobaczyć z nieba, że nadchodzi Nowy Rok, więc musicie to napisać naprawdę dużymi cyframi.",
+      "litera": {
+        "znak": "O",
+        "godzina": 2
+      },
+      "wspolne": {
+        "typ": "wyzwanie",
+        "tytul": "Żywe liczby",
+        "zagadka": "Teraz pracują całe ciała. Zawołajcie dorosłego z aparatem, bo ostatni krok wart jest zdjęcia.",
+        "kroki": [
+          {
+            "tekst": "Zróbcie po 12 pajacyków i liczcie na głos. Macie 40 sekund.",
+            "sekundy": 40
+          },
+          {
+            "tekst": "Ustawcie się od najniższego do najwyższego, nie mówiąc ani słowa. Macie 45 sekund.",
+            "sekundy": 45
+          },
+          {
+            "tekst": "Podzielcie się na cztery grupy i ułóżcie z siebie na podłodze liczbę 2027. Każda grupa robi jedną cyfrę. Dorosły robi zdjęcie z góry!"
+          }
+        ]
+      },
+      "maluch": {
+        "zagadka": "Co robi dzyń, dzyń, dzyń? Pokaż dzwonek!",
+        "opcje": [
+          {
+            "obrazek": "🧸",
+            "nazwa": "miś"
+          },
+          {
+            "obrazek": "🔔",
+            "nazwa": "dzwonek"
+          },
+          {
+            "obrazek": "🥕",
+            "nazwa": "marchewka"
+          },
+          {
+            "obrazek": "🧤",
+            "nazwa": "rękawiczka"
+          }
+        ],
+        "poprawna": 1
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "na drzwiach pokoju, od wewnętrznej strony",
+          "obrazek": "🚪",
+          "maluch": "Jeszcze tylko jedna! Ostatnia karta wisi na drzwiach, od środka pokoju.",
+          "starszak": "Ostatnie uderzenie chowa się na widoku. Kiedy wchodzicie do pokoju, sami je zasłaniacie, więc wejdźcie i zamknijcie za sobą."
+        },
+        "ogrod": {
+          "schowek": "na parapecie od zewnątrz",
+          "obrazek": "🪟",
+          "maluch": "Jeszcze tylko jedna! Ostatnia karta jest przy oknie, na dworze.",
+          "starszak": "Ostatnie uderzenie zagląda do ciepłego domu, ale nie umie wejść do środka. Stoi tam, gdzie latem kwiaty w doniczkach."
+        }
+      }
+    },
+    {
+      "nr": 12,
+      "token": "rfe3qd",
+      "opowiesc": "Ostatnie uderzenie śpi tak mocno, że obudzi je tylko cała załoga naraz.",
+      "litera": {
+        "znak": "K",
+        "godzina": 7
+      },
+      "starszak": {
+        "tytul": "Ukryte ubranie",
+        "zagadka": "Z niektórych liter słowa SYLWESTER da się ułożyć nazwę ciepłego ubrania na zimę. Co to za ubranie?",
+        "odpowiedzi": [
+          "sweter",
+          "swetr",
+          "swetra"
+        ]
+      },
+      "wspolne": {
+        "typ": "halas",
+        "tytul": "Hałasomierz",
+        "zagadka": "Krzyknijcie wszyscy razem tak głośno, żeby pasek doszedł do końca!",
+        "haslo": "Szczęśliwego Nowego Roku!"
+      },
+      "wskazowka": {
+        "dom": {
+          "schowek": "SKARB: pod choinką, przykryty kocem",
+          "obrazek": "🎄",
+          "maluch": "Skarb czeka pod choinką! Biegnijcie!",
+          "starszak": "Skarb leży tam, gdzie tydzień temu leżały prezenty. Zajrzyjcie pod koc!"
+        },
+        "ogrod": {
+          "schowek": "SKARB: przy drzwiach wejściowych, przykryty kocem",
+          "obrazek": "🎁",
+          "maluch": "Skarb czeka przy drzwiach, pod kocem! Biegnijcie!",
+          "starszak": "Skarb zatoczył koło i czeka tam, gdzie zaczęliście, przy samych drzwiach. Zajrzyjcie pod koc!"
+        }
+      }
+    }
+  ]
+}

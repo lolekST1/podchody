@@ -19,11 +19,27 @@ Karty do druku wybiera się tak samo, polem „Gra” na stronie wydruku.
 | 🐴 Stadnina Łucji | Łucja, 12 lat | Kucyk Iskierka, galop po leśnej ścieżce |
 | 🐼 Bambusowy las Zuzi | Zuzia, 7 lat | Panda Pyzia z bambusem, panda turla się po bambusowej ścieżce |
 | 🦄 Tęczowa kraina Róży | Róża, 10 lat | Jednorożka Gwiazdka, lot po tęczy |
+| 🎆 Skradziona północ | sylwester, duża grupa 3–12 lat (tryb „Mieszany”) | Miś Północek w czapeczce, rakieta leci do fajerwerków |
 
 Zagadki starszaka są dopasowane do wieku solenizanta: dla Zuzi krótkie i proste, dla Róży szyfry
 i słowa czytane od tyłu, dla Ignacego i Łucji wiedza o piłce i koniach. Wersja malucha zostaje
 w każdej grze dla młodszych gości. Każda gra ma wersję domową i ogrodową; ściągawka do druku
 podaje kryjówki i odpowiedzi.
+
+## Gra sylwestrowa „Skradziona północ”
+
+Zegar stanął, bo uciekło mu dwanaście uderzeń. Każda z 12 kart oddaje jedno uderzenie i jedną literę, która
+wskakuje na tarczę zegara. Z liter powstaje hasło, po nim jest wspólne odliczanie od 10 i skarb. Zarezerwujcie
+60–90 minut; po szóstej karcie gra sama proponuje przerwę, a postęp się nie gubi.
+
+- **Zadania:** taniec-stop, kalambury, przebijanie balonów, memory, labirynt dla czterech pilotów, echo dzwonków,
+  sejf, bieganie do prawdy albo zmyślenia, hałasomierz, układanie liczby 2027 z dzieci i inne.
+- **Papier też gra:** na karcie 5 jest szyfr z zegarów, a na karcie 7 pismo lustrzane. Dzieci zabierają te karty ze sobą.
+- **Kapitan karty:** na ekranie „Przygotuj grę” można wpisać imiona. Przy każdej karcie telefon trzyma wtedy ktoś inny.
+  Imiona zostają w telefonie.
+- **Przygotowanie:** 12 kart do wydruku, taśma klejąca, koc na skarb i naładowany telefon z włączonym dźwiękiem.
+  Skarb połóż dopiero, gdy dzieci szukają ostatniej karty. Hałasomierz pyta o mikrofon (mierzy głośność, nic nie nagrywa);
+  bez zgody zadanie zalicza dorosły.
 
 ## Co zobaczą dzieci
 
@@ -91,15 +107,21 @@ Każda gra to jeden plik JSON w `app/gry/`. Najprościej poprosić Claude. Skopi
 
 Po wdrożeniu (około 3 minut) nowa gra pojawi się na ekranie „Przygotuj grę” i na stronie z kartami.
 
-Motyw wybiera się w `motyw`: `styl` (tygrysy, pilka, konie, pandy, jednorozce), `maskotka.gatunek`
-(tygrys, lis, kon, panda, jednorozec), `pojazd` (motor, pilka, kucyk, panda, jednorozec), `dzwiekRuchu`
-(wrrum, gwizdek, patataj, boing, magia) i `okrzyk`. Zupełnie nowy motyw, np. dinozaury, wymaga
+Motyw wybiera się w `motyw`: `styl` (tygrysy, pilka, konie, pandy, jednorozce, sylwester), `maskotka.gatunek`
+(tygrys, lis, kon, panda, jednorozec, mis), `pojazd` (motor, pilka, kucyk, panda, jednorozec, rakieta), `dzwiekRuchu`
+(wrrum, gwizdek, patataj, boing, magia, swist) i `okrzyk`. Zupełnie nowy motyw, np. dinozaury, wymaga
 nowej maskotki, kolorów, scenerii (`app/tla/`) i skarbu (`app/js/skarby.js`) w kodzie: poproś o to Claude tym samym poleceniem.
 
 Najważniejsze pola pliku gry:
 - `stacje[].maluch`: `zagadka` (czytana na głos), `opcje` (3–4 obrazki: `obrazek` + `nazwa`), `poprawna` (numer obrazka, **liczony od 0**),
 - `stacje[].starszak`: `zagadka` i `odpowiedzi` (lista akceptowanych odpowiedzi),
 - `stacje[].wskazowka.dom` / `.ogrod`: gdzie leży **następna** karta (w ostatniej stacji: gdzie jest skarb),
+- `stacje[].wspolne`: zadanie dla całej grupy, obowiązuje w każdym trybie. Gdy jest, `maluch` i `starszak` można pominąć,
+- `typ` w `maluch`, `starszak` i `wspolne`: rodzaj zadania (`wyzwanie`, `balony`, `kolejnosc`, `znajdz`, `sejf`, `taniec`,
+  `memory`, `kalambury`, `prawda`, `labirynt`, `melodia`, `halas`). Pola każdego typu opisuje `TYPY_ZADAN` w `app/js/logika.js`,
+  a wzorem jest `app/gry/sylwester-polnocek.json`,
+- nieobowiązkowe: `stacje[].opowiesc`, `stacje[].nadruk` (`lustro`, `zegary`), `przerwa`, a także `final.haslo` razem
+  z `stacje[].litera` (`znak`, `godzina`),
 - `start.dom` / `.ogrod`: gdzie leży karta nr 1,
 - `token`: losowy kod karty. Dzięki niemu kartki nie da się „zgadnąć” wpisując adres.
 

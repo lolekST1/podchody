@@ -28,6 +28,10 @@ export const GATUNKI = {
     uszy: 'konskie', ucho: '#fcc2d7', ogon: 'teczowy', grzywa: ['#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa'],
     pyszczek: 'kon', kopyta: '#cc5de8', rog: true, rzesy: true,
   },
+  mis: {
+    imie: 'Miś Północek', futro: '#d9ecf8', futroJasne: '#ffffff', brzuch: '#ffffff', konczyny: '#eaf5fc', teczowka: '#1c7ed6',
+    uszy: 'okragle', ucho: '#a9cde6', ogon: 'krotki', czarnyNos: true, poduszki: '#8fb8d4', czapeczka: true, szalik: true,
+  },
 };
 
 const lustro = (x) => `${x}<g transform="matrix(-1 0 0 1 200 0)">${x}</g>`;
@@ -129,7 +133,7 @@ function pyszczek(g) {
       <g class="mk-nos" style="transform-origin:100px 122px"><ellipse cx="86" cy="122" rx="4.500" ry="6" transform="rotate(14 86 122)" fill="${K}" opacity=".8"/><ellipse cx="114" cy="122" rx="4.500" ry="6" transform="rotate(-14 114 122)" fill="${K}" opacity=".8"/></g>
       <path class="mk-usta" d="M84 138 q16 12 32 0" stroke="${K}" stroke-width="3.500" fill="none" stroke-linecap="round"/>${usta}`;
   }
-  const nos = g.laty || g.koszulka ? K : '#e64980';
+  const nos = g.laty || g.koszulka || g.czarnyNos ? K : '#e64980';
   return `<path d="M100 111 C78 104 66 116 68 128 C70 142 88 146 100 142 C112 146 130 142 132 128 C134 116 122 104 100 111 Z" fill="${g.brzuch}"/>
     <path class="mk-usta" d="M100 121 v5 M100 126 q-8 8 -15 1 M100 126 q8 8 15 1" stroke="${K}" stroke-width="3.500" fill="none" stroke-linecap="round"/>${usta}
     <g class="mk-nos" style="transform-origin:100px 114px"><path d="M90 110 Q100 105 110 110 Q109 118 100 122 Q91 118 90 110 Z" fill="${nos}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M95 111 q4 -2 7 -1" stroke="#fff" stroke-width="2.500" opacity=".75" stroke-linecap="round" fill="none"/></g>`;
@@ -184,7 +188,7 @@ export function maskotkaSVG({ gatunek = 'tygrys', etykieta } = {}) {
     <path d="M88 48 L100 -4 L112 48 Q100 54 88 48 Z" fill="url(#${id}-zloto)" stroke="${K}" stroke-width="3.500" stroke-linejoin="round"/>
     <path d="M90 40 Q100 42 109 34 M92.500 28 Q100 30 107 22 M95.500 15 Q100 16 104 11" stroke="#e67700" stroke-width="2.500" stroke-linecap="round" fill="none"/><path d="M98 8 L95 34" stroke="#fff" stroke-width="2.500" opacity=".8" stroke-linecap="round"/></g>`;
   const tecza = !g.rog ? '' : `<g class="mk-tecza" fill="none" stroke-width="8">${['#ff8787', '#ffc078', '#ffe066', '#8ce99a', '#74c0fc', '#b197fc'].map((c, i) => `<path pathLength="100" d="M${-14 + i * 8} 170 A${114 - i * 8} ${150 - i * 8} 0 0 1 ${214 - i * 8} 170" stroke="${c}"/>`).join('')}</g>`;
-  const iskry = !g.rog ? '' : `<g class="mk-iskry">${iskra(100, -18, 13, '#ffd43b', 0)}${iskra(66, -4, 10, '#ff8787', 1)}${iskra(134, -4, 10, '#74c0fc', 2)}${iskra(36, 22, 8, '#69db7c', 3)}${iskra(164, 22, 8, '#cc5de8', 4)}</g>`;
+  const iskry = !g.rog && !g.czapeczka ? '' : `<g class="mk-iskry">${iskra(100, -18, 13, '#ffd43b', 0)}${iskra(66, -4, 10, '#ff8787', 1)}${iskra(134, -4, 10, '#74c0fc', 2)}${iskra(36, 22, 8, '#69db7c', 3)}${iskra(164, 22, 8, '#cc5de8', 4)}</g>`;
   const pregi = !g.pregi ? '' : `
     <path d="M95 42.500 Q100 41.500 105 42.500 L100 64 Z" fill="${K}"/>${lustro(`<path d="M76 47 Q81 44.500 86 44 L89 61 Z M37 86 L58 92 L36 96 Z M37 104 L56 107 L41 114 Z M44 122 L60 121 L51 130 Z" fill="${K}"/>`)}`;
   const jasne = g.pregi ? lustro('<ellipse cx="78" cy="82" rx="12" ry="8" fill="#fff8f0" opacity=".75"/>') : '';
@@ -199,7 +203,13 @@ export function maskotkaSVG({ gatunek = 'tygrys', etykieta } = {}) {
   const wasy = !g.wasy ? '' : `<g class="mk-wasy" style="transform-origin:100px 128px">${lustro(`<path d="M70 124 Q52 118 38 120 M70 130 Q52 130 38 136" stroke="${K}" stroke-width="2.200" stroke-linecap="round" fill="none" opacity=".6"/>`)}</g>`;
   const kropki = !g.wasy ? '' : lustro(`<g fill="${K}" opacity=".45"><circle cx="78" cy="126" r="1.500"/><circle cx="83" cy="131" r="1.500"/><circle cx="76" cy="132" r="1.500"/></g>`);
   const policzki = `<g class="mk-policzki">${lustro(`<ellipse cx="59" cy="${g.laty ? 122 : 119}" rx="10" ry="7.500" fill="#ff8787" opacity="${g.laty ? 0.4 : 0.5}"/>`)}</g>`;
-  const czub = g.grzywa || g.gogle ? '' : `<path d="M90 45 Q92 32 86 26 Q98 30 101 40 Q106 30 114 30 Q109 38 111 45 Z" fill="${g.futroJasne}" stroke="${K}" stroke-width="3.500" stroke-linejoin="round"/>`;
+  const czub = g.grzywa || g.gogle || g.czapeczka ? '' : `<path d="M90 45 Q92 32 86 26 Q98 30 101 40 Q106 30 114 30 Q109 38 111 45 Z" fill="${g.futroJasne}" stroke="${K}" stroke-width="3.500" stroke-linejoin="round"/>`;
+
+  const czapeczka = !g.czapeczka ? '' : `<g class="mk-czapeczka"><path d="M70 50 L104 -14 L132 48 Q100 60 70 50 Z" fill="#3b4db8" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M80 32 Q104 42 126 34 L130 44 Q100 56 74 43 Z M92 10 Q104 16 114 9 L119 20 Q104 28 86 21 Z" fill="#ffd43b"/>
+    <circle cx="104" cy="-14" r="9" fill="#ff6b6b" stroke="${K}" stroke-width="3.500"/></g>`;
+  const szalik = !g.szalik ? '' : `<path d="M112 160 L132 158 L138 196 L118 198 Z" fill="#e03131" stroke="${K}" stroke-width="3.500" stroke-linejoin="round"/><path d="M116 184 L136 182" stroke="#fff" stroke-width="5"/>
+    <path d="M50 150 Q100 180 150 150 L150 164 Q100 194 50 164 Z" fill="#fa5252" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;
 
   return `<svg class="maskotka-svg g-${gatunek}" viewBox="0 0 200 236" role="img" aria-label="${etykieta ?? g.imie}">
   <defs>
@@ -217,7 +227,7 @@ export function maskotkaSVG({ gatunek = 'tygrys', etykieta } = {}) {
       <path d="M100 142 C136 142 154 168 154 194 C154 220 134 231 100 231 C66 231 46 220 46 194 C46 168 64 142 100 142 Z" fill="url(#${id}-cien)"/>
       ${g.laty ? `<path d="M50 176 C54 156 74 144 100 144 C126 144 146 156 150 176 C130 164 70 164 50 176 Z" fill="${g.konczyny}"/>` : `<ellipse cx="100" cy="196" rx="32" ry="31" fill="${g.brzuch}"/>`}
       <path d="M56 156 Q100 180 144 156 Q132 144 100 144 Q68 144 56 156 Z" fill="${K}" opacity=".18"/>
-      ${pregiCiala}${koszulka}
+      ${pregiCiala}${koszulka}${szalik}
     </g>
     ${stopa(g, 72, 'l')}${stopa(g, 128, 'p')}
     <g class="mk-glowa">
@@ -235,7 +245,7 @@ export function maskotkaSVG({ gatunek = 'tygrys', etykieta } = {}) {
         <g class="mk-pysk">${pyszczek(g)}${kropki}${wasy}</g>
         <path class="mk-brwi" d="M69 ${g.gogle ? 84 : 78} q10 -7 20 -1 M111 ${g.gogle ? 83 : 77} q10 -6 20 1" stroke="${g.laty ? '#868e96' : K}" stroke-width="4.500" stroke-linecap="round" fill="none"/>
       </g>
-      ${grzywka(g)}${rog}${iskry}${gogle}
+      ${grzywka(g)}${rog}${czapeczka}${iskry}${gogle}
     </g>
     ${reka(g, 'l', bambus)}${reka(g, 'p')}
   </g>

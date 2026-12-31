@@ -1,0 +1,145 @@
+/* Zadania ruchowe i zespołowe (js/zadania.js), zegar z literami, kapitan karty i motyw sylwestrowy. */
+.panel-wspolne { --wspolne: #c2255c; border-color: var(--wspolne); box-shadow: 0 6px 0 var(--wspolne); }
+.panel-wspolne .etykieta-czesci { background: var(--wspolne); }
+.tytul-zadania { margin: .2em 0; }
+.panel .zagadka + .przycisk-mowy { margin-top: 4px; min-height: 60px; font-size: 20px; }
+.opowiesc { font-weight: 700; }
+.kapitan {
+  margin: 10px auto; padding: 6px 16px; width: fit-content; max-width: 100%; text-align: center; font-weight: 800; font-size: 22px;
+  background: #fff3bf; border: 3px solid var(--kontur); border-radius: 999px; box-shadow: 0 4px 0 var(--kontur); text-shadow: none !important;
+}
+.licznik { text-align: center; font-weight: 800; font-size: 22px; margin: 8px 0; }
+.uwaga { background: #fff3bf; border: 2px solid #f08c00; border-radius: 12px; padding: 8px 12px; font-size: 18px; }
+
+.kroki { padding: 0; margin: 12px 0; list-style: none; counter-reset: krok; }
+.kroki li { counter-increment: krok; position: relative; padding: 8px 10px 8px 50px; margin: 6px 0; font-weight: 600; border-radius: 14px; background: #f1f3f5; min-height: 46px; }
+.kroki li::before { content: counter(krok); position: absolute; left: 8px; top: 7px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #fff; border: 2.5px solid var(--kontur); }
+.kroki li.teraz { background: #fff3bf; }
+.kroki li.gotowy { background: var(--dobrze-jasny); }
+.kroki li.gotowy::before { content: "✓"; background: var(--dobrze); color: #fff; }
+.tarcza { width: 104px; height: 104px; margin: 8px auto; border-radius: 50%; display: grid; place-items: center; font-size: 52px; font-weight: 800; background: #fff; border: 6px solid var(--kontur); flex: none; }
+.tarcza[hidden] { display: none; }
+.tarcza.tyka { background: var(--zloto); animation: pulsuj 1s ease-in-out infinite; }
+
+.arena { position: relative; height: 430px; overflow: hidden; border-radius: 18px; border: 3px solid var(--kontur); background: linear-gradient(#a5d8ff, #e7f5ff); touch-action: none; }
+.balon { position: absolute; top: 100%; width: 76px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; animation: wzlot var(--czas) linear var(--opoznienie) infinite; -webkit-tap-highlight-color: transparent; }
+.balon svg { display: block; width: 100%; pointer-events: none; }
+@keyframes wzlot { from { translate: 0 0; } to { translate: 0 -550px; } }
+
+.kolejka { display: grid; gap: 10px; }
+.kolejka.z-obrazkiem { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.element { position: relative; min-height: 62px; font: inherit; font-weight: 700; font-size: 22px; color: var(--tekst); background: #fff; border: 3px solid var(--kontur); border-radius: 18px; box-shadow: 0 4px 0 var(--kontur); cursor: pointer; padding: 6px 52px; }
+.z-obrazkiem .element { min-width: 0; padding: 10px 4px; font-size: clamp(56px, 19vw, 80px); display: grid; place-items: center; }
+.element .nr { position: absolute; left: 8px; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border-radius: 50%; border: 2.5px dashed #868e96; display: grid; place-items: center; font-size: 20px; font-weight: 800; }
+.z-obrazkiem .nr { top: 0; left: 0; translate: -20% -20%; background: #fff; }
+.element.dobry { background: var(--dobrze-jasny); border-color: var(--dobrze); box-shadow: 0 4px 0 var(--dobrze); }
+.element.dobry .nr { background: var(--dobrze); color: #fff; border: 2.5px solid var(--kontur); }
+:is(.element, .pole-siatki, .strzalka, .wyswietlacz).zla { animation: trzes .45s; }
+
+.siatka { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pole-siatki { aspect-ratio: 1; min-width: 0; display: grid; place-items: center; padding: 4px; font-size: 58px; line-height: 1; background: #f1f3f5; border: 3px solid var(--kontur); border-radius: 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pole-siatki.dobry { background: var(--dobrze-jasny); border-color: var(--dobrze); }
+.memory .pole-siatki { background: #364fc7; }
+.memory .pole-siatki.odkryta { background: #fff; }
+.memory .pole-siatki.dobry { background: var(--dobrze-jasny); }
+.rewers { color: #ffd43b; font-weight: 800; font-size: 44px; }
+.awers, .odkryta .rewers { display: none; }
+.odkryta .awers { display: block; animation: zrobione .3s; }
+
+.wyswietlacz { margin: 10px auto; width: fit-content; padding: 6px 26px; font-size: 44px; font-weight: 800; color: #69db7c; background: #212529; border: 4px solid var(--kontur); border-radius: 14px; }
+.wyswietlacz.otwarty { color: #ffd43b; }
+
+.scena-tanca { height: 190px; border: 3px solid var(--kontur); border-radius: 20px; display: grid; place-items: center; background: linear-gradient(100deg, #f783ac, #ffd43b, #69db7c, #4dabf7); color: #1d1712; }
+.scena-tanca .wielki { font-size: 42px; font-weight: 800; margin: 0; }
+.scena-tanca[data-taniec="gra"] .wielki { animation: podryguje .38s ease-in-out infinite alternate; }
+.scena-tanca[data-taniec="stop"] { background: #d0ebff; }
+@keyframes podryguje { from { rotate: -5deg; translate: 0 6px; } to { rotate: 5deg; translate: 0 -6px; } }
+
+.haslo-karta { width: 100%; min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 20px; color: #fff; background: #364fc7; border: 3px solid var(--kontur); border-radius: 20px; cursor: pointer; padding: 12px; }
+.haslo-karta.odkryte { background: #fff; color: var(--tekst); }
+.haslo-karta strong { font-size: 32px; line-height: 1.1; }
+.haslo-obrazek { font-size: 78px; }
+.dwa-przyciski { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dwa-przyciski .przycisk { font-size: 21px; padding: 8px; }
+
+.zdanie { font-size: 26px; font-weight: 800; line-height: 1.25; text-align: center; }
+.strony { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.strona { flex: 1; min-width: 0; text-align: center; font-weight: 800; font-size: 17px; padding: 14px 2px; border: 3px solid var(--kontur); border-radius: 16px; background: #e7f5ff; transition: opacity .3s, scale .3s; }
+.strona.dobra { background: var(--dobrze-jasny); border-color: var(--dobrze); scale: 1.06; }
+.strona.zgaszona { opacity: .35; }
+.strony .tarcza { width: 84px; height: 84px; font-size: 42px; }
+.komentarz { font-weight: 700; text-align: center; }
+
+.mapa { position: relative; display: grid; grid-template-columns: repeat(var(--kol), 1fr); border: 3px solid var(--kontur); border-radius: 14px; overflow: hidden; background: #dbe4ff; }
+.mapa > span { aspect-ratio: 1; display: grid; place-items: center; font-size: 26px; min-width: 0; }
+.mapa .sciana { background: #364fc7; }
+.mapa > .lotnik { position: absolute; left: calc(100% / var(--kol) * var(--x)); top: calc(100% / var(--wie) * var(--y)); width: calc(100% / var(--kol)); font-size: 32px; z-index: 1; transition: left .18s, top .18s; }
+.strzalki { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-areas: ". g ." "l d p"; gap: 10px; margin-top: 14px; }
+.strzalka { min-height: 72px; font-size: 38px; border: 3px solid var(--kontur); border-radius: 18px; box-shadow: 0 5px 0 var(--kontur); cursor: pointer; touch-action: manipulation; }
+.strzalka:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--kontur); }
+.s-gora { grid-area: g; background: #ff8787; } .s-lewo { grid-area: l; background: #ffe066; } .s-dol { grid-area: d; background: #8ce99a; } .s-prawo { grid-area: p; background: #74c0fc; }
+
+.dzwonki { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dzwonek { aspect-ratio: 1.25; display: grid; place-items: center; font-size: 78px; background: color-mix(in srgb, var(--barwa) 45%, #fff); border: 4px solid var(--kontur); border-radius: 24px; cursor: pointer; touch-action: manipulation; transition: scale .12s; -webkit-tap-highlight-color: transparent; }
+.dzwonek.swieci { background: var(--barwa); scale: 1.06; box-shadow: 0 0 0 8px color-mix(in srgb, var(--barwa) 50%, transparent); }
+
+.krzyk { text-align: center; font-size: 34px; font-weight: 800; line-height: 1.1; color: #c2255c; }
+.miernik { height: 52px; border: 4px solid var(--kontur); border-radius: 999px; overflow: hidden; background: #f1f3f5; }
+.slupek { height: 100%; scale: 0 1; transform-origin: left; background: linear-gradient(90deg, #51cf66, #ffd43b, #fa5252); transition: scale .1s linear; }
+.link-reczny { display: block; width: 100%; min-height: 60px; font: inherit; font-size: 17px; font-weight: 700; color: #1864ab; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+
+/* ---------- Zegar z odzyskanymi literami ---------- */
+.zegar-gry { position: relative; width: 268px; margin: 6px auto; filter: drop-shadow(0 6px 0 var(--kontur)); }
+.zegar-liter { display: block; width: 100%; font-family: "Baloo 2", system-ui, sans-serif; overflow: visible; }
+.zg-pole.nowe { animation: uderzenie 1.2s var(--sprezyna) .7s both; }
+@keyframes uderzenie { 0% { transform: scale(0) rotate(-180deg); } 60% { transform: scale(1.7); } 100% { transform: none; } }
+.odliczanie-skarbu { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; font-size: 170px; font-weight: 800; line-height: 1; color: #ffd43b; -webkit-text-stroke: 12px var(--kontur); paint-order: stroke fill; pointer-events: none; }
+.odliczanie-skarbu span { animation: cyfra .9s ease-out both; }
+@keyframes cyfra { from { transform: scale(1.8); opacity: 0; } 35% { opacity: 1; } to { transform: none; } }
+
+/* Dużo kart: mniejsze flagi, żeby na drodze zmieściło się wszystkie dwanaście. */
+.droga-gesta .flaga { width: 19px; height: 19px; font-size: 11px; border-width: 2px; bottom: 34px; }
+.droga-gesta .motorek { width: 62px; }
+.droga-gesta .meta { font-size: 24px; bottom: 32px; margin-left: 12px; }
+
+/* ---------- Rakieta na drodze ---------- */
+.zyje .pj-lot { animation: rakieta-kolysze 1.5s ease-in-out 2; }
+.zyje .pj-plomien { animation: plomien .16s linear 14; }
+.jedzie .pj-lot { animation: rakieta-leci 2.4s ease-in-out; }
+.jedzie .pj-plomien { animation: plomien-mocno .12s linear 20; }
+@keyframes rakieta-kolysze { 25% { rotate: -4deg; translate: 0 -5px; } 75% { rotate: 3deg; translate: 0 2px; } }
+@keyframes rakieta-leci { 12% { rotate: 6deg; translate: -6px 4px; } 40% { rotate: -14deg; translate: 6px -16px; } 75% { rotate: 8deg; translate: 2px -6px; } }
+@keyframes plomien { 50% { scale: 1.25 1.05; } }
+@keyframes plomien-mocno { 0%, 100% { scale: 1.6 1.1; } 50% { scale: 2.1 1.2; } }
+/* Popis misia: wyrzuca łapy w górę i sypie iskrami */
+.gest .g-mis .mk-gora { animation: czaruje 2.6s ease-in-out; }
+.gest .g-mis .mk-iskra { animation: iskra .85s ease-out .55s 2; }
+.gest .g-mis :is(.mk-iskra.i1, .mk-iskra.i2) { animation-delay: .7s; }
+.gest .g-mis .mk-ramie-p { animation: przeciaga-rp 2.6s ease-in-out; }
+.gest .g-mis .mk-ramie-l { animation: przeciaga-rl 2.6s ease-in-out; }
+.gest .g-mis .mk-lokiec-p { animation: przeciaga-lp 2.6s ease-in-out; }
+.gest .g-mis .mk-lokiec-l { animation: przeciaga-ll 2.6s ease-in-out; }
+.gest .g-mis :is(.mk-oczy, .mk-usta, .mk-usta-o) { opacity: 0; }
+.gest .g-mis :is(.mk-oczy-radosne, .mk-usta-otwarte) { opacity: 1; }
+
+/* ---------- Motyw: noc sylwestrowa ---------- */
+[data-styl="sylwester"] {
+  --tlo-gora: #14183f; --tlo-dol: #7a6fc0;
+  --akcent: #364fc7; --akcent-gora: #5c7cfa; --akcent-ciemny: #2b3a8f; --akcent-jasny: #e5dbff; --motyw: #4263eb;
+  --logo-a: #f59f00; --logo-b: #ffec99;
+  --sceneria: url(../tla/sylwester.svg);
+  --pasek: repeating-linear-gradient(115deg, #1b1f4b 0 10px, #ffd43b 10px 16px, #4c6ef5 16px 26px, #ff8787 26px 32px);
+  --dekoracja: url(../ikony/sniezki.svg);
+}
+[data-styl="sylwester"] .droga-asfalt { background: linear-gradient(180deg, #1b1f4b, #4263eb); }
+[data-styl="sylwester"] .droga-pasy { background: repeating-linear-gradient(90deg, #ffd43b 0 5px, transparent 5px 22px); }
+[data-styl="sylwester"] .slonce { display: none; }
+[data-styl="sylwester"] .chmury { opacity: .16; }
+.skarb-sylwester .sk-wieko { transform-origin: 110px 80px; }
+.otwarta .skarb-sylwester .sk-wieko { transform: translate(66px, -30px) rotate(38deg); }
+/* Na nocnym niebie napisy bez panelu są jasne z ciemną poświatą. */
+[data-styl="sylwester"] :is(.ekran > :is(h1, p), .skarb > p, .powitanie-gry > div) { color: #fff; text-shadow: 0 0 6px #14183f, 0 0 6px #14183f, 0 0 12px #14183f; }
+[data-styl="sylwester"] .powitanie-gry :is(.nadtytul, .cichy) { color: #ffe066; }
+[data-styl="sylwester"] :is(.ekran > .cichy, .ekran > .kapitan, .skarb > .zagadka) { color: var(--tekst); text-shadow: none; }
+[data-styl="sylwester"] .podpowiedz-skrzyni { color: #ffe066; }
+[data-styl="sylwester"] .odznaka { text-shadow: none; }
