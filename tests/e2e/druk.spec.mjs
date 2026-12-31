@@ -69,7 +69,7 @@ for (const g of wszystkie) {
     await page.setViewportSize({ width: 1000, height: 1400 });
     await page.goto(`./druk.html?g=${g.id}`);
     await expect(page.locator('body[data-gotowe]')).toBeAttached();
-    await expect(page.locator('[data-karta]')).toHaveCount(6);
+    await expect(page.locator('[data-karta]')).toHaveCount(g.stacje.length);
     await expect(page.locator('[data-karta="1"] .gora > .ikona-druk, [data-karta="1"] .gora > img')).toHaveCount(2);
     const kody = await odczytajKody(page);
     kody.forEach((k, i) => {
@@ -79,3 +79,20 @@ for (const g of wszystkie) {
     await page.locator('[data-karta="1"]').screenshot({ path: `raport/druk-${g.id}-karta1.png` });
   });
 }
+
+test('wydruk gry sylwestrowej: ściągawka na jednej kartce, zagadki na kartach mieszczą się w ramce', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 1400 });
+  for (const w of ['dom', 'ogrod']) {
+    await page.goto(`./druk.html?g=sylwester-polnocek&w=${w}`);
+    await expect(page.locator('body[data-gotowe]')).toBeAttached();
+    await expect(page.locator('[data-karta="5"] .zegary svg')).toHaveCount(5);
+    await expect(page.locator('[data-karta="7"] .lustrzane')).toContainText('CO MA ZĘBY');
+    await page.emulateMedia({ media: 'print' });
+    const wystaje = await page.locator('.kartka').evaluateAll((k) => k.filter((x) => x.scrollHeight > x.clientHeight + 1 || x.firstElementChild.scrollHeight > x.firstElementChild.clientHeight + 1).length);
+    expect(wystaje, w).toBe(0);
+    const pdf = await page.pdf({ path: `raport/karty-sylwester-${w}.pdf`, format: 'A4', printBackground: true, preferCSSPageSize: true });
+    expect((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length).toBe(13);
+    await page.emulateMedia({ media: 'screen' });
+    for (const n of ['[data-sciagawka]', '[data-karta="5"]', '[data-karta="7"]']) await page.locator(n).screenshot({ path: `raport/druk-sylwester-${w}-${n.replace(/\W/g, '')}.png` });
+  }
+});

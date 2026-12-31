@@ -1,12 +1,12 @@
 // Service worker: po pierwszym otwarciu cała gra działa bez internetu.
 // Przy każdej zmianie plików aplikacji podbij WERSJA — stary cache zostanie usunięty.
-const WERSJA = 'podchody-v10';
+const WERSJA = 'podchody-v11';
 const PLIKI = [
   './',
   'index.html',
   'druk.html',
   'manifest.webmanifest',
-  'css/styl.css', 'css/postacie.css',
+  'css/styl.css', 'css/postacie.css', 'css/zadania.css',
   'css/druk.css',
   'js/app.js',
   'js/logika.js',
@@ -17,6 +17,7 @@ const PLIKI = [
   'js/sceny.js',
   'js/skarby.js', 'js/rysuj.js',
   'js/obrazki.js',
+  'js/zadania.js', 'js/zegar.js',
   'js/efekty.js',
   'fonty/baloo-2-latin.woff2',
   'fonty/baloo-2-latin-ext.woff2',
@@ -24,12 +25,13 @@ const PLIKI = [
   'ikony/liscie.svg',
   'ikony/bambus.svg',
   'ikony/trawa.svg',
-  'ikony/chmurki.svg',
+  'ikony/chmurki.svg', 'ikony/sniezki.svg',
   'tla/tygrysy.svg',
   'tla/pilka.svg',
   'tla/konie.svg',
   'tla/pandy.svg',
   'tla/jednorozce.svg',
+  'tla/sylwester.svg',
   'tla/chmury.svg',
   'vendor/jsQR.js',
   'vendor/qrcode.js',

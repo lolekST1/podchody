@@ -7,7 +7,7 @@ import { join, relative } from 'node:path';
 import { maRysunek, obrazek } from '../../app/js/obrazki.js';
 import { STYLE_SKARBOW } from '../../app/js/skarby.js';
 import {
-  MOTYWY,
+  MOTYWY, potrzebneCzesci, czytajZaloge, kapitanowie, labiryntDoPrzejscia, czekaFinal, czyHaslo,
   czyPoprawna, normalizuj, sprawdzGre, nowyStan, ocenSkan, zaliczCzesc,
   pominStacje, cofnijStacje, biezacaWskazowka, adresKarty, czytajAdres,
 } from '../../app/js/logika.js';
@@ -41,11 +41,11 @@ test('odpowiedź: całe zdanie z poprawnym słowem przechodzi, pusta nie', () =>
   assert.ok(!czyPoprawna('', ['tygrys']));
 });
 
-test('każda gra z listy przechodzi walidację, ma 6 stacji i plik nazwany jak jej id', () => {
+test('każda gra z listy przechodzi walidację, ma co najmniej 6 stacji i plik nazwany jak jej id', () => {
   assert.ok(wszystkieGry.length >= 5);
   for (const g of wszystkieGry) {
     assert.deepEqual(sprawdzGre(g), [], g.id);
-    assert.equal(g.stacje.length, 6, g.id);
+    assert.ok(g.stacje.length >= 6, g.id);
   }
   const ids = JSON.parse(readFileSync('app/gry/index.json', 'utf8')).gry;
   assert.deepEqual(wszystkieGry.map((g) => g.id), ids);
@@ -55,7 +55,7 @@ test('walidacja odrzuca nieznany motyw, maskotkę i znacznik drogi', () => {
   const zla = structuredClone(gra);
   zla.motyw.styl = 'dinozaury';
   zla.motyw.maskotka.gatunek = 'smok';
-  zla.motyw.pojazd = 'rakieta';
+  zla.motyw.pojazd = 'sanki';
   const bledy = sprawdzGre(zla).join('\n');
   assert.match(bledy, /motyw.styl/);
   assert.match(bledy, /motyw.maskotka.gatunek/);
@@ -80,9 +80,10 @@ test('walidacja wyłapuje typowe błędy w pliku gry', () => {
 test('w każdej grze odpowiedzi wzorcowe przechodzą, a obrazek malucha nie jest odpowiedzią starszaka', () => {
   for (const g of wszystkieGry) {
     for (const s of g.stacje) {
+      if (!s.starszak?.odpowiedzi) continue;
       for (const o of s.starszak.odpowiedzi) assert.ok(czyPoprawna(o, s.starszak.odpowiedzi), `${g.id}: ${o}`);
       // Pozostałe (błędne) obrazki malucha też nie mogą przypadkiem zaliczyć zagadki starszaka.
-      for (const op of s.maluch.opcje) assert.ok(!czyPoprawna(op.nazwa, s.starszak.odpowiedzi), `${g.id} stacja ${s.nr}: ${op.nazwa}`);
+      for (const op of s.maluch?.opcje ?? []) assert.ok(!czyPoprawna(op.nazwa, s.starszak.odpowiedzi), `${g.id} stacja ${s.nr}: ${op.nazwa}`);
     }
   }
 });
@@ -130,6 +131,52 @@ test('panel rodzica: pominięcie i cofnięcie stacji', () => {
   assert.equal(pominStacje(stan, 6), false, 'po skarbie nie ma dokąd iść');
 });
 
+const sylwester = wszystkieGry.find((g) => g.id === 'sylwester-polnocek');
+
+test('zadania: zadanie wspólne obowiązuje w każdym trybie, a brakujących części gra nie wymaga', () => {
+  const s = sylwester.stacje[1]; // starszak + wspolne
+  assert.deepEqual(potrzebneCzesci('maluch', s), ['wspolne']);
+  assert.deepEqual(potrzebneCzesci('starszak', s), ['starszak', 'wspolne']);
+  assert.deepEqual(potrzebneCzesci('mieszany', sylwester.stacje[0]), ['maluch', 'starszak', 'wspolne']);
+  for (const g of wszystkieGry) for (const st of g.stacje) for (const t of ['maluch', 'starszak', 'mieszany']) assert.ok(potrzebneCzesci(t, st).length, `${g.id} ${st.nr} ${t}`);
+});
+
+test('zadania: walidacja wyłapuje labirynt bez wyjścia, zły sejf, nieznany typ i złe hasło', () => {
+  assert.ok(labiryntDoPrzejscia(['####', '#SM#', '####']));
+  assert.ok(!labiryntDoPrzejscia(['#####', '#S#M#', '#####']));
+  assert.ok(!labiryntDoPrzejscia(['######', '#SM#*#', '######']), 'gwiazdka za ścianą');
+  const zla = structuredClone(sylwester);
+  zla.stacje[2].starszak.kod = '12';
+  zla.stacje[3].wspolne.typ = 'teleport';
+  zla.stacje[8].wspolne.mapa[1] = '#########';
+  const bledy = sprawdzGre(zla).join('\n');
+  assert.match(bledy, /stacja 3: starszak: potrzebny "kod"/);
+  assert.match(bledy, /stacja 4: nieznany typ zadania „teleport”/);
+  assert.match(bledy, /stacja 9: wspolne: z "S"/);
+  const zleHaslo = structuredClone(sylwester);
+  zleHaslo.final.haslo = 'STARY ROK';
+  assert.match(sprawdzGre(zleHaslo).join('\n'), /Litery z kart dają/);
+});
+
+test('załoga: przy 12 kartach i 12 dzieciach każde jest kapitanem dokładnie raz', () => {
+  const dwanascie = czytajZaloge(Array.from({ length: 12 }, (_, i) => `D${i}`).join(', '));
+  const kto = (z) => Array.from({ length: 12 }, (_, i) => kapitanowie(z, i + 1, 12)).flat();
+  assert.deepEqual(kto(dwanascie), dwanascie);
+  assert.equal(new Set(kto([...dwanascie, 'X', 'Y'])).size, 14, 'nadmiarowe dzieci dzielą kartę');
+  assert.deepEqual(kapitanowie(['A', 'B'], 3, 12), ['A']);
+  assert.deepEqual(kapitanowie([], 1, 12), []);
+  assert.deepEqual(czytajZaloge(' A ,, B\nC;'), ['A', 'B', 'C']);
+});
+
+test('hasło końcowe: różne zapisy przechodzą, maluchy go nie potrzebują', () => {
+  for (const w of ['NOWY ROK CZEKA', 'nowyrokczeka', 'nowy rok czeka!']) assert.ok(czyHaslo(w, 'NOWY ROK CZEKA'), w);
+  assert.ok(!czyHaslo('nowy rok', 'NOWY ROK CZEKA'));
+  const stan = { ...nowyStan({ tryb: 'mieszany', wariant: 'dom', pin: '1' }), aktualna: 12 };
+  assert.ok(czekaFinal(sylwester, stan));
+  assert.ok(!czekaFinal(sylwester, { ...stan, tryb: 'maluch' }));
+  assert.ok(!czekaFinal(sylwester, { ...stan, final: true }));
+});
+
 test('adres karty i jego odczyt to para odwrotna', () => {
   const a = adresKarty('https://lolekst1.github.io/podchody', gra, gra.stacje[2]);
   assert.equal(a, 'https://lolekst1.github.io/podchody/?g=tygrysy-i-motory&s=3&t=kl8w3d');
@@ -139,7 +186,7 @@ test('adres karty i jego odczyt to para odwrotna', () => {
 });
 
 test('każde emoji w grach ma własny rysunek, a każdy styl gry swój skarb i scenerię', () => {
-  const zbierz = (o) => (o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => (k === 'obrazek' ? [v] : zbierz(v))) : []);
+  const zbierz = (o) => (o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => (['obrazek', 'cel'].includes(k) && v ? [v] : ['tlo', 'obrazki'].includes(k) ? v : zbierz(v))) : []);
   for (const id of JSON.parse(readFileSync('app/gry/index.json', 'utf8')).gry) {
     const g = JSON.parse(readFileSync(`app/gry/${id}.json`, 'utf8'));
     for (const e of [...zbierz(g), g.motyw.ikona, g.motyw.skarb.ikona]) assert.ok(maRysunek(e), `${id}: brak rysunku dla ${e}`);

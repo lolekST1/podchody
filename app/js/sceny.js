@@ -167,7 +167,23 @@ function kucykSVG({ jednorozec = false } = {}) {
   </g>`);
 }
 
-export const POJAZDY = ['motor', 'pilka', 'kucyk', 'panda', 'jednorozec'];
+// Sylwestrowa rakieta z misiem w okienku; leci nad ziemią, więc cień jest osobno.
+function rakietaSVG() {
+  return svg('pj-rakieta', `${cien(80, 44)}
+  <g class="pj-lot" style="transform-origin:80px 58px">
+    ${ped}
+    <g class="pj-plomien" style="transform-origin:26px 58px"><path d="M28 40 Q-12 44 -20 58 Q-12 72 28 76 Z" fill="#ff922b" stroke="${K}" stroke-width="3.500" stroke-linejoin="round"/><path d="M28 48 Q4 50 -2 58 Q4 66 28 68 Z" fill="#ffe066"/></g>
+    <path d="M52 34 L26 6 H54 L82 30 Z M52 82 L26 104 H54 L82 86 Z" fill="#fa5252" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M30 32 Q92 14 124 34 Q146 46 154 58 Q146 70 124 82 Q92 102 30 84 Q22 58 30 32 Z" fill="#3b4db8" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M124 34 Q146 46 154 58 Q146 70 124 82 Q132 58 124 34 Z" fill="#ffd43b" stroke="${K}" stroke-width="3.500" stroke-linejoin="round"/>
+    <path d="M40 34 Q34 58 40 82" fill="none" stroke="#ffd43b" stroke-width="6"/>
+    <circle cx="80" cy="57" r="29" fill="#a5d8ff" stroke="${K}" stroke-width="4"/>
+    <g transform="translate(78 60)">${glowa({ futro: '#f4fbff', jasne: '#fff', ucho: '#a9cde6' })}</g>
+    <path d="M60 42 Q66 34 76 33" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+  </g>`);
+}
+
+export const POJAZDY = ['motor', 'pilka', 'kucyk', 'panda', 'jednorozec', 'rakieta'];
 
 export function pojazdSVG(rodzaj = 'motor') {
   switch (rodzaj) {
@@ -175,6 +191,7 @@ export function pojazdSVG(rodzaj = 'motor') {
     case 'kucyk': return kucykSVG();
     case 'jednorozec': return kucykSVG({ jednorozec: true });
     case 'panda': return pandaKulkaSVG();
+    case 'rakieta': return rakietaSVG();
     default: return motorekSVG();
   }
 }

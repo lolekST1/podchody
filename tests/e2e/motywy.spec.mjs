@@ -9,7 +9,8 @@ const gry = JSON.parse(readFileSync('app/gry/index.json', 'utf8')).gry
 
 test.beforeEach(async ({ page }) => { await nagrywajMowe(page); });
 
-for (const gra of gry) {
+// Gry z nowymi rodzajami zadań mają własne przejście w sylwester.spec.mjs.
+for (const gra of gry.filter((g) => !g.final)) {
   test(`${gra.tytul}: motyw i przejście całej gry w trybie mieszanym`, async ({ page }) => {
     await page.goto(`./?g=${gra.id}`);
     await expect(page.locator('body')).toHaveAttribute('data-styl', gra.motyw.styl);
