@@ -214,6 +214,41 @@ for (const [ekran, width, height] of [['wąskim telefonie', 360, 740], ['tableci
   for (let i = 1; i < flagi.length; i++) expect(flagi[i] - flagi[i - 1]).toBeGreaterThanOrEqual(15);
 });
 
+const otworz = async (page, nr) => {
+  await zacznij(page, { tryb: 'mieszany' });
+  await page.evaluate(([id, n]) => { const k = `podchody:stan:${id}`; localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), aktualna: n - 1 })); }, [gra.id, nr]);
+  await skanuj(page, gra.stacje[nr - 1]);
+};
+
+for (const [ekran, width, height] of [['telefonie', 412, 760], ['tablecie pionowo', 800, 1200], ['tablecie poziomo', 1280, 640]]) test(`po starcie balony widać w całości na ${ekran}`, async ({ page }) => {
+  await page.setViewportSize({ width, height });
+  await otworz(page, 2);
+  await page.locator('[data-czesc="wspolne"] [data-start]').click();
+  await expect(page.locator('.arena')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.licznik')).toBeInViewport({ ratio: 1 });
+});
+
+test('wielokrotne dotknięcie „Biegniemy!” uruchamia jedno odliczanie, a gra idzie dalej', async ({ page }) => {
+  await otworz(page, 8);
+  const p = page.locator('[data-czesc="wspolne"]');
+  const z = gra.stacje[7].wspolne;
+  await p.locator('[data-start]').click();
+  for (const q of z.pytania) {
+    await expect(p.locator('.zdanie')).toContainText(q.tekst);
+    await expect(p.locator('[data-bieg]')).toBeEnabled();
+    await p.locator('[data-bieg]').evaluate((b) => { for (let i = 0; i < 5; i++) b.click(); });
+    await expect(p.locator('[data-bieg]')).toBeHidden();
+    await page.clock.runFor(2000);
+    expect(Number(await p.locator('.tarcza').textContent())).toBeGreaterThanOrEqual(z.sekundy - 3);
+    await page.clock.runFor(z.sekundy * 1000);
+    await expect(p.locator('[data-dalej-prawda]')).toHaveCount(1);
+    await expect(p.locator('.komentarz')).toHaveText(q.komentarz);
+    await p.locator('[data-dalej-prawda]').click();
+  }
+  await page.clock.runFor(2000);
+  await expect(page.locator('[data-szukana="9"]')).toBeVisible();
+});
+
 test('hałasomierz mierzy prawdziwy dźwięk i wyłącza mikrofon po zadaniu', async ({ page }) => {
   await page.addInitScript(() => {
     // Zamiast mikrofonu ciągły ton o głośności krzyku: pasek ma dojść do końca bez dotykania przycisku.

@@ -21,7 +21,7 @@
 .tarcza[hidden] { display: none; }
 .tarcza.tyka { background: var(--zloto); animation: pulsuj 1s ease-in-out infinite; }
 
-.arena { position: relative; height: 430px; overflow: hidden; border-radius: 18px; border: 3px solid var(--kontur); background: linear-gradient(#a5d8ff, #e7f5ff); touch-action: none; }
+.arena { position: relative; height: min(430px, 100dvh - 90px); overflow: hidden; border-radius: 18px; border: 3px solid var(--kontur); background: linear-gradient(#a5d8ff, #e7f5ff); touch-action: none; }
 .balon { position: absolute; top: 100%; width: 76px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; animation: wzlot var(--czas) linear var(--opoznienie) infinite; -webkit-tap-highlight-color: transparent; }
 .balon svg { display: block; width: 100%; pointer-events: none; }
 @keyframes wzlot { from { translate: 0 0; } to { translate: 0 -550px; } }
